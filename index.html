@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="img/herb-maly.jpg">
+<meta property="og:title" content="Crown & Soil – KCD2 Roleplay">
+<meta property="og:description" content="Serwer roleplay Kingdom Come: Deliverance II. Czechy, Anno Domini 1403.">
+<meta property="og:image" content="img/hero.jpg">
+<style>body{margin:0}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+<title>Crown & Soil</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Crown & Soil – serwer roleplay Kingdom Come: Deliverance II. Czechy, Anno Domini 1403.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap">
+<style>
+/* Układ: pasy na całą szerokość na zmianę – szkarłat ze złotem i pergamin – jak karta z kroniki. */
+:root{
+  --tlo:#1a0f0b;
+  --krew:#7a1717;
+  --krew-ciemna:#3d0c0b;
+  --zloto:#d6ad5c;
+  --zloto-jasne:#f4dfa6;
+  --pergamin:#ead8b3;
+  --pergamin-ciemny:#d8c091;
+  --atrament:#2e1d12;
+  --atrament-jasny:#5a3f28;
+  --f-tytul:"Cinzel","Trajan Pro","Times New Roman",serif;
+  --f-tekst:"Cormorant Garamond","Garamond","Georgia",serif;
+  --szer:1180px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{background:var(--tlo);color:var(--pergamin);font-family:var(--f-tekst);font-size:19px;line-height:1.55;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wew{max-width:var(--szer);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* ---------- złote ramki i ozdobniki ---------- */
+.zlota-linia{height:3px;background:linear-gradient(90deg,transparent,#8a6427 8%,var(--zloto-jasne) 50%,#8a6427 92%,transparent)}
+.naglowek{display:flex;align-items:center;justify-content:center;gap:18px;margin:0 0 28px;text-align:center}
+.naglowek h2{font-family:var(--f-tekst);font-weight:700;font-size:clamp(30px,4.4vw,46px);line-height:1.1;margin:0;text-wrap:balance}
+.naglowek::before,.naglowek::after{content:"";flex:1;max-width:220px;height:14px;background:
+  radial-gradient(circle at center,currentColor 0 3px,transparent 3.5px) center/14px 14px no-repeat,
+  linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat;opacity:.75}
+.naglowek::before{background-position:right center,center}
+.naglowek::after{background-position:left center,center}
+
+/* ---------- pasek nawigacji ---------- */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--krew-ciemna)}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:
+  linear-gradient(180deg,#5a1010,#3a0a0a);border-bottom:2px solid #9b7536;box-shadow:0 6px 18px rgba(0,0,0,.55)}
+.nav .wew{display:flex;align-items:center;gap:20px;min-height:70px}
+.marka{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.marka img{width:48px;height:60px;object-fit:cover;object-position:50% 30%;-webkit-mask-image:radial-gradient(ellipse 48% 50% at 50% 50%,#000 70%,transparent 100%);mask-image:radial-gradient(ellipse 48% 50% at 50% 50%,#000 70%,transparent 100%)}
+.marka span{font-family:var(--f-tytul);font-weight:700;font-size:24px;letter-spacing:.02em;background:linear-gradient(180deg,#fff1c4,#d9a94f 60%,#a77a2f);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.menu{display:flex;gap:6px;margin-left:auto;list-style:none;padding:0;margin-block:0}
+.menu a{display:block;font-family:var(--f-tytul);font-size:13.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:var(--zloto-jasne);padding:9px 14px;border:1px solid transparent;border-radius:3px;transition:border-color .2s,background .2s}
+.menu a:hover,.menu a:focus-visible,.menu a.aktywny{border-color:#b38a45;background:rgba(0,0,0,.22);outline:none}
+.burger{display:none;margin-left:auto;background:none;border:1px solid #b38a45;color:var(--zloto-jasne);border-radius:3px;padding:8px 12px;font-family:var(--f-tytul);font-size:13px;letter-spacing:.1em;cursor:pointer}
+
+/* ---------- przyciski ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;font-family:var(--f-tekst);font-weight:700;font-size:22px;text-decoration:none;padding:12px 30px;border-radius:6px;cursor:pointer;transition:transform .2s,box-shadow .2s,filter .2s;border:2px solid #c99b4e;box-shadow:0 0 0 2px #3a1a08,0 6px 16px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,240,200,.35)}
+.btn:hover,.btn:focus-visible{transform:translateY(-2px);filter:brightness(1.08);outline:none;box-shadow:0 0 0 2px #3a1a08,0 0 22px rgba(240,200,110,.45),0 8px 20px rgba(0,0,0,.5)}
+.btn-krew{background:linear-gradient(180deg,#9c2020,#6a1010);color:var(--zloto-jasne)}
+.btn-pergamin{background:linear-gradient(180deg,#f6e8c6,#d9c08e);color:var(--atrament)}
+.btn svg{width:28px;height:28px;flex:none}
+
+/* ---------- hero ---------- */
+.hero{position:relative;background:#2a120c}
+.hero-obraz{position:relative;max-width:1920px;margin:0 auto;aspect-ratio:1672/833}
+.hero-obraz img{width:100%;height:100%;object-fit:cover}
+.hero-obraz h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hotspot{position:absolute;border-radius:8px;transition:box-shadow .25s,background .25s}
+.hotspot:hover,.hotspot:focus-visible{box-shadow:0 0 28px 6px rgba(255,210,120,.55);background:rgba(255,230,170,.08);outline:none}
+.hs-graj{left:28.4%;top:68.7%;width:22.9%;height:10.6%}
+.hs-discord{left:53.1%;top:68.7%;width:18.7%;height:10.6%}
+.hero-mobile{display:none;gap:12px;justify-content:center;flex-wrap:wrap;padding-block:18px 22px;background:linear-gradient(180deg,#3d0c0b,#2a0808)}
+
+/* ---------- pergamin ---------- */
+.pergamin{color:var(--atrament);background-color:var(--pergamin);background-image:
+  radial-gradient(ellipse at 20% 0%,rgba(255,250,230,.55),transparent 55%),
+  radial-gradient(ellipse at 100% 100%,rgba(150,110,60,.28),transparent 60%),
+  radial-gradient(ellipse at 0% 100%,rgba(150,110,60,.2),transparent 50%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .12 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+  box-shadow:inset 0 0 80px rgba(110,70,30,.35)}
+.pergamin .naglowek{color:var(--atrament)}
+
+/* ---------- O serwerze ---------- */
+.o-serwerze{padding-block:56px 60px}
+.o-siatka{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:44px;align-items:center}
+.o-siatka figure{margin:0}
+.o-siatka figure img{width:100%;mix-blend-mode:multiply;filter:contrast(1.05)}
+.o-tekst p{margin:0 0 14px;font-size:21px}
+.o-tekst p.wstep{font-style:italic;font-size:23px}
+.fakty{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px;padding:0;list-style:none}
+.fakty li{border:1px solid rgba(90,63,40,.45);border-radius:4px;padding:10px 12px;text-align:center;background:rgba(255,248,225,.35)}
+.fakty b{display:block;font-family:var(--f-tytul);font-size:20px;color:var(--krew)}
+.fakty span{font-size:15.5px;color:var(--atrament-jasny);line-height:1.3;display:block}
+
+/* ---------- pas cech ---------- */
+.cechy{background:
+  radial-gradient(ellipse at 50% 0%,rgba(160,40,30,.45),transparent 70%),
+  linear-gradient(180deg,#5c1210,#3b0b0a);border-block:2px solid #a98140;padding-block:42px}
+.cechy ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.cechy li{text-align:center;padding:4px 18px;border-left:1px solid rgba(214,173,92,.35)}
+.cechy li:first-child{border-left:0}
+.cechy img{width:66px;height:72px;object-fit:cover;margin:0 auto 12px;border-radius:6px;-webkit-mask-image:radial-gradient(ellipse 52% 54% at 50% 50%,#000 78%,transparent 100%);mask-image:radial-gradient(ellipse 52% 54% at 50% 50%,#000 78%,transparent 100%)}
+.cechy h3{font-family:var(--f-tekst);font-weight:700;font-size:22px;margin:0 0 6px;color:#fbecc6;line-height:1.15}
+.cechy p{margin:0;font-size:16.5px;line-height:1.4;color:#e9cfa0;font-style:italic}
+
+/* ---------- Wybierz swoją drogę ---------- */
+.droga{padding-block:56px 0}
+.karty{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px}
+.karta{margin:0;text-align:center}
+.karta .ramka{display:block;border-radius:10px;overflow:hidden;box-shadow:0 10px 22px rgba(60,30,10,.45);transition:transform .25s,box-shadow .25s;background:#2a120c}
+.karta .ramka img{width:100%;aspect-ratio:146/314;object-fit:cover}
+.karta:hover .ramka{transform:translateY(-6px);box-shadow:0 16px 30px rgba(60,30,10,.55),0 0 0 2px var(--zloto)}
+.karta figcaption{font-size:17px;line-height:1.4;margin-top:12px;color:var(--atrament-jasny);font-style:italic}
+.fachy{margin:46px 0 0;padding:26px 28px;border:1px solid rgba(90,63,40,.5);border-radius:6px;background:rgba(255,248,225,.4)}
+.fachy h3{font-family:var(--f-tytul);font-size:20px;letter-spacing:.06em;margin:0 0 6px;color:var(--krew);text-align:center}
+.fachy > p{text-align:center;margin:0 0 18px;font-style:italic;color:var(--atrament-jasny)}
+.fachy dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 26px;margin:0}
+.fachy dt{font-family:var(--f-tytul);font-weight:700;font-size:17px;color:var(--atrament)}
+.fachy dd{margin:2px 0 0;font-size:16.5px;line-height:1.4;color:var(--atrament-jasny)}
+.panorama{margin-top:40px;width:100%;height:auto;mix-blend-mode:multiply;opacity:.9}
+
+/* ---------- Kompendium (kafle) ---------- */
+.kompendium{padding-block:58px 64px;background:
+  radial-gradient(ellipse at 50% 0%,rgba(110,30,20,.35),transparent 60%),#1a0f0b}
+.kompendium .naglowek{color:var(--zloto-jasne)}
+.kompendium .podtytul{text-align:center;font-style:italic;color:#d9c094;margin:-14px 0 30px;font-size:20px}
+.kafle{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.kafel{display:block;padding:0;border:0;background:none;cursor:pointer;border-radius:8px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.55);transition:transform .22s,box-shadow .22s}
+.kafel img{width:100%;aspect-ratio:588/164;object-fit:cover}
+.kafel:hover,.kafel:focus-visible{transform:translateY(-3px);box-shadow:0 0 0 2px var(--zloto),0 0 26px rgba(240,200,110,.35),0 12px 24px rgba(0,0,0,.6);outline:none}
+
+/* ---------- okno szczegółów ---------- */
+dialog{max-width:min(720px,calc(100vw - 32px));width:100%;padding:0;border:0;border-radius:10px;color:var(--atrament);background:transparent}
+dialog::backdrop{background:rgba(15,6,4,.78);backdrop-filter:blur(3px)}
+.zwoj{position:relative;border:3px solid #b58b43;outline:2px solid #4a2a0f;border-radius:10px;padding:30px 34px 28px;max-height:min(80vh,760px);overflow:auto}
+.zwoj h3{font-family:var(--f-tytul);color:var(--krew);font-size:28px;margin:0 0 4px;text-wrap:balance}
+.zwoj .motto{font-style:italic;margin:0 0 16px;color:var(--atrament-jasny);font-size:19px}
+.zwoj p,.zwoj li{font-size:19px}
+.zwoj ul{padding-left:22px;margin:8px 0 14px}
+.zwoj li{margin-bottom:6px}
+.zwoj b{color:#5a1010}
+.zamknij{display:block;margin:22px auto 0;font-family:var(--f-tytul);font-size:14px;letter-spacing:.1em;padding:10px 38px;border-radius:999px;border:2px solid #d79b8b;background:linear-gradient(180deg,#b52a22,#7d1410);color:#fff3e0;cursor:pointer}
+.zamknij:hover,.zamknij:focus-visible{filter:brightness(1.12);outline:none;box-shadow:0 0 14px rgba(200,60,40,.6)}
+
+/* ---------- Świat ---------- */
+.swiat{padding-block:58px 64px}
+.sceny{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.scena{margin:0;background:#2a1711;border-radius:8px;overflow:hidden;box-shadow:0 10px 22px rgba(60,30,10,.4)}
+.scena img{width:100%;aspect-ratio:378/238;object-fit:cover;transition:transform .5s}
+.scena:hover img{transform:scale(1.04)}
+.scena figcaption{padding:14px 16px 16px;color:#ecd9b1}
+.scena b{display:block;font-family:var(--f-tytul);font-size:17px;color:var(--zloto-jasne);margin-bottom:4px;letter-spacing:.03em}
+.scena span{font-size:16.5px;line-height:1.4;display:block}
+
+/* ---------- Jak dołączyć ---------- */
+.dolacz{padding-block:58px 60px;background:
+  radial-gradient(ellipse at 50% 0%,rgba(120,30,20,.35),transparent 65%),#1d110c}
+.dolacz .naglowek{color:var(--zloto-jasne)}
+.kroki{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:k}
+.kroki li{counter-increment:k;position:relative;padding:34px 20px 22px;border:1px solid #8c6a33;border-radius:8px;background:linear-gradient(180deg,rgba(122,23,23,.35),rgba(40,12,10,.6));min-width:0}
+.kroki li::before{content:counter(k,upper-roman);position:absolute;top:-20px;left:50%;transform:translateX(-50%);width:42px;height:42px;display:grid;place-items:center;border-radius:50%;font-family:var(--f-tytul);font-weight:700;font-size:16px;color:#3a1a08;background:radial-gradient(circle at 35% 30%,#fff0c2,#d6ad5c 60%,#9a7130);box-shadow:0 0 0 2px #3a1a08}
+.kroki h3{font-family:var(--f-tytul);font-size:18px;color:var(--zloto-jasne);margin:0 0 8px;text-align:center}
+.kroki p{margin:0;font-size:17.5px;line-height:1.45;color:#e8d5ad;text-align:center}
+.kontakt{margin:34px auto 0;max-width:680px;text-align:center;font-size:19px;color:#e2c995}
+.mail{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.mail code{font-family:var(--f-tekst);font-weight:700;font-size:22px;color:var(--zloto-jasne);user-select:all}
+.mail button{font-family:var(--f-tytul);font-size:12px;letter-spacing:.08em;padding:6px 12px;border-radius:3px;border:1px solid #b38a45;background:transparent;color:var(--zloto-jasne);cursor:pointer}
+.mail button:hover,.mail button:focus-visible{background:rgba(214,173,92,.15);outline:none}
+
+/* ---------- wezwanie na dole ---------- */
+.cta{position:relative;background:#3a0b0b}
+.cta-obraz{position:relative;max-width:1920px;margin:0 auto;aspect-ratio:1024/196}
+.cta-obraz img{width:100%;height:100%;object-fit:cover}
+.hs-cta{left:36.4%;top:47%;width:27.2%;height:30%}
+
+/* ---------- stopka ---------- */
+footer{background:#120a07;border-top:2px solid #6e5227;padding-block:28px 34px;color:#bfa77c;font-size:16px}
+footer .wew{display:flex;align-items:center;gap:22px;flex-wrap:wrap;justify-content:space-between}
+footer .marka span{font-size:20px}
+footer p{margin:0;max-width:560px}
+
+/* ---------- responsywność ---------- */
+@media (max-width:1020px){
+  .menu{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:#3a0a0a;border-bottom:2px solid #9b7536;padding:8px max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px))}
+  .menu.otwarte{display:flex}
+  .menu a{padding:12px 8px;border-bottom:1px solid rgba(214,173,92,.2);border-radius:0}
+  .burger{display:block}
+  .cechy ul{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}
+  .cechy li:nth-child(4){border-left:0}
+  .karty{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .fachy dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sceny{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kroki{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}
+}
+@media (max-width:760px){
+  body{font-size:18px}
+  .hero-mobile{display:flex}
+  .o-siatka{grid-template-columns:1fr;gap:20px}
+  .fakty{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .kafle{grid-template-columns:1fr}
+  .cta-obraz{aspect-ratio:auto}
+  .cta-obraz img{aspect-ratio:1024/196;height:auto}
+  .hs-cta{display:none}
+  .cta-mobile{display:flex!important}
+}
+@media (max-width:560px){
+  .marka span{font-size:20px}
+  .cechy ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cechy li{border-left:0}
+  .cechy li:last-child{grid-column:1/-1}
+  .karty{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .karta:last-child{grid-column:1/-1;width:calc(50% - 7px);justify-self:center}
+  .fachy{padding:20px 16px}
+  .fachy dl{grid-template-columns:1fr}
+  .sceny{grid-template-columns:1fr}
+  .kroki{grid-template-columns:1fr}
+  .zwoj{padding:24px 20px}
+  .btn{font-size:19px;padding:10px 20px}
+  .fakty b{font-size:17px}
+}
+.cta-mobile{display:none;justify-content:center;padding-block:16px 22px;background:#3a0b0b}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wew">
+    <a class="marka" href="#start" aria-label="Crown & Soil – strona główna">
+      <img src="img/herb-maly.jpg" alt="">
+      <span>Crown &amp; Soil</span>
+    </a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+    <ul class="menu" id="menu">
+      <li><a href="#start" class="aktywny">Strona główna</a></li>
+      <li><a href="#o-serwerze">O serwerze</a></li>
+      <li><a href="#rozgrywka">Rozgrywka</a></li>
+      <li><a href="#swiat">Świat</a></li>
+      <li><a href="#jak-dolaczyc">Jak dołączyć</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="start">
+    <div class="hero-obraz">
+      <h1>Crown &amp; Soil – Twoje życie. Twoja historia. Twoje przeznaczenie.</h1>
+      <img src="img/hero.jpg" alt="Rycerz w czerwonym płaszczu z białym krzyżem patrzy na zamek i miasteczko z targiem. Na środku herb z koroną i napis Crown & Soil." fetchpriority="high">
+      <a class="hotspot hs-graj" href="#jak-dolaczyc" aria-label="Dołącz do gry"></a>
+      <a class="hotspot hs-discord js-discord" href="#jak-dolaczyc" aria-label="Discord" rel="noopener"></a>
+    </div>
+    <div class="hero-mobile">
+      <a class="btn btn-krew" href="#jak-dolaczyc"><svg viewBox="0 0 32 24" aria-hidden="true"><path fill="#f0c564" d="M2 6l7 6 7-10 7 10 7-6-3 15H5z"/><rect x="5" y="20" width="22" height="3" fill="#c99b3c"/></svg>Dołącz do gry</a>
+      <a class="btn btn-pergamin js-discord" href="#jak-dolaczyc" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#2e1d12" d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18.2 18.2 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.7.1 18.2a19.8 19.8 0 0 0 6 3l1.3-2.1-2-1 .5-.4a14 14 0 0 0 12.1 0l.5.4-2 1 1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.2-.9-9.8-3.5-13.8zM8 15.4c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg>Discord</a>
+    </div>
+    <div class="zlota-linia"></div>
+  </section>
+
+  <section class="pergamin o-serwerze" id="o-serwerze">
+    <div class="wew">
+      <div class="naglowek"><h2>O serwerze</h2></div>
+      <div class="o-siatka">
+        <figure><img src="img/szkic-miasto.jpg" alt="Szkic średniowiecznego miasta z zamkiem na wzgórzu" loading="lazy"></figure>
+        <div class="o-tekst">
+          <p class="wstep">Crown &amp; Soil to serwer roleplay w Kingdom Come: Deliverance II, osadzony w Królestwie Czeskim roku pańskiego 1403.</p>
+          <p>To świat polityki, rzemiosła, handlu i codziennego życia. Kopiesz rudę, kujesz miecze, łowisz ryby, prowadzisz wozy z towarem między miastami albo pilnujesz porządku jako strażnik. Każda postać zaczyna od zera i sama pracuje na swoje imię.</p>
+          <p>Nie ma tu gotowych bohaterów. Są gracze, ich decyzje i to, co z nich wynika.</p>
+          <ul class="fakty">
+            <li><b>1403</b><span>Królestwo Czeskie</span></li>
+            <li><b>Do 100</b><span>poziomów w każdym fachu</span></li>
+            <li><b>2 miasta</b><span>Miskovice i Suchodol</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cechy" aria-label="Najważniejsze cechy serwera">
+    <div class="wew">
+      <ul>
+        <li><img src="img/ikona3.jpg" alt=""><h3>Realistyczny roleplay</h3><p>Twórz postać, rozwijaj jej historię i wpływaj na świat.</p></li>
+        <li><img src="img/ikona1.jpg" alt=""><h3>Gospodarka i rzemiosło</h3><p>Handluj, wytwarzaj, wydobywaj i buduj swój majątek.</p></li>
+        <li><img src="img/ikona0.jpg" alt=""><h3>Władza i urzędy</h3><p>Pan, rządca, wójt i sędzia decydują o losach miasta.</p></li>
+        <li><img src="img/ikona2.jpg" alt=""><h3>Prawo i straż</h3><p>Grzywny, dyby i zezwolenia. Za kłusownictwo się płaci.</p></li>
+        <li><img src="img/ikona4.jpg" alt=""><h3>Żywy świat</h3><p>Najazdy, konwoje, targi i karczmy pełne ludzi.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="pergamin droga" id="rozgrywka">
+    <div class="wew">
+      <div class="naglowek"><h2>Wybierz swoją drogę</h2></div>
+      <div class="karty">
+        <figure class="karta"><span class="ramka"><img src="img/fach0.jpg" alt="Górnik z kilofem" loading="lazy"></span><figcaption>Kopie rudę i kamień w kopalniach pod okiem magazyniera.</figcaption></figure>
+        <figure class="karta"><span class="ramka"><img src="img/fach1.jpg" alt="Kowal przy kowadle" loading="lazy"></span><figcaption>Kuje narzędzia i broń. Lepszy kowal to wyższa jakość wyrobu.</figcaption></figure>
+        <figure class="karta"><span class="ramka"><img src="img/fach2.jpg" alt="Kupiec z sakiewką" loading="lazy"></span><figcaption>Handluje w domu aukcyjnym, prowadzi stragan i konwoje.</figcaption></figure>
+        <figure class="karta"><span class="ramka"><img src="img/fach3.jpg" alt="Rycerz w zbroi" loading="lazy"></span><figcaption>Służy panu i straży, pilnuje prawa i odpiera najazdy.</figcaption></figure>
+        <figure class="karta"><span class="ramka"><img src="img/fach4.jpg" alt="Chłop z widłami" loading="lazy"></span><figcaption>Uprawia pola, strzyże owce i żywi całe miasto.</figcaption></figure>
+      </div>
+
+      <div class="fachy">
+        <h3>Fachy na serwerze</h3>
+        <p>Każdy fach ma własne poziomy do 100, drzewko umiejętności odblokowywane co 10 poziomów i zestaw startowy narzędzi.</p>
+        <dl>
+          <div><dt>Górnik</dt><dd>Kilof górnika, skały i punkty kopania, urobek do magazynu miejskiego.</dd></div>
+          <div><dt>Kowal</dt><dd>Warsztat przy kowadle i wyroby w jakości od I do IV.</dd></div>
+          <div><dt>Płatnerz</dt><dd>Zbroje i elementy pancerza dla straży i rycerstwa.</dd></div>
+          <div><dt>Myśliwy</dt><dd>Łowy z zezwoleniem, skóry zależne od poziomu.</dd></div>
+          <div><dt>Rybak</dt><dd>Wędka, mini-gra przy łowieniu i kosze ryb na sprzedaż.</dd></div>
+          <div><dt>Drwal</dt><dd>Siekiera, drewno z lasu i zlecenia dla miasta.</dd></div>
+          <div><dt>Rolnik</dt><dd>Motyka i sierp, pola uprawne, plony i owce.</dd></div>
+          <div><dt>Zielarz</dt><dd>Zioła z łąk i lasów dla cyrulików i alchemików.</dd></div>
+        </dl>
+      </div>
+    </div>
+    <img class="panorama" src="img/panorama.jpg" alt="" loading="lazy">
+  </section>
+
+  <section class="kompendium" id="kompendium">
+    <div class="wew">
+      <div class="naglowek"><h2>Księga królestwa</h2></div>
+      <p class="podtytul">Wybierz rozdział, aby poznać szczegóły.</p>
+      <div class="kafle">
+        <button class="kafel" data-r="lore"><img src="img/kafel0.jpg" alt="Świat i Lore" loading="lazy"></button>
+        <button class="kafel" data-r="profesje"><img src="img/kafel1.jpg" alt="Profesje" loading="lazy"></button>
+        <button class="kafel" data-r="gospodarka"><img src="img/kafel2.jpg" alt="Gospodarka" loading="lazy"></button>
+        <button class="kafel" data-r="frakcje"><img src="img/kafel3.jpg" alt="Frakcje" loading="lazy"></button>
+        <button class="kafel" data-r="prawo"><img src="img/kafel4.jpg" alt="Prawo" loading="lazy"></button>
+        <button class="kafel" data-r="nieruchomosci"><img src="img/kafel5.jpg" alt="Nieruchomości" loading="lazy"></button>
+        <button class="kafel" data-r="mapa"><img src="img/kafel6.jpg" alt="Mapa Świata" loading="lazy"></button>
+        <button class="kafel" data-r="kroniki"><img src="img/kafel7.jpg" alt="Kroniki Serwera" loading="lazy"></button>
+        <button class="kafel" data-r="regulamin"><img src="img/kafel8.jpg" alt="Regulamin" loading="lazy"></button>
+        <button class="kafel" data-r="poradnik"><img src="img/kafel9.jpg" alt="Poradnik Nowego Gracza" loading="lazy"></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="pergamin swiat" id="swiat">
+    <div class="wew">
+      <div class="naglowek"><h2>Świat Crown &amp; Soil</h2></div>
+      <div class="sceny">
+        <figure class="scena"><img src="img/scena0.jpg" alt="Targ w mieście pod bramą" loading="lazy"><figcaption><b>Miasta i targi</b><span>Miskovice i Suchodol: pisarz, lichwiarz, dom aukcyjny, magazyn miejski i stragany graczy.</span></figcaption></figure>
+        <figure class="scena"><img src="img/scena1.jpg" alt="Wędrowiec z koniem na wiejskiej drodze" loading="lazy"><figcaption><b>Szlaki i konwoje</b><span>Mistrzowie konwojów dają zlecenia przewozu. Wóz za plecami, kaucja w sakiewce, droga przed tobą.</span></figcaption></figure>
+        <figure class="scena"><img src="img/scena2.jpg" alt="Zamek na wzgórzu nad lasem" loading="lazy"><figcaption><b>Zamki i władza</b><span>Urzędy, skarbiec miasta, rody i ich ambicje. Czasem także najazd pod bramy.</span></figcaption></figure>
+        <figure class="scena"><img src="img/scena3.jpg" alt="Karczma pełna ludzi przy świecach" loading="lazy"><figcaption><b>Karczmy i izby</b><span>Jadło, kości, muzyka grajka i izby do wynajęcia na noc albo na dłużej.</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="dolacz" id="jak-dolaczyc">
+    <div class="wew">
+      <div class="naglowek"><h2>Jak dołączyć</h2></div>
+      <ol class="kroki">
+        <li><h3>Kup grę</h3><p>Potrzebujesz Kingdom Come: Deliverance II na Steam.</p></li>
+        <li><h3>Wejdź na Discord</h3><p>Tam są ogłoszenia, regulamin, adres serwera i pomoc dla nowych.</p></li>
+        <li><h3>Pobierz paczkę</h3><p>Zainstaluj mod serwera z kanału zmian. Bez niego nie zobaczysz nowych przedmiotów.</p></li>
+        <li><h3>Stwórz postać</h3><p>Połącz się z serwerem, wybierz fach i zacznij swoją historię.</p></li>
+      </ol>
+      <div class="kontakt">
+        Sprawy do ekipy serwera i współpraca:
+        <div class="mail"><code id="mail">crownandsoil.rp@gmail.com</code><button id="kopiuj" type="button">Kopiuj</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" aria-label="Dołącz do gry">
+    <div class="cta-obraz">
+      <img src="img/cta.jpg" alt="Gotów na nową historię? Panorama średniowiecznego miasta o zmierzchu." loading="lazy">
+      <a class="hotspot hs-cta" href="#jak-dolaczyc" aria-label="Dołącz do gry"></a>
+    </div>
+    <div class="cta-mobile"><a class="btn btn-krew js-discord" href="#jak-dolaczyc">Dołącz do gry</a></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wew">
+    <a class="marka" href="#start"><img src="img/herb-maly.jpg" alt=""><span>Crown &amp; Soil</span></a>
+    <p>Serwer roleplay Kingdom Come: Deliverance II. Projekt fanowski, niezwiązany z Warhorse Studios ani Deep Silver.</p>
+  </div>
+</footer>
+
+<dialog id="okno" aria-labelledby="okno-tytul">
+  <div class="zwoj pergamin">
+    <div id="okno-tresc"></div>
+    <button class="zamknij" id="zamknij" type="button">Zamknij / Esc</button>
+  </div>
+</dialog>
+
+<script>
+// Link do Discorda wstawimy, gdy będzie gotowe zaproszenie.
+const DISCORD = "";
+if (DISCORD) document.querySelectorAll(".js-discord").forEach(a => { a.href = DISCORD; a.target = "_blank"; });
+
+const R = {
+  lore:{t:"Świat i Lore",m:"Czechy, Anno Domini 1403.",h:`<p>Król Wacław IV siedzi w niewoli u własnego brata Zygmunta. Możni dzielą kraj między siebie, a na drogach grasują najemnicy i rozbójnicy.</p><p>Z dala od wielkiej polityki toczy się zwykłe życie: w kopalniach, kuźniach, na polach i targach. To ono jest sercem serwera. Twoja postać nie jest wybrańcem, tylko człowiekiem swoich czasów.</p>`},
+  profesje:{t:"Profesje",m:"Fach to chleb, imię i miejsce w mieście.",h:`<ul><li><b>Osiem fachów:</b> górnik, kowal, płatnerz, myśliwy, rybak, drwal, rolnik i zielarz.</li><li><b>Poziomy do 100</b> i drzewko umiejętności, które odblokowuje się co 10 poziomów. Za awanse dostajesz tytuły z epoki.</li><li><b>Zestaw startowy:</b> każdy fach zaczyna z własnym narzędziem, na przykład kilofem, wędką, siekierą albo łukiem ze strzałami.</li><li><b>Jakość wyrobów</b> od I do IV zależy od umiejętności rzemieślnika.</li></ul>`},
+  gospodarka:{t:"Gospodarka",m:"Każdy grosz ktoś musiał zarobić.",h:`<ul><li><b>Dom aukcyjny</b> z licytacjami i szybką sprzedażą.</li><li><b>Lichwiarz:</b> pożyczki, przelewy i opłaty za dobytek.</li><li><b>Magazyn miejski</b> skupuje drewno, ryby, kamień i rudę.</li><li><b>Mistrzowie konwojów</b> zlecają przewóz towarów między miastami. Wóz wynajmujesz albo jedziesz własnym.</li><li><b>Skarbiec miasta</b> prowadzi pisarz. Trafiają tam opłaty i podatki.</li></ul>`},
+  frakcje:{t:"Frakcje i urzędy",m:"Kto rządzi miastem, ten pisze jego prawa.",h:`<p>Gracze zakładają <b>rody</b> i stronnictwa. Nowe rody ogłaszamy na Discordzie, gdzie łatwo znaleźć ludzi do wspólnej gry.</p><ul><li><b>Pan</b> i <b>rządca</b> zarządzają włościami.</li><li><b>Wójt</b> prowadzi sprawy miasta i tablicę zleceń.</li><li><b>Sędzia</b> rozstrzyga spory i wydaje wyroki.</li><li><b>Straż</b> pilnuje porządku na ulicach i drogach.</li></ul>`},
+  prawo:{t:"Prawo",m:"Przed prawem są równi, przed strażą niekoniecznie.",h:`<ul><li>Straż może <b>związać</b> podejrzanego, przeszukać go i odprowadzić do <b>dybów</b>.</li><li>Za wykroczenia sąd nakłada <b>grzywny</b>.</li><li><b>Kłusownictwo</b> kosztuje 1000 groszy kary. Zezwolenie na polowanie kupisz u kramarza za 500 groszy, jeśli jesteś zameldowany w mieście.</li><li>Ranny nie umiera od razu. Ma 10 minut, żeby ktoś zaniósł go do <b>cyrulika</b>, na plecach, koniem albo wozem.</li></ul>`},
+  nieruchomosci:{t:"Nieruchomości",m:"Własny dach nad głową to pierwszy krok do znaczenia.",h:`<ul><li><b>Domy na sprzedaż</b> w miastach. Klucze możesz dorobić i dać zaufanym ludziom.</li><li>Dom można <b>sprzedać innemu graczowi</b> albo przyjąć jego ofertę kupna.</li><li><b>Izby w karczmie</b> wynajmiesz na krótko, zanim stać cię będzie na własny kąt.</li><li><b>Konie u woźnicy</b> i <b>wozy u mistrza konwojów</b> to dobytek, który też trzeba utrzymać.</li></ul>`},
+  mapa:{t:"Mapa Świata",m:"Od Miskovic po Suchodol.",h:`<p>Na mapie znajdziesz miasta z ich urzędami, kopalnie, łowiska, pola uprawne i tereny łowieckie. Ważne miejsca serwer oznacza ikonami na mapie w grze.</p><p>Pełną mapę z opisami miejsc opublikujemy tutaj wkrótce.</p>`},
+  kroniki:{t:"Kroniki Serwera",m:"Co się wydarzyło w królestwie.",h:`<p>Tu będziemy spisywać najważniejsze wydarzenia: wybory urzędników, najazdy, wojny rodów i wielkie transakcje.</p><p>Do czasu pierwszych wpisów ogłoszenia i zmiany na serwerze znajdziesz na Discordzie w kategorii <b>Obwieszczenia</b> i <b>Kronika</b>.</p>`},
+  regulamin:{t:"Regulamin",m:"Najważniejsze zasady w skrócie.",h:`<ul><li>Grasz swoją postacią przez cały czas. Sprawy spoza gry załatwiasz na Discordzie.</li><li>Nie wykorzystujesz w grze wiedzy, której twoja postać nie może mieć.</li><li>Nie zabijasz bez powodu fabularnego i dajesz innym szansę na reakcję.</li><li>Szanujesz innych graczy, także poza grą.</li><li>Błędy gry zgłaszasz ekipie, a nie wykorzystujesz.</li></ul><p>Pełny regulamin z karami jest na naszym Discordzie.</p>`},
+  poradnik:{t:"Poradnik Nowego Gracza",m:"Pierwsze kroki w 1403 roku.",h:`<ul><li>Stwórz postać z imieniem i nazwiskiem z epoki.</li><li>Wybierz fach. Dostaniesz narzędzie na start.</li><li>Zamelduj się w mieście u pisarza. Bez tego nie kupisz zezwoleń.</li><li>Zarabiaj, sprzedając urobek w magazynie miejskim albo na aukcji.</li><li>Pod <b>F2</b> masz menu postaci, a pod <b>F6</b> gesty.</li><li>Pytaj na Discordzie w kategorii <b>Centrum pomocy</b>.</li></ul>`}
+};
+const okno = document.getElementById("okno"), tresc = document.getElementById("okno-tresc");
+document.querySelectorAll(".kafel").forEach(k => k.addEventListener("click", () => {
+  const r = R[k.dataset.r];
+  tresc.innerHTML = `<h3 id="okno-tytul">${r.t}</h3><p class="motto">${r.m}</p>${r.h}`;
+  okno.showModal();
+}));
+document.getElementById("zamknij").addEventListener("click", () => okno.close());
+okno.addEventListener("click", e => { if (e.target === okno) okno.close(); });
+
+const burger = document.getElementById("burger"), menu = document.getElementById("menu");
+burger.addEventListener("click", () => { const o = menu.classList.toggle("otwarte"); burger.setAttribute("aria-expanded", o); });
+menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => { menu.classList.remove("otwarte"); burger.setAttribute("aria-expanded", false); }));
+
+// Podświetlenie aktywnej pozycji menu
+const sekcje = ["start","o-serwerze","rozgrywka","swiat","jak-dolaczyc"].map(id => document.getElementById(id));
+const linki = [...menu.querySelectorAll("a")];
+addEventListener("scroll", () => {
+  let akt = 0; sekcje.forEach((s,i) => { if (s.getBoundingClientRect().top < 140) akt = i; });
+  linki.forEach((l,i) => l.classList.toggle("aktywny", i === akt));
+}, {passive:true});
+
+document.getElementById("kopiuj").addEventListener("click", async e => {
+  const b = e.currentTarget;
+  try { await navigator.clipboard.writeText("crownandsoil.rp@gmail.com"); b.textContent = "Skopiowano"; }
+  catch { const r = document.createRange(); r.selectNodeContents(document.getElementById("mail")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Zaznaczono"; }
+  setTimeout(() => b.textContent = "Kopiuj", 2000);
+});
+</script>
+</body>
+</html>

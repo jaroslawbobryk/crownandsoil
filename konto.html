@@ -95,12 +95,13 @@
         <h2>Połącz z grą</h2>
         <ol class="kroki-polacz">
           <li>Wejdź do gry na serwer Crown &amp; Soil.</li>
-          <li>Wpisz na czacie <code>/strona</code> – dostaniesz kod, np. <b>K7M-42Q</b> (ważny 10 minut).</li>
-          <li>Wpisz kod poniżej.</li>
+          <li>Wpisz na czacie <code>/strona</code> – dostaniesz kod, np. <b>K7M-42Q</b> (ważny 10 minut). W okienku z kodem kliknij „Kopiuj kod”.</li>
+          <li>Kliknij w pole poniżej i wklej kod (<b>Ctrl+V</b>) albo go przepisz.</li>
         </ol>
         <form id="f-kod" class="kod-wiersz" novalidate>
           <label class="ukryj" for="kod">Kod z gry</label>
-          <input id="kod" name="kod" autocomplete="one-time-code" inputmode="text" maxlength="9" placeholder="K7M-42Q" spellcheck="false" required>
+          <input id="kod" name="kod" autocomplete="one-time-code" inputmode="text" maxlength="200" placeholder="K7M-42Q" spellcheck="false" required>
+          <button class="btn btn-pergamin" type="button" id="wklej" title="Wklej kod skopiowany w grze" hidden>Wklej</button>
           <button class="btn btn-krew" type="submit">Połącz</button>
         </form>
         <p class="uwaga">Jedno konto gry łączy się z jednym kontem strony. Strona tylko pokazuje dane – niczego w grze nie zmienia.</p>

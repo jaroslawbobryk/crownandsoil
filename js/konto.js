@@ -130,10 +130,30 @@ $("f-zmien-haslo").addEventListener("submit", (e) => { e.preventDefault(); const
 $("wyloguj").addEventListener("click", async () => { await sb.auth.signOut(); komunikat("Wylogowano."); });
 
 // ---------- połącz z grą ----------
-$("kod").addEventListener("input", (e) => {
-  const c = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6);
-  e.target.value = c.length > 3 ? c.slice(0, 3) + "-" + c.slice(3) : c;
-});
+// 7.12 (właściciel: „jakby można było to skopiować”): wklejony kod w każdej postaci – „K7M-42Q”, „k7m 42q”, „K7M42Q” albo cała
+// linia z czatu („Kod do strony: K7M-42Q (ważny 10 minut)…”) – zostaje sam kod. Znaki kodu jak w grze: bez I, L, O, 0, 1.
+const ZN_KODU = "[A-HJKMNP-Z2-9]";
+function samKod(t) {
+  const T = String(t || "").toUpperCase();
+  const m = T.match(new RegExp("(" + ZN_KODU + "{3})-(" + ZN_KODU + "{3})(?![A-Z0-9])"))
+    || T.match(new RegExp("(?:^|[^A-Z0-9])(" + ZN_KODU + "{3})\\s?(" + ZN_KODU + "{3})(?![A-Z0-9])"));
+  return m ? m[1] + m[2] : T.replace(/[^A-Z0-9]/g, "").slice(0, 6);
+}
+const ladnyKod = (c) => (c.length > 3 ? c.slice(0, 3) + "-" + c.slice(3) : c);
+$("kod").addEventListener("input", (e) => { e.target.value = ladnyKod(samKod(e.target.value)); });
+// przycisk „Wklej” – tylko tam, gdzie przeglądarka pozwala czytać schowek (zapyta o zgodę)
+if (navigator.clipboard && typeof navigator.clipboard.readText === "function") {
+  const b = $("wklej");
+  b.hidden = false;
+  b.addEventListener("click", async () => {
+    try {
+      const c = samKod(await navigator.clipboard.readText());
+      if (c.length !== 6) return komunikat("W schowku nie ma kodu z gry. W grze wpisz /strona i kliknij „Kopiuj kod”.", true);
+      $("kod").value = ladnyKod(c);
+      $("f-kod").querySelector('button[type="submit"]').focus();
+    } catch (e) { komunikat("Przeglądarka nie dała dostępu do schowka – kliknij w pole kodu i naciśnij Ctrl+V.", true); }
+  });
+}
 $("f-kod").addEventListener("submit", (e) => {
   e.preventDefault();
   const f = e.currentTarget;

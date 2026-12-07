@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="img/herb-maly.jpg">
+<title>Moje konto – Crown & Soil</title>
+<meta name="description" content="Konto gracza Crown & Soil – postacie, fachy, miasta, majątek i ekwipunek z serwera.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap">
+<link rel="stylesheet" href="css/konto.css?v=1">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wew">
+    <a class="marka" href="index.html" aria-label="Crown & Soil – strona główna">
+      <img src="img/herb-maly.jpg" alt="">
+      <span>Crown &amp; Soil</span>
+    </a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+    <ul class="menu" id="menu">
+      <li><a href="index.html">Strona główna</a></li>
+      <li><a href="index.html#o-serwerze">O serwerze</a></li>
+      <li><a href="index.html#na-serwerze">Na serwerze</a></li>
+      <li><a href="index.html#jak-dolaczyc">Jak dołączyć</a></li>
+      <li><a href="konto.html" class="aktywny" aria-current="page">Moje konto</a></li>
+    </ul>
+  </div>
+</header>
+
+<main class="konto">
+  <div class="wew">
+
+    <p class="ladowanie" id="ladowanie">Otwieram księgę…</p>
+    <p class="komunikat" id="komunikat" role="status" hidden></p>
+
+    <!-- ===== nie zalogowany ===== -->
+    <section class="brama" id="brama" hidden aria-labelledby="brama-tytul">
+      <div class="karta-wejscia pergamin">
+        <h1 id="brama-tytul">Konto gracza</h1>
+        <p class="wstep">Zaloguj się, połącz konto z grą i zobacz swoje postacie: fachy, miasta, majątek i ekwipunek – prosto z serwera.</p>
+        <div class="zakladki" role="tablist" aria-label="Logowanie">
+          <button type="button" role="tab" id="z-logowanie" aria-controls="f-logowanie" aria-selected="true">Zaloguj</button>
+          <button type="button" role="tab" id="z-rejestracja" aria-controls="f-rejestracja" aria-selected="false" tabindex="-1">Załóż konto</button>
+          <button type="button" role="tab" id="z-reset" aria-controls="f-reset" aria-selected="false" tabindex="-1">Nie pamiętam hasła</button>
+        </div>
+
+        <form id="f-logowanie" class="formularz" role="tabpanel" aria-labelledby="z-logowanie" novalidate>
+          <label>E-mail <input type="email" name="email" autocomplete="email" required></label>
+          <label>Hasło <input type="password" name="haslo" autocomplete="current-password" required></label>
+          <button class="btn btn-krew" type="submit">Zaloguj się</button>
+        </form>
+
+        <form id="f-rejestracja" class="formularz" role="tabpanel" aria-labelledby="z-rejestracja" hidden novalidate>
+          <label>E-mail <input type="email" name="email" autocomplete="email" required></label>
+          <label>Hasło <small>(co najmniej 8 znaków)</small> <input type="password" name="haslo" autocomplete="new-password" minlength="8" required></label>
+          <label>Powtórz hasło <input type="password" name="haslo2" autocomplete="new-password" minlength="8" required></label>
+          <p class="uwaga">Na podany adres wyślemy wiadomość z linkiem. Konto działa po jego kliknięciu.</p>
+          <button class="btn btn-krew" type="submit">Załóż konto</button>
+        </form>
+
+        <form id="f-reset" class="formularz" role="tabpanel" aria-labelledby="z-reset" hidden novalidate>
+          <label>E-mail <input type="email" name="email" autocomplete="email" required></label>
+          <p class="uwaga">Wyślemy link do ustawienia nowego hasła.</p>
+          <button class="btn btn-krew" type="submit">Wyślij link</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== nowe hasło (link z maila) ===== -->
+    <section class="brama" id="nowe-haslo" hidden aria-labelledby="nh-tytul">
+      <div class="karta-wejscia pergamin">
+        <h1 id="nh-tytul">Nowe hasło</h1>
+        <form id="f-nowe-haslo" class="formularz" novalidate>
+          <label>Nowe hasło <small>(co najmniej 8 znaków)</small> <input type="password" name="haslo" autocomplete="new-password" minlength="8" required></label>
+          <label>Powtórz hasło <input type="password" name="haslo2" autocomplete="new-password" minlength="8" required></label>
+          <button class="btn btn-krew" type="submit">Zapisz hasło</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== zalogowany ===== -->
+    <section id="panel" hidden>
+      <div class="pasek-konta">
+        <h1>Moje konto</h1>
+        <span class="kto" id="kto"></span>
+        <button class="maly" type="button" id="wyloguj">Wyloguj</button>
+      </div>
+
+      <!-- połącz z grą -->
+      <div class="polacz pergamin" id="polacz" hidden>
+        <h2>Połącz z grą</h2>
+        <ol class="kroki-polacz">
+          <li>Wejdź do gry na serwer Crown &amp; Soil.</li>
+          <li>Wpisz na czacie <code>/strona</code> – dostaniesz kod, np. <b>K7M-42Q</b> (ważny 10 minut).</li>
+          <li>Wpisz kod poniżej.</li>
+        </ol>
+        <form id="f-kod" class="kod-wiersz" novalidate>
+          <label class="ukryj" for="kod">Kod z gry</label>
+          <input id="kod" name="kod" autocomplete="one-time-code" inputmode="text" maxlength="9" placeholder="K7M-42Q" spellcheck="false" required>
+          <button class="btn btn-krew" type="submit">Połącz</button>
+        </form>
+        <p class="uwaga">Jedno konto gry łączy się z jednym kontem strony. Strona tylko pokazuje dane – niczego w grze nie zmienia.</p>
+      </div>
+
+      <!-- moje postacie -->
+      <div id="moje" hidden>
+        <div class="naglowek"><h2>Moje postacie</h2></div>
+        <p class="pusto" id="brak-postaci" hidden>Serwer nie przysłał jeszcze danych postaci. Wejdź do gry – dane przyjdą w ciągu minuty.</p>
+        <nav class="wybor-postaci" id="wybor" aria-label="Postacie"></nav>
+        <div id="postac"></div>
+      </div>
+
+      <!-- ekipa -->
+      <div class="ekipa" id="ekipa" hidden>
+        <div class="naglowek"><h2>Ekipa – wszystkie postacie</h2></div>
+        <p class="uwaga jasna">Widok dla Administratorów i Właściciela – tylko do odczytu, do pomocy graczom.</p>
+        <label class="szukaj">Szukaj po imieniu <input type="search" id="szukaj" autocomplete="off"></label>
+        <div class="lista-ekipy" id="lista-ekipy"></div>
+        <div id="postac-ekipy"></div>
+      </div>
+
+      <!-- ustawienia konta -->
+      <details class="ustawienia">
+        <summary>Ustawienia konta</summary>
+        <div class="ust-siatka">
+          <form id="f-zmien-haslo" class="formularz" novalidate>
+            <h3>Zmień hasło</h3>
+            <label>Nowe hasło <input type="password" name="haslo" autocomplete="new-password" minlength="8" required></label>
+            <label>Powtórz hasło <input type="password" name="haslo2" autocomplete="new-password" minlength="8" required></label>
+            <button class="maly" type="submit">Zapisz hasło</button>
+          </form>
+          <div>
+            <h3>Połączenie z grą</h3>
+            <p id="stan-polaczenia">–</p>
+            <button class="maly" type="button" id="odlacz" hidden>Odłącz od gry</button>
+            <h3>Usuń konto strony</h3>
+            <p>Usuwa konto na stronie i połączenie z grą. Postacie w grze zostają.</p>
+            <button class="maly czerwony" type="button" id="usun">Usuń konto strony</button>
+          </div>
+        </div>
+      </details>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wew">
+    <a class="marka" href="index.html"><img src="img/herb-maly.jpg" alt=""><span>Crown &amp; Soil</span></a>
+    <p>Serwer roleplay Kingdom Come: Deliverance II. Projekt fanowski, niezwiązany z Warhorse Studios ani Deep Silver.</p>
+  </div>
+</footer>
+
+<script src="js/supabase-2.120.0.js"></script>
+<script src="js/konto.js?v=1"></script>
+</body>
+</html>

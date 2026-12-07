@@ -4,8 +4,8 @@
 "use strict";
 
 // Adres projektu i klucz PUBLICZNY (publishable) – mogą być jawne; dostęp do danych pilnują reguły w bazie.
-const SUPABASE_URL = "";
-const SUPABASE_KEY = "";
+const SUPABASE_URL = "https://jceqqiqjpoawuwbwuchm.supabase.co";
+const SUPABASE_KEY = "sb_publishable_HgHDzdKU965ZlXn-w-v3tg_wwWScHLM";
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined && txt !== null) e.textContent = String(txt); return e; };

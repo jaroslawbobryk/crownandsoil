@@ -1,0 +1,218 @@
+:root{
+  --tlo:#1a0f0b;
+  --krew:#7a1717;
+  --krew-ciemna:#3d0c0b;
+  --zloto:#d6ad5c;
+  --zloto-jasne:#f4dfa6;
+  --pergamin:#ead8b3;
+  --pergamin-ciemny:#d8c091;
+  --atrament:#2e1d12;
+  --atrament-jasny:#5a3f28;
+  --f-tytul:"Cinzel","Trajan Pro","Times New Roman",serif;
+  --f-tekst:"Cormorant Garamond","Garamond","Georgia",serif;
+  --szer:1180px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{background:var(--tlo);color:var(--pergamin);font-family:var(--f-tekst);font-size:19px;line-height:1.55;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wew{max-width:var(--szer);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* ---------- złote ramki i ozdobniki ---------- */
+.zlota-linia{height:3px;background:linear-gradient(90deg,transparent,#8a6427 8%,var(--zloto-jasne) 50%,#8a6427 92%,transparent)}
+.naglowek{display:flex;align-items:center;justify-content:center;gap:18px;margin:0 0 28px;text-align:center}
+.naglowek h2{font-family:var(--f-tekst);font-weight:700;font-size:clamp(30px,4.4vw,46px);line-height:1.1;margin:0;text-wrap:balance}
+.naglowek::before,.naglowek::after{content:"";flex:1;max-width:220px;height:14px;background:
+  radial-gradient(circle at center,currentColor 0 3px,transparent 3.5px) center/14px 14px no-repeat,
+  linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat;opacity:.75}
+.naglowek::before{background-position:right center,center}
+.naglowek::after{background-position:left center,center}
+
+/* ---------- pasek nawigacji ---------- */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--krew-ciemna)}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:
+  linear-gradient(180deg,#5a1010,#3a0a0a);border-bottom:2px solid #9b7536;box-shadow:0 6px 18px rgba(0,0,0,.55)}
+.nav .wew{display:flex;align-items:center;gap:20px;min-height:70px}
+.marka{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.marka img{width:48px;height:60px;object-fit:cover;object-position:50% 30%;-webkit-mask-image:radial-gradient(ellipse 48% 50% at 50% 50%,#000 70%,transparent 100%);mask-image:radial-gradient(ellipse 48% 50% at 50% 50%,#000 70%,transparent 100%)}
+.marka span{font-family:var(--f-tytul);font-weight:700;font-size:24px;letter-spacing:.02em;background:linear-gradient(180deg,#fff1c4,#d9a94f 60%,#a77a2f);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.menu{display:flex;gap:6px;margin-left:auto;list-style:none;padding:0;margin-block:0}
+.menu a{display:block;font-family:var(--f-tytul);font-size:13.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:var(--zloto-jasne);padding:9px 14px;border:1px solid transparent;border-radius:3px;transition:border-color .2s,background .2s}
+.menu a:hover,.menu a:focus-visible,.menu a.aktywny{border-color:#b38a45;background:rgba(0,0,0,.22);outline:none}
+.burger{display:none;margin-left:auto;background:none;border:1px solid #b38a45;color:var(--zloto-jasne);border-radius:3px;padding:8px 12px;font-family:var(--f-tytul);font-size:13px;letter-spacing:.1em;cursor:pointer}
+/* ---------- przyciski ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;font-family:var(--f-tekst);font-weight:700;font-size:22px;text-decoration:none;padding:12px 30px;border-radius:6px;cursor:pointer;transition:transform .2s,box-shadow .2s,filter .2s;border:2px solid #c99b4e;box-shadow:0 0 0 2px #3a1a08,0 6px 16px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,240,200,.35)}
+.btn:hover,.btn:focus-visible{transform:translateY(-2px);filter:brightness(1.08);outline:none;box-shadow:0 0 0 2px #3a1a08,0 0 22px rgba(240,200,110,.45),0 8px 20px rgba(0,0,0,.5)}
+.btn-krew{background:linear-gradient(180deg,#9c2020,#6a1010);color:var(--zloto-jasne)}
+.btn-pergamin{background:linear-gradient(180deg,#f6e8c6,#d9c08e);color:var(--atrament)}
+.btn svg{width:28px;height:28px;flex:none}
+
+/* ---------- pergamin ---------- */
+.pergamin{color:var(--atrament);background-color:var(--pergamin);background-image:
+  radial-gradient(ellipse at 20% 0%,rgba(255,250,230,.55),transparent 55%),
+  radial-gradient(ellipse at 100% 100%,rgba(150,110,60,.28),transparent 60%),
+  radial-gradient(ellipse at 0% 100%,rgba(150,110,60,.2),transparent 50%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .12 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+  box-shadow:inset 0 0 80px rgba(110,70,30,.35)}
+.pergamin .naglowek{color:var(--atrament)}
+
+/* ---------- stopka ---------- */
+footer{background:#120a07;border-top:2px solid #6e5227;padding-block:28px 34px;color:#bfa77c;font-size:16px}
+footer .wew{display:flex;align-items:center;gap:22px;flex-wrap:wrap;justify-content:space-between}
+footer .marka span{font-size:20px}
+footer p{margin:0;max-width:560px}
+
+
+/* =====================================================================================================================
+   Konto gracza (konto.html) – logowanie, „Połącz z grą”, „Moje postacie”, widok ekipy. Wspólne zmienne i pasek – jak index.html.
+   ===================================================================================================================== */
+body{min-height:100vh;display:flex;flex-direction:column}
+main.konto{flex:1;padding-block:40px 60px;background:
+  radial-gradient(ellipse at 50% 0%,rgba(120,30,20,.4),transparent 60%),#1d110c}
+.ladowanie{text-align:center;font-style:italic;color:#e2c995;font-size:21px;margin:60px 0}
+.komunikat{max-width:720px;margin:0 auto 22px;padding:12px 18px;border-radius:6px;border:1px solid #b38a45;background:rgba(40,20,10,.85);color:var(--zloto-jasne);text-align:center;font-size:19px}
+.komunikat.blad{border-color:#d0675a;background:rgba(90,14,12,.85);color:#ffe3d6}
+.ukryj{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+[hidden]{display:none !important}
+.przewin{overflow-x:auto;-webkit-overflow-scrolling:touch}
+code{font-family:var(--f-tytul);font-size:.9em;padding:1px 6px;border-radius:3px;background:rgba(122,23,23,.12);border:1px solid rgba(122,23,23,.3)}
+
+/* ---------- brama: logowanie, rejestracja, reset ---------- */
+.brama{display:flex;justify-content:center}
+.karta-wejscia{width:min(560px,100%);padding:34px 36px 30px;border-radius:8px;border:2px solid #9b7536;box-shadow:inset 0 0 80px rgba(110,70,30,.35),0 18px 40px rgba(0,0,0,.55)}
+.karta-wejscia h1{font-family:var(--f-tytul);font-size:30px;text-align:center;margin:0 0 6px;color:#5a1010}
+.wstep{text-align:center;font-style:italic;margin:0 0 20px;color:var(--atrament-jasny)}
+.zakladki{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}
+.zakladki button{font-family:var(--f-tytul);font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:8px 14px;border-radius:3px;border:1px solid rgba(90,63,40,.5);background:rgba(255,248,225,.4);color:var(--atrament);cursor:pointer}
+.zakladki button[aria-selected="true"]{background:linear-gradient(180deg,#9c2020,#6a1010);color:var(--zloto-jasne);border-color:#6a1010}
+.formularz{display:grid;gap:14px}
+.formularz label{display:grid;gap:4px;font-weight:700;font-size:18px}
+.formularz small{font-weight:500;color:var(--atrament-jasny)}
+input{font-family:var(--f-tekst);font-size:19px;padding:10px 12px;border-radius:4px;border:1px solid #8a6a40;background:#fffaf0;color:var(--atrament)}
+input:focus-visible{outline:2px solid #9c2020;outline-offset:1px}
+.formularz .btn{justify-self:center;margin-top:4px}
+.uwaga{font-size:16px;color:var(--atrament-jasny);margin:0;line-height:1.4}
+.uwaga.jasna{color:#d9c39a;text-align:center}
+
+/* ---------- panel ---------- */
+.pasek-konta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.pasek-konta h1{font-family:var(--f-tytul);font-size:30px;margin:0;color:var(--zloto-jasne)}
+.kto{color:#cdb489;font-size:17px;margin-left:auto}
+.maly{font-family:var(--f-tytul);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;padding:8px 16px;border-radius:999px;border:1px solid #b38a45;background:rgba(0,0,0,.25);color:var(--zloto-jasne);cursor:pointer}
+.maly:hover,.maly:focus-visible{background:rgba(214,173,92,.18);outline:none}
+.maly.czerwony{border-color:#d79b8b;background:linear-gradient(180deg,#b52a22,#7d1410);color:#fff3e0}
+.pergamin .maly{color:#3a1a08;border-color:#8a6a40;background:rgba(255,248,225,.5)}
+.pergamin .maly.czerwony{color:#fff3e0}
+
+.polacz{max-width:720px;margin:0 auto 30px;padding:28px 32px;border-radius:8px;border:2px solid #9b7536}
+.polacz h2{font-family:var(--f-tytul);font-size:24px;margin:0 0 10px;color:#5a1010;text-align:center}
+.kroki-polacz{margin:0 0 16px;padding-left:24px}
+.kroki-polacz li{margin-bottom:4px}
+.kod-wiersz{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+.kod-wiersz input{font-family:var(--f-tytul);font-size:24px;letter-spacing:.18em;text-transform:uppercase;text-align:center;width:200px}
+
+.naglowek{color:var(--zloto-jasne);margin:10px 0 18px}
+.naglowek h2{font-size:clamp(26px,3.4vw,36px)}
+.pusto{text-align:center;color:#e2c995;font-style:italic}
+.wybor-postaci{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:22px}
+.wybor-postaci button{display:flex;align-items:center;gap:8px;font-family:var(--f-tekst);font-weight:700;font-size:19px;padding:8px 18px;border-radius:999px;border:1px solid #b38a45;background:rgba(0,0,0,.25);color:var(--zloto-jasne);cursor:pointer}
+.wybor-postaci button[aria-pressed="true"]{background:linear-gradient(180deg,#9c2020,#6a1010);border-color:#e0b86a;box-shadow:0 0 14px rgba(240,200,110,.3)}
+.kropka{width:9px;height:9px;border-radius:50%;background:#6b8f3a;box-shadow:0 0 6px #9fd35a}
+
+/* karta postaci: siatka kart pergaminu */
+.postac{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.blok{padding:20px 22px 22px;border-radius:8px;border:1px solid #9b7536;min-width:0}
+.blok.szeroki{grid-column:1/-1}
+.blok h3{font-family:var(--f-tytul);font-size:19px;letter-spacing:.04em;margin:0 0 12px;color:#5a1010;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.blok h3 small{font-family:var(--f-tekst);font-size:15px;letter-spacing:0;color:var(--atrament-jasny);font-weight:600}
+.dane{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}
+.dane dt{font-weight:700;color:var(--atrament-jasny)}
+.dane dd{margin:0}
+.historia{margin:12px 0 0;font-style:italic;white-space:pre-line;border-top:1px solid rgba(90,63,40,.3);padding-top:10px}
+.stan-z{grid-column:1/-1;text-align:right;color:#cdb489;font-size:16px;font-style:italic;margin:-4px 0 0}
+
+.fachy-lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 26px;list-style:none;margin:0;padding:0}
+.fach .wiersz{display:flex;align-items:baseline;gap:8px}
+.fach b{font-size:19px}
+.fach .poz{margin-left:auto;font-family:var(--f-tytul);font-weight:700;color:#5a1010;white-space:nowrap}
+.znaczek{font-family:var(--f-tytul);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:1px 7px;border-radius:999px;background:#7a1717;color:#fbe9c0;white-space:nowrap}
+.znaczek.zloty{background:#b38a45;color:#2e1d12}
+.znaczek.szary{background:rgba(90,63,40,.25);color:var(--atrament)}
+.pasek{height:8px;border-radius:999px;background:rgba(90,63,40,.22);overflow:hidden;margin-top:4px}
+.pasek i{display:block;height:100%;background:linear-gradient(90deg,#8a6427,#d6ad5c)}
+.fach small{color:var(--atrament-jasny);font-size:14.5px}
+
+.tabela{width:100%;border-collapse:collapse;font-size:17.5px}
+.tabela th{text-align:left;font-family:var(--f-tytul);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--atrament-jasny);border-bottom:1px solid rgba(90,63,40,.45);padding:4px 8px}
+.tabela td{padding:6px 8px;border-bottom:1px solid rgba(90,63,40,.18);vertical-align:middle}
+.tabela tr.moje td{background:rgba(214,173,92,.18);font-weight:700}
+.rep{display:flex;align-items:center;gap:8px;min-width:150px}
+.rep .os{position:relative;flex:1;height:8px;border-radius:999px;background:rgba(90,63,40,.22)}
+.rep .os::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:rgba(46,29,18,.6)}
+.rep .os i{position:absolute;top:0;bottom:0;border-radius:999px}
+.rep b{min-width:34px;text-align:right}
+.rep.zle b{color:#a11d12}
+.kwoty{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.kwoty div{text-align:center;padding:8px 6px;border:1px solid rgba(90,63,40,.4);border-radius:4px;background:rgba(255,248,225,.35)}
+.kwoty b{display:block;font-family:var(--f-tytul);font-size:20px;color:#7a1717}
+.kwoty span{font-size:15px;color:var(--atrament-jasny)}
+
+.ekw-grupa{margin:0 0 14px}
+.ekw-grupa h4{font-family:var(--f-tytul);font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin:0 0 8px;color:var(--atrament-jasny)}
+.ekw{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:8px;list-style:none;margin:0;padding:0}
+.ekw li{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:4px;border:1px solid rgba(90,63,40,.3);background:rgba(255,248,225,.3);min-width:0}
+.ekw li.zal{border-color:#9c2020;background:rgba(156,32,32,.08)}
+.ekw .ik{flex:none;width:40px;height:40px;border-radius:4px;background:radial-gradient(circle at 40% 35%,#5b4330,#2a1b12);display:grid;place-items:center;overflow:hidden}
+.ekw .ik img{width:40px;height:40px;object-fit:contain}
+.ekw .ik span{font-family:var(--f-tytul);font-size:15px;color:#e8cf98}
+.ekw .op{min-width:0;line-height:1.2}
+.ekw .op b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-size:15.5px;overflow:hidden;overflow-wrap:anywhere}
+.ekw .op small{font-size:13.5px;color:var(--atrament-jasny)}
+.znajomi{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.znajomi li{padding:3px 10px;border-radius:999px;border:1px solid rgba(90,63,40,.4);background:rgba(255,248,225,.35);font-size:17px}
+
+/* ---------- ekipa ---------- */
+.ekipa{margin-top:44px;padding-top:10px;border-top:2px solid #6e5227}
+.szukaj{display:flex;gap:10px;align-items:center;justify-content:center;color:#e2c995;margin:0 0 16px;flex-wrap:wrap}
+.szukaj input{width:min(320px,100%)}
+.lista-ekipy{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-bottom:22px}
+.konto-ekipy{padding:10px 12px;border-radius:6px;border:1px solid #8c6a33;background:linear-gradient(180deg,rgba(122,23,23,.3),rgba(40,12,10,.6));color:#ecd9b1}
+.konto-ekipy .naglowek-konta{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:14px;color:#cdb489;margin-bottom:6px}
+.konto-ekipy button.p{display:block;width:100%;text-align:left;font-family:var(--f-tekst);font-weight:700;font-size:17.5px;padding:4px 6px;border:0;border-radius:3px;background:none;color:var(--zloto-jasne);cursor:pointer}
+.konto-ekipy button.p:hover,.konto-ekipy button.p:focus-visible{background:rgba(214,173,92,.15);outline:none}
+.konto-ekipy .maly{font-size:11px;padding:4px 10px}
+
+/* ---------- ustawienia ---------- */
+.ustawienia{margin-top:40px;border:1px solid #6e5227;border-radius:8px;background:rgba(18,10,7,.6);color:#e2c995}
+.ustawienia summary{cursor:pointer;padding:12px 18px;font-family:var(--f-tytul);letter-spacing:.06em;color:var(--zloto-jasne)}
+.ust-siatka{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;padding:4px 20px 22px}
+.ustawienia h3{font-family:var(--f-tytul);font-size:16px;color:var(--zloto-jasne);margin:12px 0 6px}
+.ustawienia p{margin:0 0 10px;font-size:17px}
+.ustawienia .formularz label{font-size:16px}
+
+@media (max-width:1020px){
+  .menu{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:#3a0a0a;border-bottom:2px solid #9b7536;padding:8px max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px))}
+  .menu.otwarte{display:flex}
+  .menu a{padding:12px 8px;border-bottom:1px solid rgba(214,173,92,.2);border-radius:0}
+  .burger{display:block}
+  .fachy-lista{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:760px){
+  body{font-size:18px}
+  .postac,.ust-siatka{grid-template-columns:minmax(0,1fr)}
+  .karta-wejscia,.polacz{padding:24px 18px}
+  .kwoty{grid-template-columns:minmax(0,1fr)}
+  .tabela{font-size:16px}
+  .rep{min-width:110px}
+}
+@media (max-width:560px){
+  .marka span{font-size:20px}
+  .blok{padding:16px 14px 18px}
+  .tabela{font-size:15px}
+  .tabela th,.tabela td{padding-left:4px;padding-right:4px}
+  .rep{min-width:84px;gap:5px}
+  .btn{font-size:19px;padding:10px 20px}
+}

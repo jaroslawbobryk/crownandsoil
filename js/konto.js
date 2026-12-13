@@ -191,19 +191,6 @@ const KAT = {
 };
 const KAT_KOL = ["Broń", "Łuki i kusze", "Amunicja", "Ubiór i pancerz", "Narzędzia", "Materiały", "Zioła", "Mikstury", "Jedzenie i picie", "Listy i dokumenty", "Klucze", "Różne", "Inne"];
 
-function blok(tytul, opis, szeroki) {
-  const b = el("section", "blok pergamin" + (szeroki ? " szeroki" : ""));
-  const h = el("h3", null, tytul);
-  if (opis) h.append(el("small", null, opis));
-  b.append(h);
-  return b;
-}
-const przewin = (t) => { const d = el("div", "przewin"); d.append(t); return d; };
-function dane(pary) {
-  const dl = el("dl", "dane");
-  for (const [k, v] of pary) { if (v === undefined || v === null || v === "") continue; dl.append(el("dt", null, k), el("dd", null, v)); }
-  return dl;
-}
 // ikony: ikony/mapa.json (nazwa przedmiotu albo GUID → plik), pliki ikony/<plik>.webp – tools/strona/ikony.py w repo serwera
 let MAPA = {};
 let mapaObietnica = null;
@@ -220,133 +207,517 @@ function ikona(p) {
   return s;
 }
 
-function rysujPostac(cel, w, korony) {
-  cel.replaceChildren();
-  const k = w.karta || {};
-  const siatka = el("div", "postac");
-  siatka.append(el("p", "stan-z", "Stan z " + dataPl(w.aktualizacja) + (k.w_grze ? " · postać jest teraz w grze" : "")));
 
-  // karta
-  const b1 = blok(((k.imie || "") + " " + (k.nazwisko || "")).trim() || "Postać", k.zawod || "");
-  b1.append(dane([["Wiek", k.wiek ? k.wiek + " lat" : ""], ["Zawód", k.zawod], ["Utworzona", dataPl(k.utworzona, false)], ["Ostatnio w grze", k.w_grze ? "teraz" : dataPl(k.ostatnio)]]));
-  if (k.historia) b1.append(el("p", "historia", k.historia));
-  siatka.append(b1);
+// =====================================================================================================================
+// Księga postaci (13.12, etap 1 – wzorem konta KingdomRP, po naszemu): zakładki z danymi z serwera, tylko odczyt.
+// Dane: postacie.karta (serwer: bloki WWW + WWX), listy (tylko właściciel konta), swiat (królestwo, co 5 min).
+// Brak części w karcie (serwer jeszcze bez WWX) = krótka informacja zamiast pustej strony.
+// =====================================================================================================================
+const SVG = {
+  dom: '<path d="M3 11l9-7 9 7v9H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 20v-6h6v6" fill="none" stroke="currentColor" stroke-width="2"/>',
+  list: '<rect x="3" y="5" width="18" height="14" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2"/>',
+  mlot: '<path d="M4 20l9-9M11 5l4-2 6 6-2 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+  worek: '<path d="M8 4h8l-2 4c4 2 6 6 6 9 0 3-3 4-8 4s-8-1-8-4c0-3 2-7 6-9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+  sakwa: '<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v10M9 9.5h4.5a2 2 0 010 4H10a2 2 0 000 4h5" fill="none" stroke="currentColor" stroke-width="1.6"/>',
+  klucz: '<circle cx="8" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 11l9 9M16 16l2-2M18 18l2-2" fill="none" stroke="currentColor" stroke-width="2"/>',
+  wieza: '<path d="M5 21V8l2-2V3h2v2h2V3h2v2h2V3h2v3l2 2v13z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 21v-5h4v5" fill="none" stroke="currentColor" stroke-width="2"/>',
+  tarcza: '<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+  waga: '<path d="M12 4v16M6 20h12M4 8h16M7 8l-3 6h6zM17 8l-3 6h6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+  korona: '<path d="M3 18l2-11 5 5 2-7 2 7 5-5 2 11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+  targ: '<path d="M3 9l2-5h14l2 5M4 9v11h16V9M3 9h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+  pioro: '<path d="M20 4c-8 0-14 6-15 15l3-3c5 0 9-4 12-12zM5 19l7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+  kolo: '<circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" stroke="currentColor" stroke-width="2"/>',
+  oko: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/>',
+};
+const svg = (n) => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"); s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true"); s.innerHTML = SVG[n] || ""; return s; };
+const liczba = (n) => (Number(n) || 0).toLocaleString("pl-PL");
+const DZIEN = 86400;
+const teraz = () => Date.now() / 1000;
+function kiedy(t) {
+  if (!t) return "–";
+  const d = new Date(t * 1000), dzis = new Date();
+  const dni = Math.round((new Date(dzis.getFullYear(), dzis.getMonth(), dzis.getDate()) - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5);
+  const g = d.toLocaleTimeString("pl-PL", { hour: "2-digit", minute: "2-digit" });
+  if (dni === 0) return "dziś, " + g;
+  if (dni === 1) return "wczoraj, " + g;
+  if (dni > 1 && dni < 7) return dni + " dni temu";
+  return d.toLocaleDateString("pl-PL", { day: "numeric", month: "long", year: dni > 300 ? "numeric" : undefined });
+}
+const za = (t) => { const s = t - teraz(); if (s <= 0) return "minął"; const d = Math.floor(s / DZIEN); if (d >= 1) return "za " + d + (d === 1 ? " dzień" : " dni"); const h = Math.max(1, Math.round(s / 3600)); return "za " + h + " godz."; };
+const imie = (k) => (((k || {}).imie || "") + " " + ((k || {}).nazwisko || "")).trim() || "Postać";
 
-  // majątek
-  const m = k.majatek || {};
-  const b2 = blok("Majątek");
-  const kw = el("div", "kwoty");
-  for (const [n, v] of [["sakiewka", grosze(m.grosze)], ["u lichwiarza", grosze(m.lichwiarz)], ["korony konta", (Number(korony) || 0).toLocaleString("pl-PL")]]) { const d = el("div"); d.append(el("b", null, v), el("span", null, n)); kw.append(d); }
-  b2.append(kw);
-  if ((m.domy || []).length) {
-    const t = el("table", "tabela");
-    const tr = el("tr"); for (const n of ["Dom", "Gdzie", "Utrzymanie", "Opłacony do"]) tr.append(el("th", null, n));
-    t.append(tr);
-    for (const d of m.domy) {
-      const r = el("tr");
-      r.append(el("td", null, d.n + (d.typ ? " (" + d.typ.toLowerCase() + ")" : "")), el("td", null, d.miasto || "–"), el("td", null, d.utrz ? grosze(d.utrz) + "/tydz." : "–"), el("td", null, d.oplacone ? dataPl(d.oplacone, false) : "–"));
-      t.append(r);
-    }
-    b2.append(przewin(t));
-  } else b2.append(el("p", "uwaga", "Brak domu."));
-  siatka.append(b2);
-
-  // fachy i rzemiosła
-  const b3 = blok("Fachy i rzemiosła", "poziom 0–100");
-  const fl = el("ul", "fachy-lista");
-  for (const f of k.fachy || []) {
-    const li = el("li", "fach");
-    const w1 = el("div", "wiersz");
-    w1.append(el("b", null, f.n));
-    if (f.glowny) w1.append(el("span", "znaczek", f.typ === "rzemioslo" ? "rzemiosło główne" : "fach główny"));
-    if (f.pomoc) w1.append(el("span", "znaczek szary", "pomocnicze"));
-    if (f.mistrz) w1.append(el("span", "znaczek zloty", "majstersztyk"));
-    w1.append(el("span", "poz", f.poz + ". poz."));
-    li.append(w1);
-    const p = el("div", "pasek"); const i = el("i"); i.style.width = (f.nast ? Math.min(100, Math.round(100 * (f.pd || 0) / f.nast)) : 100) + "%"; p.append(i);
-    li.append(p);
-    li.append(el("small", null, (f.stopien ? f.stopien + " · " : "") + (f.nast ? (f.pd || 0) + " / " + f.nast + " PD do następnego poziomu" : "najwyższy poziom")));
-    fl.append(li);
+// ---------- małe klocki strony ----------
+function glowa(grupa, tytul, opis, zrodlo) {
+  const h = el("header", "glowa");
+  h.append(el("small", null, grupa), el("h1", null, tytul));
+  if (opis) h.append(el("p", null, opis));
+  if (zrodlo) h.append(el("span", "zrodlo", zrodlo));
+  return h;
+}
+const h2 = (t) => el("h2", null, t);
+function liczby(pary) {
+  const d = el("div", "liczby");
+  for (const [w, o, cz] of pary) { const x = el("div"); x.append(el("b", cz ? "cz" : null, w), el("span", null, o)); d.append(x); }
+  return d;
+}
+function wiersze(lista) {
+  const ul = el("ul", "wiersze");
+  for (const r of lista) {
+    const li = el("li", r.o ? "ostrz" : null);
+    const ik = el("span", "ik"); ik.append(svg(r.i || "zwoj"));
+    const op = el("span"); op.append(el("b", null, r.t)); if (r.s) op.append(el("small", null, r.s)); if (r.pasek !== undefined) op.append(pasek(r.pasek, r.pcz));
+    const p = el("span", "p " + (r.k || "")); if (r.p instanceof Node) p.append(r.p); else if (r.p) p.textContent = r.p;
+    li.append(ik, op, p);
+    ul.append(li);
   }
-  if (!fl.children.length) b3.append(el("p", "uwaga", "Postać nie zaczęła jeszcze żadnego fachu."));
-  else b3.append(fl);
-  b3.classList.add("szeroki");
-  siatka.append(b3);
-
-  // miasta
-  const mi = k.miasta || {};
-  const b4 = blok("Miasta", mi.meldunek ? "zameldowany: " + mi.meldunek : "bez meldunku");
-  const t4 = el("table", "tabela");
-  const h4 = el("tr"); for (const n of ["Miasto", "Stopień", "Uznanie", "Reputacja"]) h4.append(el("th", null, n));
-  t4.append(h4);
-  for (const c of mi.lista || []) {
-    const r = el("tr", c.meldunek ? "moje" : null);
-    const rep = el("div", "rep" + ((c.rep ?? 50) < 0 ? " zle" : ""));
-    const os = el("span", "os"); const i = el("i");
-    const v = Math.max(-100, Math.min(100, Number(c.rep ?? 50)));
-    i.style.left = (v >= 0 ? 50 : 50 + v / 2) + "%"; i.style.width = Math.abs(v) / 2 + "%"; i.style.background = v >= 0 ? "linear-gradient(90deg,#8a6427,#d6ad5c)" : "linear-gradient(90deg,#a11d12,#d0675a)";
-    os.append(i); rep.append(os, el("b", null, v));
-    rep.title = v < 0 ? "źle widziany" : "reputacja od −100 do 100, start 50";
-    const tdRep = el("td"); tdRep.append(rep);
-    r.append(el("td", null, c.m), el("td", null, c.stopien || "Przybysz"), el("td", null, (c.uznanie || 0).toLocaleString("pl-PL")), tdRep);
-    t4.append(r);
+  return ul;
+}
+function pasek(p, cz) { const d = el("div", "pasek" + (cz ? " cz" : "")); const i = el("i"); i.style.width = Math.max(0, Math.min(100, p)) + "%"; d.append(i); return d; }
+const pusto = (t) => el("p", "uwagi", t);
+const brakSerwera = () => pusto("Te dane serwer zacznie wysyłać po najbliższej aktualizacji gry. Wejdź do gry albo zajrzyj później.");
+function tabela(nag, wiersze, num) {
+  const w = el("div", "scroll"), t = el("table"), th = el("thead"), tr = el("tr");
+  nag.forEach((n, i) => tr.append(el("th", num && num.includes(i) ? "n" : null, n)));
+  th.append(tr); t.append(th);
+  const tb = el("tbody");
+  for (const r of wiersze) {
+    const x = el("tr");
+    r.forEach((v, i) => { const td = el("td", num && num.includes(i) ? "n" : null); if (v instanceof Node) td.append(v); else td.textContent = v ?? "–"; x.append(td); });
+    tb.append(x);
   }
-  b4.append(przewin(t4));
-  b4.classList.add("szeroki");
-  siatka.append(b4);
-
-  // ekwipunek
-  const ekw = k.ekwipunek || [];
-  const b5 = blok("Ekwipunek", ekw.length ? ekw.length + " rzeczy" : "");
-  const grupy = {};
-  for (const p of ekw) { const g = KAT[p.kat] || "Inne"; (grupy[g] = grupy[g] || []).push(p); }
-  for (const g of KAT_KOL) {
-    if (!grupy[g]) continue;
-    const sek = el("div", "ekw-grupa");
-    sek.append(el("h4", null, g));
-    const ul = el("ul", "ekw");
-    grupy[g].sort((a, b) => (b.zal ? 1 : 0) - (a.zal ? 1 : 0) || a.n.localeCompare(b.n, "pl"));
-    for (const p of grupy[g]) {
-      const li = el("li", p.zal ? "zal" : null);
-      const op = el("span", "op");
-      op.append(el("b", null, p.n + (p.ile > 1 ? " ×" + p.ile : "")));
-      const info = [p.zal ? "na sobie" : "", p.jak && RZYM[p.jak] ? "jakość " + RZYM[p.jak] : "", p.stan !== undefined && p.stan !== null && p.stan < 100 ? "stan " + p.stan + "%" : ""].filter(Boolean).join(" · ");
-      if (info) op.append(el("small", null, info));
-      li.title = p.n;
-      li.append(ikona(p), op);
-      ul.append(li);
-    }
-    sek.append(ul);
-    b5.append(sek);
-  }
-  if (!ekw.length) b5.append(el("p", "uwaga", "Pusty ekwipunek (albo serwer jeszcze go nie zapisał)."));
-  b5.classList.add("szeroki");
-  siatka.append(b5);
-
-  // znajomości
-  const zn = k.znajomosci || [];
-  const b6 = blok("Znajomości", "pod imieniem, pod jakim postać ich zna");
-  if (zn.length) { const ul = el("ul", "znajomi"); for (const z of zn) ul.append(el("li", null, z.n)); b6.append(ul); }
-  else b6.append(el("p", "uwaga", "Postać nie poznała jeszcze nikogo."));
-  b6.classList.add("szeroki");
-  siatka.append(b6);
-
-  cel.append(siatka);
+  t.append(tb); w.append(t);
+  return w;
+}
+function herbik(kolor, tekst) {
+  const s = el("span"); const h = el("span", "herbik"); h.style.background = /^#[0-9a-f]{3,8}$/i.test(kolor || "") ? kolor : "#6a5a3a";
+  s.append(h, document.createTextNode(tekst)); return s;
+}
+function filtry(opcje, naZmiane) {
+  const d = el("div", "filtry"); d.setAttribute("role", "group"); d.setAttribute("aria-label", "Pokaż");
+  const b = opcje.map(([k, n], i) => { const x = el("button", null, n); x.type = "button"; x.setAttribute("aria-pressed", i === 0); x.addEventListener("click", () => { b.forEach((y) => y.setAttribute("aria-pressed", y === x)); naZmiane(k); }); return x; });
+  d.append(...b);
+  return d;
 }
 
-function wyborPostaci(nav, cel, wiersze, korony) {
+// ---------- pieczęcie listów ----------
+const PIECZ = { czerwona: ["#8c1c16", "#5a0d0b", "zwykła"], zlota: ["#d6a53a", "#8a5f14", "kupiecka"], rodowa: ["#2f5a3a", "#183522", "rodowa"] };
+let pieczecNr = 0;
+function pieczec(rodz, litera, zlamana) {
+  const [a, b] = PIECZ[rodz] || PIECZ.czerwona;
+  const id = "pc" + (++pieczecNr);
+  const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  s.setAttribute("viewBox", "0 0 60 60"); s.setAttribute("class", "pieczec"); s.setAttribute("aria-hidden", "true");
+  s.innerHTML = '<defs><radialGradient id="' + id + '" cx="35%" cy="30%"><stop offset="0" stop-color="' + a + '"/><stop offset="1" stop-color="' + b + '"/></radialGradient></defs>' +
+    '<path d="M30 3l5 4 6-2 3 6 6 1 0 6 5 4-3 6 3 6-5 4 0 6-6 1-3 6-6-2-5 4-5-4-6 2-3-6-6-1 0-6-5-4 3-6-3-6 5-4 0-6 6-1 3-6 6 2z" fill="url(#' + id + ')"/>' +
+    '<circle cx="30" cy="30" r="15" fill="none" stroke="rgba(255,235,200,.35)" stroke-width="2"/>' +
+    (zlamana ? '<path d="M18 14l9 13-5 4 10 15" fill="none" stroke="rgba(30,10,5,.7)" stroke-width="2.4"/>' : "");
+  const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+  t.setAttribute("x", "30"); t.setAttribute("y", "36"); t.setAttribute("text-anchor", "middle"); t.setAttribute("font-family", "Cinzel,serif"); t.setAttribute("font-weight", "700");
+  t.setAttribute("font-size", "16"); t.setAttribute("fill", "#f4dfa6"); t.textContent = litera;
+  s.append(t);
+  return s;
+}
+const inicjaly = (t) => String(t || "?").split(/\s+/).filter((w) => /^\p{Lu}/u.test(w)).slice(0, 2).map((w) => w[0]).join("") || String(t || "?").slice(0, 1).toUpperCase();
+
+// ---------- stan księgi ----------
+const K = { wiersze: [], akt: 0, korony: 0, listy: [], swiat: null, swiatT: null, ekipa: false, konto: null };
+const karta = () => ((K.wiersze[K.akt] || {}).karta) || {};
+const wiersz = () => K.wiersze[K.akt] || {};
+const listyPostaci = () => K.listy.filter((l) => l.postac === karta().id);
+const nowe = () => listyPostaci().filter((l) => !l.czyt).length;
+const ZAKL = [
+  ["Postać"],
+  ["przeglad", "Przegląd", "dom"],
+  ["listy", "Listy", "list"],
+  ["fachy", "Fachy i czyny", "mlot"],
+  ["ekwipunek", "Ekwipunek", "worek"],
+  ["pieniadze", "Pieniądze", "sakwa"],
+  ["majatek", "Majątek i opłaty", "klucz"],
+  ["Miasto i ród"],
+  ["miasto", "Moje miasto", "wieza"],
+  ["rod", "Mój ród", "tarcza"],
+  ["prawo", "Prawo", "waga"],
+  ["Królestwo"],
+  ["krolestwo", "Włości i rody", "korona"],
+  ["ceny", "Ceny aukcji", "targ"],
+  ["kronika", "Kronika", "pioro"],
+  ["Konto"],
+  ["ustawienia", "Ustawienia", "kolo"],
+  ["ekipa", "Ekipa", "oko"],
+];
+const zaklAkt = () => { const h = location.hash.slice(1); return !h.includes("=") && STRONY[h] && (h !== "ekipa" || K.ekipa) ? h : "przeglad"; };
+function rysujSpis(akt) {
+  const nav = $("spis");
   nav.replaceChildren();
-  wiersze.sort((a, b) => (a.karta.id || a.id) - (b.karta.id || b.id));
-  const przyciski = wiersze.map((w) => {
-    const b = el("button");
-    b.type = "button";
-    if (w.karta.w_grze) { const k = el("span", "kropka"); k.title = "w grze"; b.append(k); }
-    b.append(document.createTextNode(((w.karta.imie || "") + " " + (w.karta.nazwisko || "")).trim() || "Postać #" + w.id));
-    b.addEventListener("click", () => { przyciski.forEach((x) => x.setAttribute("aria-pressed", x === b)); rysujPostac(cel, w, korony); });
-    nav.append(b);
-    return b;
-  });
-  if (przyciski.length) { const wGrze = wiersze.findIndex((w) => w.karta.w_grze); przyciski[wGrze >= 0 ? wGrze : 0].click(); }
+  for (const z of ZAKL) {
+    if (z.length === 1) { nav.append(el("div", "grupa", z[0])); continue; }
+    const [id, n, ik] = z;
+    if (id === "ekipa" && !K.ekipa) continue;
+    const a = el("a", id === akt ? "akt" : null);
+    a.href = "#" + id;
+    if (id === akt) a.setAttribute("aria-current", "page");
+    const i = el("i"); i.append(svg(ik));
+    a.append(i, document.createTextNode(n));
+    if (id === "listy" && nowe()) { const e = el("em", null, nowe()); e.title = "nieodebrane w grze"; a.append(e); }
+    nav.append(a);
+  }
+}
+function rysujKto() {
+  const k = karta();
+  $("ks-imie").textContent = imie(k);
+  $("ks-litera").textContent = inicjaly(imie(k)).slice(0, 1);
+  const m = k.miasto || {}, mi = k.miasta || {};
+  $("ks-opis").textContent = [k.zawod, m.m || mi.meldunek].filter(Boolean).join(" · ") || "–";
+  $("ks-stan").textContent = "Stan z " + dataPl(wiersz().aktualizacja) + (k.w_grze ? " · postać jest teraz w grze" : "") + ". Strona niczego w grze nie zmienia.";
+}
+function pokazStrone(przewin) {
+  const id = zaklAkt();
+  rysujSpis(id);
+  rysujKto();
+  const s = $("strona");
+  s.replaceChildren();
+  try { STRONY[id](s); } catch (e) {
+    console.error(e);
+    s.replaceChildren(glowa("Księga", "Coś poszło nie tak"));
+    tresc(s).append(pusto("Tej strony nie da się teraz pokazać. Odśwież stronę za chwilę."));
+  }
+  if (przewin && window.scrollY > 300) s.scrollIntoView({ block: "start" });
+}
+window.addEventListener("hashchange", () => { if (!$("moje").hidden) pokazStrone(true); });
+$("ks-postac").addEventListener("change", (e) => { K.akt = Number(e.target.value) || 0; pokazStrone(false); });
+
+// ---------- strony ----------
+const tresc = (s) => { const d = el("div", "tresc"); s.append(d); return d; };
+const STRONY = {
+  przeglad(s) {
+    const k = karta(), m = k.majatek || {}, mi = k.miasto, rod = k.rod, pr = k.prawo || {};
+    s.append(glowa("Postać", "Przegląd", "Wszystko najważniejsze o postaci na jednej stronie – i co czeka na Ciebie w grze."));
+    const t = tresc(s);
+    const p = el("div", "ks-postac");
+    const h = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    h.setAttribute("viewBox", "0 0 44 52"); h.setAttribute("aria-hidden", "true");
+    h.innerHTML = '<path d="M2 2h40v26c0 12-10 19-20 22C12 47 2 40 2 28z" fill="' + (rod && /^#[0-9a-f]{3,8}$/i.test(rod.kolor || "") ? rod.kolor : "#7a1717") + '" stroke="#b8955a" stroke-width="2"/>';
+    const lit = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    lit.setAttribute("x", "22"); lit.setAttribute("y", "31"); lit.setAttribute("text-anchor", "middle"); lit.setAttribute("font-family", "Cinzel,serif"); lit.setAttribute("font-weight", "700"); lit.setAttribute("font-size", "16"); lit.setAttribute("fill", "#f4dfa6");
+    lit.textContent = inicjaly(imie(k)).slice(0, 1); h.append(lit);
+    const o = el("div");
+    o.append(el("h3", null, imie(k)));
+    o.append(el("p", null, [k.zawod, k.wiek ? k.wiek + " lat" : "", k.w_grze ? "teraz w grze" : "ostatnio w grze " + kiedy(k.ostatnio)].filter(Boolean).join(" · ")));
+    if (mi && mi.stopien) o.append(el("span", "chip", mi.stopien + " · " + mi.m));
+    if (rod) o.append(el("span", "chip", rod.n + " · " + rod.ranga));
+    for (const u of k.urzedy || []) o.append(el("span", "chip", u.u + " · " + u.m));
+    if (k.prawo) o.append(el("span", "chip" + ((pr.gonczy || []).length || (pr.grzywny || []).some((g) => g.dlug) ? " cz" : ""), (pr.gonczy || []).length ? "List gończy" : (pr.grzywny || []).some((g) => g.dlug) ? "Grzywna do zapłaty" : "Czysta kartoteka"));
+    if (k.historia) o.append(el("q", null, k.historia));
+    p.append(h, o);
+    t.append(p);
+    const fg = (k.fachy || [])[0];
+    t.append(h2("W skrócie"), liczby([[grosze(m.grosze), "w sakiewce"], [grosze(m.lichwiarz), "u lichwiarza"], [String((m.domy || []).length), (m.domy || []).length === 1 ? "dom" : "domy"], [fg ? fg.poz + ". poz." : "–", fg ? fg.n : "bez fachu"]]));
+    const dwie = el("div", "dwie"), l = el("div"), r = el("div");
+    // czeka na Ciebie
+    const cz = [];
+    const n = nowe();
+    if (n) { const a = el("a", null, "Czytaj"); a.href = "#listy"; cz.push({ i: "list", t: n + (n === 1 ? " nowy list" : " nowe listy"), s: "nieodebrane u gońca w grze", p: a }); }
+    for (const d of k.dobytek || []) {
+      if (d.prz) cz.push({ i: "klucz", t: "Zaległa opłata: " + d.n, s: "przepadnie " + kiedy(d.prz) + " – zapłać u lichwiarza", p: za(d.prz), o: 1 });
+      else if (d.opl && d.opl - teraz() < 3 * DZIEN) cz.push({ i: "klucz", t: "Opłata: " + d.n, s: (d.u ? grosze(d.u) + " na tydzień · " : "") + "u lichwiarza", p: za(d.opl), o: d.opl < teraz() });
+    }
+    for (const g of (pr.grzywny || []).filter((x) => x.dlug)) cz.push({ i: "waga", t: "Grzywna " + grosze(g.kw), s: [g.pw, g.m].filter(Boolean).join(" · "), p: "do zapłaty", o: 1, k: "minus" });
+    for (const g of pr.gonczy || []) cz.push({ i: "tarcza", t: "List gończy – " + g.m, s: g.pw, p: g.nagroda ? grosze(g.nagroda) : "", o: 1, k: "minus" });
+    if (mi && mi.nast && mi.nastU) cz.push({ i: "wieza", t: "Do stopnia „" + mi.nast + "” brakuje " + liczba(mi.nastU - mi.uznanie) + " uznania", s: mi.m + " · " + liczba(mi.uznanie) + " z " + liczba(mi.nastU), p: Math.floor(100 * mi.uznanie / mi.nastU) + "%" });
+    l.append(h2("Czeka na Ciebie"), cz.length ? wiersze(cz) : pusto("Nic pilnego. Opłaty, listy i grzywny pojawią się tutaj."));
+    const zn = k.znajomosci || [];
+    if (zn.length) { const ul = el("ul", "znajomi"); for (const z of zn) ul.append(el("li", null, z.n)); l.append(h2("Znajomi"), ul); }
+    const sw = K.swiat || {};
+    const kr = [];
+    if (sw.online !== undefined) kr.push({ i: "korona", t: sw.online + (sw.online === 1 ? " osoba w grze" : " osób w grze"), s: "stan z " + kiedy(sw.czas) });
+    for (const x of (sw.kronika || []).slice(0, 3)) kr.push({ i: "pioro", t: x.x, s: kiedy(x.t) });
+    r.append(h2("Królestwo teraz"), kr.length ? wiersze(kr) : pusto("Wieści z królestwa przyjdą z serwera po aktualizacji gry."));
+    dwie.append(l, r);
+    t.append(dwie);
+  },
+
+  listy(s) {
+    s.append(glowa("Postać", "Listy", "Listy, które doniósł Ci goniec, i pisma z urzędów. Czytasz je tu, odpisujesz i odbierasz w grze u gońca.", "treść widzisz tylko Ty – ekipa serwera nie ma do niej wglądu"));
+    const t = tresc(s);
+    const L = listyPostaci();
+    if (!L.length) { t.append(pusto("Brak listów. Gdy goniec doniesie list tej postaci, pojawi się tutaj w ciągu kilku minut.")); return; }
+    const sk = el("div");
+    const rysuj = (f) => {
+      sk.replaceChildren();
+      for (const l of L) {
+        if (f === "gracz" && l.urzad) continue;
+        if (f === "urzad" && !l.urzad) continue;
+        const a = el("article", "list " + (l.czyt ? "czyt" : "nowy"));
+        const b = el("button"); b.type = "button"; b.setAttribute("aria-expanded", "false");
+        const od = el("span", "od", l.od || "Nieznany");
+        od.append(el("small", null, " · " + (l.urzad ? "pismo urzędowe" : "list") + " · pieczęć " + ((PIECZ[l.pieczec] || PIECZ.czerwona)[2]) + (l.rod ? " " + l.rod : "")));
+        b.append(pieczec(l.pieczec, inicjaly(l.rod || l.od).slice(0, 2), l.czyt), od, el("span", "temat", l.temat || "bez tematu"), el("span", "kiedy", kiedy(Date.parse(l.t) / 1000)));
+        const kt = el("div", "karta", l.tresc || "");
+        kt.append(el("em", null, l.czyt ? "Odebrany w grze." : "Nieodebrany – odbierzesz go u gońca w grze (list trafi do sakwy)."));
+        b.addEventListener("click", () => { const o = !a.classList.contains("otw"); a.classList.toggle("otw", o); b.setAttribute("aria-expanded", o); });
+        a.append(b, kt);
+        sk.append(a);
+      }
+      if (!sk.children.length) sk.append(pusto("Brak listów tego rodzaju."));
+    };
+    const ileU = L.filter((l) => l.urzad).length;
+    t.append(filtry([["all", "Wszystkie (" + L.length + ")"], ["gracz", "Od ludzi (" + (L.length - ileU) + ")"], ["urzad", "Urzędowe (" + ileU + ")"]], rysuj), sk);
+    rysuj("all");
+    t.append(el("p", "uwagi", "Pieczęć: czerwona – zwykła, złota – kupiecka, zielona – rodowa. Złamana pieczęć – list odebrany w grze. Strona pokazuje 60 ostatnich listów postaci."));
+  },
+
+  fachy(s) {
+    const k = karta();
+    s.append(glowa("Postać", "Fachy i czyny", "Fachy i rzemiosła z poziomami oraz czyny zdobyte w grze."));
+    const t = tresc(s);
+    t.append(h2("Fachy i rzemiosła"));
+    const fl = el("ul", "fachy-lista");
+    for (const f of k.fachy || []) {
+      const li = el("li", "fach");
+      const w1 = el("div", "wiersz");
+      w1.append(el("b", null, f.n));
+      if (f.glowny) w1.append(el("span", "znaczek", f.typ === "rzemioslo" ? "rzemiosło główne" : "fach główny"));
+      if (f.pomoc) w1.append(el("span", "znaczek szary", "pomocnicze"));
+      if (f.mistrz) w1.append(el("span", "znaczek zloty", "majstersztyk"));
+      w1.append(el("span", "poz", f.poz + ". poz."));
+      li.append(w1, pasek(f.nast ? 100 * (f.pd || 0) / f.nast : 100));
+      li.append(el("small", null, (f.stopien ? f.stopien + " · " : "") + (f.nast ? (f.pd || 0) + " / " + f.nast + " PD do następnego poziomu" : "najwyższy poziom")));
+      fl.append(li);
+    }
+    t.append(fl.children.length ? fl : pusto("Postać nie zaczęła jeszcze żadnego fachu."));
+    const c = k.czyny;
+    if (!c) { t.append(h2("Czyny"), brakSerwera()); return; }
+    t.append(h2("Czyny – " + c.ile + " z " + c.wsz + " · " + c.pkt + " pkt"));
+    for (const kat of c.kat || [{ k: null, n: "" }]) {
+      const l = (c.lista || []).filter((x) => !kat.k || x.kat === kat.k);
+      if (!l.length) continue;
+      if (kat.n) t.append(el("h3", "ks-h3", kat.n));
+      const d = el("div", "medale");
+      for (const x of l) {
+        const m = el("div", "medal" + (x.t ? "" : " brak"));
+        const i = el("i", x.r, x.t ? "✓" : "?"); i.title = { braz: "brąz", srebro: "srebro", zloto: "złoto", purpura: "purpura" }[x.r] || "";
+        const o = el("span"); o.append(el("b", null, x.n), el("small", null, x.o + (x.t ? " · " + kiedy(x.t) : " · " + liczba(x.v) + " z " + liczba(x.prog))));
+        if (!x.t) o.append(pasek(100 * x.v / (x.prog || 1)));
+        m.append(i, o); d.append(m);
+      }
+      t.append(d);
+    }
+    t.append(el("p", "uwagi", "Rzadkość jak w oknie czynów w grze: brąz 10 pkt, srebro 25, złoto 50, purpura 100. Postęp zdobywanych czynów odświeża się co kilka procent."));
+  },
+
+  ekwipunek(s) {
+    const k = karta(), ekw = k.ekwipunek || [];
+    s.append(glowa("Postać", "Ekwipunek", "Co postać miała przy sobie przy ostatnim zapisie gry."));
+    const t = tresc(s);
+    if (!ekw.length) { t.append(pusto("Pusty ekwipunek (albo serwer jeszcze go nie zapisał).")); return; }
+    t.append(liczby([[String(ekw.length), "rzeczy przy sobie"], [String(ekw.filter((p) => p.zal).length), "na sobie"]]));
+    const grupy = {};
+    for (const p of ekw) { const g = KAT[p.kat] || "Inne"; (grupy[g] = grupy[g] || []).push(p); }
+    for (const g of KAT_KOL) {
+      if (!grupy[g]) continue;
+      t.append(el("h3", "ks-h3", g));
+      const ul = el("ul", "ekw");
+      grupy[g].sort((a, b) => (b.zal ? 1 : 0) - (a.zal ? 1 : 0) || a.n.localeCompare(b.n, "pl"));
+      for (const p of grupy[g]) {
+        const li = el("li", p.zal ? "zal" : null);
+        const op = el("span", "op");
+        op.append(el("b", null, p.n + (p.ile > 1 ? " ×" + p.ile : "")));
+        const info = [p.zal ? "na sobie" : "", p.jak && RZYM[p.jak] ? "jakość " + RZYM[p.jak] : "", p.stan !== undefined && p.stan !== null && p.stan < 100 ? "stan " + p.stan + "%" : ""].filter(Boolean).join(" · ");
+        if (info) op.append(el("small", null, info));
+        li.title = p.n; li.append(ikona(p), op); ul.append(li);
+      }
+      t.append(ul);
+    }
+  },
+
+  pieniadze(s) {
+    const k = karta(), m = k.majatek || {};
+    s.append(glowa("Postać", "Pieniądze", "Sakiewka, lichwiarz i ostatnie ruchy na koncie u lichwiarza.", "księga lichwiarza – 30 ostatnich wpisów"));
+    const t = tresc(s);
+    const R = k.ruchy;
+    let wp = 0, wy = 0;
+    for (const r of R || []) if (r.t && teraz() - r.t < 7 * DZIEN) { if (r.kw > 0) wp += r.kw; else wy += r.kw; }
+    t.append(liczby([[grosze(m.grosze), "w sakiewce"], [grosze(m.lichwiarz), "u lichwiarza"], ["+" + grosze(wp), "wpływy u lichwiarza, 7 dni"], [grosze(wy).replace("-", "−"), "wydatki u lichwiarza, 7 dni", wy < 0], [liczba(K.korony), "korony konta"]]));
+    t.append(h2("Ostatnie ruchy u lichwiarza"));
+    if (!R) { t.append(brakSerwera()); return; }
+    if (!R.length) { t.append(pusto("Brak ruchów na koncie u lichwiarza.")); return; }
+    t.append(wiersze(R.map((r) => ({ i: r.kw >= 0 ? "sakwa" : "targ", t: r.o || (r.kw >= 0 ? "Wpłata" : "Wypłata"), s: kiedy(r.t), p: (r.kw > 0 ? "+" : r.kw < 0 ? "−" : "") + grosze(Math.abs(r.kw)), k: r.kw > 0 ? "plus" : r.kw < 0 ? "minus" : "" }))));
+  },
+
+  majatek(s) {
+    const k = karta(), m = k.majatek || {};
+    s.append(glowa("Postać", "Majątek i opłaty", "Domy, składy, wozy, konie i stragany – z tygodniową opłatą i terminem. Płacisz u lichwiarza („Zapłać za moje dobytki”)."));
+    const t = tresc(s);
+    let D = k.dobytek;
+    if (!D) D = (m.domy || []).map((d) => ({ rodz: "dom", n: d.n, pod: d.miasto, u: d.utrz, opl: d.oplacone }));
+    if (!D.length) { t.append(pusto("Postać nie ma domu, składu, wozu ani konia.")); return; }
+    const ile = (r) => D.filter((x) => x.rodz === r).length;
+    const tydz = D.reduce((a, x) => a + (Number(x.u) || 0), 0);
+    t.append(liczby([[String(ile("dom")), "domy"], [String(ile("sklad")), "składy"], [ile("woz") + " + " + ile("kon"), "wozy i konie"], [String(ile("stragan")), "stragany"], [grosze(tydz), "opłat na tydzień"]]));
+    const IK = { dom: "dom", sklad: "worek", woz: "klucz", kon: "klucz", stragan: "targ" };
+    t.append(h2("Twój dobytek"), wiersze(D.map((x) => {
+      const pod = [x.pod, x.opl ? "opłacone do " + dataPl(x.opl, false) : x.rodz === "stragan" ? "" : "termin opłaty – w grze u lichwiarza"].filter(Boolean).join(" · ");
+      return { i: IK[x.rodz] || "klucz", t: x.n, s: x.prz ? pod + " · ZALEGŁE – przepadnie " + kiedy(x.prz) : pod, p: x.u ? grosze(x.u) + " / tydz." : "", o: x.prz || (x.opl && x.opl - teraz() < 3 * DZIEN) };
+    })));
+    t.append(el("p", "uwagi", "Gdy termin minie, goniec przynosi list zaległości – na zapłatę zostaje 48 godzin, potem rzecz przechodzi na miasto. Płacić można najwyżej 14 dni naprzód."));
+  },
+
+  miasto(s) {
+    const k = karta(), mi = k.miasto, sw = K.swiat || {};
+    s.append(glowa("Miasto i ród", mi ? "Moje miasto – " + mi.m : "Moje miasto", "Miasto, w którym postać jest zameldowana: urzędy, skarbiec, rody i Twój stopień."));
+    const t = tresc(s);
+    if (!mi) {
+      if (!k.czyny) t.append(brakSerwera()); else t.append(pusto("Postać nie jest nigdzie zameldowana. Meldunek – u pisarza miejskiego w grze."));
+    } else {
+      const wm = (sw.miasta || []).find((x) => x.m === mi.m) || {};
+      t.append(liczby([[liczba(wm.obyw ?? "–"), "obywateli"], [liczba(wm.akt ?? 0), "w grze teraz"], [grosze(mi.skarb), "w skarbcu miasta"], [String((wm.wolne || []).length), "wolne domy"]]));
+      const dwie = el("div", "dwie"), l = el("div"), r = el("div");
+      l.append(h2("Urzędy"), wiersze((mi.urz || []).map((u) => ({ i: "wieza", t: u.u, s: u.i.length ? u.i.join(", ") : "wolne" }))));
+      if (mi.rod) l.append(h2("Władza"), wiersze([{ i: "tarcza", t: mi.rod, s: "trzyma miasto" + (mi.od_rodu ? " od " + dataPl(mi.od_rodu, false) : "") + (mi.wlosc ? " · " + mi.wlosc : "") }]));
+      if ((mi.wplywy || []).length) l.append(h2("Wpływy rodów"), wiersze(mi.wplywy.map((w) => ({ i: "korona", t: w.n, s: "wśród zameldowanych", p: w.p + "%", pasek: w.p }))));
+      const ty = el("p", "ks-ty");
+      ty.append(el("b", null, mi.stopien), document.createTextNode(" – stopień " + mi.nr + (mi.wsz ? " z " + mi.wsz : "")), el("br"), el("small", null, liczba(mi.uznanie) + " uznania" + (mi.nast ? " · do stopnia „" + mi.nast + "” brakuje " + liczba(mi.nastU - mi.uznanie) : " · najwyższy stopień") + (mi.od ? " · zameldowany od " + dataPl(mi.od, false) : "")));
+      r.append(h2("Ty w " + mi.m), ty, pasek(mi.nastU ? 100 * mi.uznanie / mi.nastU : 100));
+      if ((wm.wolne || []).length) r.append(h2("Domy na sprzedaż"), wiersze(wm.wolne.slice(0, 8).map((d) => ({ i: "dom", t: d.n, s: d.typ, p: d.cena ? grosze(d.cena) : "" }))));
+      dwie.append(l, r);
+      t.append(dwie);
+    }
+    const lm = (k.miasta || {}).lista || [];
+    if (lm.length) {
+      t.append(h2("Reputacja w miastach"));
+      t.append(wiersze(lm.map((c) => { const v = Math.max(-100, Math.min(100, Number(c.rep ?? 50))); return { i: "tarcza", t: c.m + (c.meldunek ? " – meldunek" : ""), s: (c.stopien || "Przybysz") + " · " + (v < 0 ? "źle widziany" : v >= 70 ? "szanowany" : "neutralnie"), p: String(v), k: v < 0 ? "minus" : "", pasek: (v + 100) / 2, pcz: v < 0 }; })));
+      t.append(el("p", "uwagi", "Reputacja od −100 do 100, start 50. Od niej zależą ceny u kramarzy miasta."));
+    }
+  },
+
+  rod(s) {
+    const k = karta(), r = k.rod;
+    s.append(glowa("Miasto i ród", r ? r.n : "Mój ród", "Ród postaci: rangi z żołdem, członkowie, skarbiec i miasta, które trzyma."));
+    const t = tresc(s);
+    if (!r) { t.append(k.czyny ? pusto("Postać nie należy do żadnego rodu. Ród zakłada się albo dołącza w grze (menu F2 → Ród).") : brakSerwera()); return; }
+    t.append(liczby([[String(r.czl), "członków"], [String((r.miasta || []).length), "miasta"], [grosze(r.skarb), "w skarbcu rodu"], [r.ranga, "Twoja ranga (" + r.nr + " z 7)"]]));
+    if (r.wiad) t.append(el("p", "ks-wiad", "„" + r.wiad + "”"));
+    const dwie = el("div", "dwie"), l = el("div"), p = el("div");
+    l.append(h2("Rangi i żołd"), wiersze((r.rangi || []).map((x) => ({ i: "korona", t: x.nr + ". " + x.n + (x.nr === r.nr ? " – Ty" : ""), s: x.ile + (x.ile === 1 ? " osoba" : " osób"), p: x.zold ? grosze(x.zold) + " / dzień" : "bez żołdu", o: x.nr === r.nr }))));
+    if ((r.miasta || []).length) l.append(h2("Miasta rodu"), wiersze(r.miasta.map((m) => ({ i: "wieza", t: m }))));
+    const naz = {}; for (const x of r.rangi || []) naz[x.nr] = x.n;
+    p.append(h2("Członkowie"), wiersze((r.lista || []).map((x) => ({ i: "tarcza", t: x.i + (x.ja ? " (Ty)" : ""), s: (naz[x.r] || "ranga " + x.r) + (x.od ? " · w rodzie od " + dataPl(x.od, false) : "") }))));
+    if ((r.rej || []).length) p.append(h2("Księga rodu"), wiersze(r.rej.map((x) => ({ i: "pioro", t: x.x, s: kiedy(x.t) }))));
+    dwie.append(l, p);
+    t.append(dwie);
+  },
+
+  prawo(s) {
+    const k = karta(), p = k.prawo;
+    s.append(glowa("Miasto i ród", "Prawo", "Co straż i sąd wiedzą o Twojej postaci – i jakie masz zezwolenia."));
+    const t = tresc(s);
+    if (!p) { t.append(brakSerwera()); return; }
+    const dlug = (p.grzywny || []).filter((g) => g.dlug);
+    const czysta = !dlug.length && !(p.gonczy || []).length;
+    t.append(liczby([[czysta ? "Czysta" : "Uwaga", "kartoteka", !czysta], [String((p.gonczy || []).length), "listy gończe", (p.gonczy || []).length > 0], [grosze(dlug.reduce((a, g) => a + g.kw, 0)), "grzywny do zapłaty", dlug.length > 0], [String((p.zezwolenia || []).length), "ważne zezwolenia"]]));
+    if ((p.gonczy || []).length) t.append(h2("Listy gończe"), wiersze(p.gonczy.map((g) => ({ i: "tarcza", t: "List gończy – " + g.m, s: [g.pw, kiedy(g.t)].filter(Boolean).join(" · "), p: g.nagroda ? "nagroda " + grosze(g.nagroda) : "", o: 1, k: "minus" }))));
+    const zez = (p.zezwolenia || []).map((z) => ({ i: "tarcza", t: z.n + (z.m ? " – " + z.m : ""), s: "ważne do " + dataPl(z.do_, false), p: za(z.do_) }));
+    for (const z of p.zbroja || []) zez.push({ i: "tarcza", t: "Zezwolenie na broń – " + z.m, s: z.do_ ? "ważne do " + dataPl(z.do_, false) : "bezterminowe", p: z.do_ ? za(z.do_) : "" });
+    for (const z of p.zawieszone || []) zez.push({ i: "waga", t: "Zawieszone prawa miejskie – " + z.m, s: [z.pw, "do " + dataPl(z.do_, false)].filter(Boolean).join(" · "), p: za(z.do_), o: 1, k: "minus" });
+    t.append(h2("Zezwolenia"), zez.length ? wiersze(zez) : pusto("Brak ważnych zezwoleń. Zezwolenia na połów i polowanie kupisz u kramarza w grze."));
+    t.append(h2("Grzywny"), (p.grzywny || []).length ? wiersze(p.grzywny.map((g) => ({ i: "waga", t: "Grzywna " + grosze(g.kw) + (g.dlug ? " – do zapłaty" : " – zapłacona"), s: [g.pw, g.m, g.kto ? "nałożył " + g.kto : "", kiedy(g.t)].filter(Boolean).join(" · "), p: (g.dlug ? "−" : "") + grosze(g.kw), k: g.dlug ? "minus" : "", o: g.dlug }))) : pusto("Brak grzywien."));
+    if (p.cennik && (p.cennik.l || []).length) t.append(h2("Cennik grzywien – " + (p.cennik.m || "Twoje miasto")), tabela(["Wykroczenie", "Grzywna"], p.cennik.l.map((x) => [x.n, grosze(x.kw)]), [1]));
+  },
+
+  krolestwo(s) {
+    const sw = K.swiat;
+    s.append(glowa("Królestwo", "Włości i rody", "Które miasto jest w czyich rękach, ilu ma obywateli i kto z kim wojuje.", K.swiatT ? "stan z " + dataPl(K.swiatT) : null));
+    const t = tresc(s);
+    if (!sw) { t.append(brakSerwera()); return; }
+    const rodyZ = new Set((sw.miasta || []).filter((m) => m.rod).map((m) => m.rod));
+    t.append(liczby([[String(sw.online ?? "–"), "osób w grze"], [String((sw.miasta || []).length), "miast"], [String(rodyZ.size), "rody trzymające miasta"], [String((sw.rody || []).length), "rodów"]]));
+    t.append(h2("Miasta"), tabela(["Miasto", "W rękach", "Włość", "Obywatele", "W grze"], (sw.miasta || []).map((m) => [el("b", null, m.m), m.rod ? herbik(m.kolor, m.rod) : "Korona", m.wlosc || "–", liczba(m.obyw), liczba(m.akt)]), [3, 4]));
+    if ((sw.wlosci || []).length) t.append(h2("Włości"), wiersze(sw.wlosci.map((w) => ({ i: "korona", t: w.n, s: [w.stolica ? "stolica " + w.stolica : "", w.pan ? "pan: " + w.pan : "", w.opis].filter(Boolean).join(" · ") }))));
+    if ((sw.rody || []).length) t.append(h2("Rody"), tabela(["Ród", "Członków", "Miasta"], sw.rody.map((r) => [herbik(r.kolor, r.n), liczba(r.czl), (r.miasta || []).join(", ") || "–"]), [1]));
+    if ((sw.wojny || []).length) {
+      const ST = { wojna: "wojna", sojusz: "sojusz", rozejm: "rozejm" };
+      t.append(h2("Wojny i sojusze"), wiersze(sw.wojny.map((w) => ({ i: w.stan === "wojna" ? "tarcza" : "korona", t: w.a + " – " + w.b, s: (ST[w.stan] || w.stan) + (w.od ? " od " + dataPl(w.od, false) : ""), k: w.stan === "wojna" ? "minus" : "plus", p: ST[w.stan] || w.stan }))));
+    }
+  },
+
+  ceny(s) {
+    const sw = K.swiat;
+    s.append(glowa("Królestwo", "Ceny w domach aukcyjnych", "Za ile towary idą między graczami: najtańsza oferta teraz i sprzedaż z ofert z ostatnich 7 dni.", K.swiatT ? "stan z " + dataPl(K.swiatT) : null));
+    const t = tresc(s);
+    if (!sw) { t.append(brakSerwera()); return; }
+    const C = sw.ceny || [];
+    if (!C.length) { t.append(pusto("W domach aukcyjnych nie ma teraz ofert.")); return; }
+    const dz = (sw.dzialy || []).filter((d) => C.some((c) => c.d === d.k));
+    const pole = el("label", "pole"); pole.append(el("span", null, "Szukaj towaru")); const q = el("input"); q.type = "search"; q.autocomplete = "off"; pole.append(q);
+    const miejsce = el("div");
+    let fd = "";
+    const rysuj = () => {
+      const f = q.value.trim().toLowerCase();
+      const L = C.filter((c) => (!fd || c.d === fd) && (!f || String(c.n).toLowerCase().includes(f)));
+      miejsce.replaceChildren(L.length ? tabela(["Towar", "Najtaniej", "Oferty", "Sztuk", "Sprzedano, 7 dni", "Średnio"], L.map((c) => {
+        const n = el("span", "ks-tow"); n.append(ikona(c), el("b", null, c.n)); if (c.dn) n.append(el("small", null, c.dn));
+        return [n, c.min !== undefined && c.min !== null ? grosze(c.min) : "–", liczba(c.oferty) + (c.domy > 1 ? " w " + c.domy + " domach" : ""), liczba(c.szt), liczba(c.sprz), c.sr ? grosze(c.sr) : "–"];
+      }), [1, 2, 3, 4, 5]) : pusto("Nic nie pasuje."));
+    };
+    t.append(filtry([["", "Wszystko"], ...dz.map((d) => [d.k, d.n])], (k) => { fd = k; rysuj(); }), pole, miejsce);
+    q.addEventListener("input", rysuj);
+    rysuj();
+    t.append(el("p", "uwagi", "Ceny za sztukę. Oferty domu aukcyjnego liczą się po pełnej wartości towaru."));
+  },
+
+  kronika(s) {
+    const sw = K.swiat;
+    s.append(glowa("Królestwo", "Kronika", "Wydarzenia królestwa – te same, co w grze w Księdze królestwa."));
+    const t = tresc(s);
+    if (!sw) { t.append(brakSerwera()); return; }
+    if (!(sw.kronika || []).length) { t.append(pusto("Kronika jest jeszcze pusta.")); return; }
+    for (const x of sw.kronika) { const w = el("div", "ks-kron"); w.append(el("small", null, dataPl(x.t)), el("p", null, x.x)); t.append(w); }
+  },
+
+  ustawienia(s) {
+    s.append(glowa("Konto", "Ustawienia", "Hasło, połączenie z grą i usunięcie konta strony."));
+    const t = tresc(s);
+    t.append(USTAW);
+    USTAW.hidden = false;
+  },
+
+  ekipa(s) {
+    s.append(glowa("Konto", "Ekipa – wszystkie postacie", "Podgląd kart wszystkich postaci, do pomocy graczom. Tylko do odczytu."));
+    const t = tresc(s);
+    t.append(EKIPA);
+    EKIPA.hidden = false;
+    if (!ekipaDane.length) wczytajEkipe(K.konto);
+  },
+};
+const USTAW = $("ust"), EKIPA = $("ekipa");
+
+// ekipa: krótka karta wybranej postaci (bez listów – ekipa ich nie widzi)
+function rysujPostac(cel, w, korony) {
+  cel.replaceChildren();
+  const k = w.karta || {}, m = k.majatek || {};
+  const d = el("div", "ks-ekipa-karta");
+  d.append(el("h3", "ks-h3", imie(k) + (k.w_grze ? " · w grze" : "")));
+  d.append(el("p", "uwagi", [k.zawod, k.wiek ? k.wiek + " lat" : "", "stan z " + dataPl(w.aktualizacja), "ostatnio " + (k.w_grze ? "teraz" : kiedy(k.ostatnio))].filter(Boolean).join(" · ")));
+  d.append(liczby([[grosze(m.grosze), "w sakiewce"], [grosze(m.lichwiarz), "u lichwiarza"], [liczba(korony), "korony konta"], [String((k.ekwipunek || []).length), "rzeczy"]]));
+  const f = (k.fachy || []).map((x) => ({ i: "mlot", t: x.n + " – " + x.poz + ". poz.", s: x.stopien || "" }));
+  if (f.length) d.append(wiersze(f));
+  const mi = k.miasto || {};
+  if (mi.m || k.rod) d.append(wiersze([mi.m ? { i: "wieza", t: mi.m, s: mi.stopien } : null, k.rod ? { i: "tarcza", t: k.rod.n, s: k.rod.ranga } : null].filter(Boolean)));
+  if (k.historia) d.append(el("q", null, k.historia));
+  cel.append(d);
+}
+
+function pokazKsiege(wiersze, korony) {
+  K.wiersze = wiersze.sort((a, b) => (a.karta.id || a.id) - (b.karta.id || b.id));
+  K.korony = korony || 0;
+  const sel = $("ks-postac");
+  sel.replaceChildren(...K.wiersze.map((w, i) => { const o = el("option", null, imie(w.karta) + (w.karta.w_grze ? " · w grze" : "")); o.value = i; return o; }));
+  sel.hidden = K.wiersze.length < 2;
+  const wGrze = K.wiersze.findIndex((w) => w.karta.w_grze);
+  K.akt = Math.min(K.akt, Math.max(0, K.wiersze.length - 1));
+  if (!K.zainicjowana) { K.akt = wGrze >= 0 ? wGrze : 0; K.zainicjowana = true; }
+  sel.value = K.akt;
+  pokazStrone(false);
 }
 
 // ---------- panel ----------
@@ -368,23 +739,32 @@ async function wczytajPanel() {
     ]);
     if (pol.error) throw pol.error;
     const konto = pol.data && pol.data.konto;
+    K.konto = konto; K.ekipa = !!ekipa.data;
     $("polacz").hidden = !!konto;
-    $("moje").hidden = !konto;
     $("odlacz").hidden = !konto;
     $("stan-polaczenia").textContent = konto ? "Połączone od " + dataPl(pol.data.od) + "." : "Konto strony nie jest połączone z grą.";
-    if (konto) {
-      const [ko, po] = await Promise.all([
-        sb.from("konta").select("korony, ranga_nazwa, test").eq("konto", konto).maybeSingle(),
-        sb.from("postacie").select("id, karta, aktualizacja").eq("konto", konto),
-      ]);
-      if (po.error) throw po.error;
-      const wiersze = po.data || [];
-      $("brak-postaci").hidden = wiersze.length > 0;
-      if (ko.data && ko.data.ranga_nazwa && ko.data.ranga_nazwa !== "Gracz") $("kto").textContent = (user.email || "") + " · " + ko.data.ranga_nazwa;
-      wyborPostaci($("wybor"), $("postac"), wiersze, ko.data && ko.data.korony);
+    if (!konto) {
+      $("moje").hidden = true; $("brak-postaci").hidden = true;
+      $("panel").append(USTAW); USTAW.hidden = false;
+      return;
     }
-    $("ekipa").hidden = !ekipa.data;
-    if (ekipa.data) wczytajEkipe(konto);
+    const [ko, po, li] = await Promise.all([
+      sb.from("konta").select("korony, ranga_nazwa, test").eq("konto", konto).maybeSingle(),
+      sb.from("postacie").select("id, karta, aktualizacja").eq("konto", konto),
+      sb.from("listy").select("id, postac, od, urzad, temat, tresc, pieczec, rod, t, czyt").eq("konto", konto).order("t", { ascending: false }).limit(400),
+    ]);
+    if (po.error) throw po.error;
+    const sw = await sb.from("swiat").select("dane, aktualizacja").eq("srodowisko", ko.data && ko.data.test ? "test" : "glowny").maybeSingle();
+    K.listy = li.error ? [] : (li.data || []);   // tabela listy przed aktualizacją bazy – bez listów
+    K.swiat = (!sw.error && sw.data && sw.data.dane) || null;
+    K.swiatT = (!sw.error && sw.data && sw.data.aktualizacja) || null;
+    const wiersze = po.data || [];
+    $("brak-postaci").hidden = wiersze.length > 0;
+    $("moje").hidden = wiersze.length === 0;
+    if (ko.data && ko.data.ranga_nazwa && ko.data.ranga_nazwa !== "Gracz") $("kto").textContent = (user.email || "") + " · " + ko.data.ranga_nazwa;
+    if (!$("strona").contains(USTAW)) USTAW.hidden = true;   // ustawienia – w zakładce księgi
+    if (wiersze.length) pokazKsiege(wiersze, ko.data && ko.data.korony);
+    else { $("panel").append(USTAW); USTAW.hidden = false; }
   } catch (e) {
     komunikat(bladPl(e), true, 0);
   } finally {
@@ -411,8 +791,9 @@ async function wczytajEkipe(mojeKonto) {
 }
 const nazwa = (w) => (((w.karta || {}).imie || "") + " " + ((w.karta || {}).nazwisko || "")).trim() || "Postać #" + w.id;
 function rysujEkipe() {
-  const q = $("szukaj").value.trim().toLowerCase();
-  const lista = $("lista-ekipy");
+  // pola ekipy szukane w jej bloku – blok bywa odpięty od strony (inna zakładka), a dane mogą przyjść później
+  const q = EKIPA.querySelector("#szukaj").value.trim().toLowerCase();
+  const lista = EKIPA.querySelector("#lista-ekipy");
   lista.replaceChildren();
   let ile = 0;
   for (const g of ekipaDane) {
@@ -430,7 +811,7 @@ function rysujEkipe() {
         if (!confirm("Rozłączyć konto strony od tego konta gry? Gracz połączy je znowu kodem z /strona.")) return;
         const { data, error } = await sb.rpc("ekipa_odlacz", { konto_gry: g.konto });
         if (error || !data || !data.ok) return komunikat(error ? bladPl(error) : (data && data.blad) || "Nie udało się.", true);
-        komunikat("Rozłączono."); wczytajEkipe();
+        komunikat("Rozłączono."); wczytajEkipe(K.konto);
       });
       n.append(b);
     }
@@ -438,7 +819,7 @@ function rysujEkipe() {
     for (const w of pas) {
       const b = el("button", "p", nazwa(w) + (w.karta.w_grze ? " · w grze" : ""));
       b.type = "button";
-      b.addEventListener("click", () => { rysujPostac($("postac-ekipy"), w, g.info.korony); $("postac-ekipy").scrollIntoView({ behavior: "smooth", block: "start" }); });
+      b.addEventListener("click", () => { const cel = EKIPA.querySelector("#postac-ekipy"); rysujPostac(cel, w, g.info.korony); cel.scrollIntoView({ behavior: "smooth", block: "start" }); });
       d.append(b);
     }
     lista.append(d);

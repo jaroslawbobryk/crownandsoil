@@ -193,6 +193,132 @@ input:focus-visible{outline:2px solid #9c2020;outline-offset:1px}
 .ustawienia p{margin:0 0 10px;font-size:17px}
 .ustawienia .formularz label{font-size:16px}
 
+/* =====================================================================================================================
+   Księga postaci (13.12, etap 1): spis zakładek po lewej, strona-pergamin po prawej. Na telefonie spis = pasek zakładek.
+   ===================================================================================================================== */
+.ksiega{display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px;align-items:start;margin-top:6px}
+.spis{position:sticky;top:84px;background:linear-gradient(180deg,#2c1a11,#1d110b);border:1px solid #6b4c25;border-radius:8px;padding:14px 12px;box-shadow:0 10px 30px rgba(0,0,0,.5),inset 0 0 0 1px rgba(244,223,166,.06);max-height:calc(100vh - 100px);overflow:auto}
+.ks-kto{display:flex;gap:12px;align-items:center;padding:6px 6px 14px;border-bottom:1px solid #5a3f22;margin-bottom:6px}
+.ks-kto svg{width:44px;height:52px;flex:none}
+.ks-kto>div{min-width:0;flex:1}
+.ks-kto b{display:block;font-family:var(--f-tytul);font-size:17px;color:var(--zloto-jasne);line-height:1.15;overflow-wrap:anywhere}
+.ks-kto small{display:block;font-size:15px;color:#c9b38a;line-height:1.3}
+.ks-kto select{margin-top:6px;width:100%;background:#140c08;color:var(--pergamin);border:1px solid #6b4c25;border-radius:4px;font:16px var(--f-tekst);padding:4px 6px;min-height:36px}
+.spis .grupa{font-family:var(--f-tytul);font-size:12px;font-weight:600;color:#a98a55;margin:14px 8px 4px;letter-spacing:.06em;text-transform:uppercase}
+.spis a{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:17.5px;font-weight:600;padding:5px 10px;border-radius:5px;color:#e6d2a8;min-height:36px;position:relative}
+.spis a:hover{background:rgba(214,173,92,.08)}
+.spis a:focus-visible{outline:2px solid var(--zloto-jasne);outline-offset:-2px}
+.spis a.akt{background:linear-gradient(90deg,var(--krew),#4a0e0e);color:var(--zloto-jasne);box-shadow:inset 0 0 0 1px #b38a45}
+.spis a i{width:22px;height:22px;flex:none;display:grid;place-items:center;font-style:normal;color:var(--zloto)}
+.spis a i svg{width:20px;height:20px}
+.spis a em{margin-left:auto;font-style:normal;font-size:13px;font-family:var(--f-tytul);min-width:22px;height:22px;padding:0 5px;border-radius:11px;display:grid;place-items:center;background:radial-gradient(circle at 35% 35%,#c23a2a,#7a1212 70%);color:#ffe9c2;box-shadow:0 1px 2px rgba(0,0,0,.6)}
+.legenda{font-size:14.5px;color:#a98a55;margin:12px 8px 0;line-height:1.35}
+
+.strona{color:var(--atrament);background-color:var(--pergamin);background-image:radial-gradient(ellipse at 20% 0%,rgba(255,250,230,.55),transparent 55%),radial-gradient(ellipse at 100% 100%,rgba(150,110,60,.28),transparent 60%);box-shadow:inset 0 0 80px rgba(110,70,30,.35),0 14px 40px rgba(0,0,0,.55);border-radius:6px;border:1px solid #8a6a3a;overflow:hidden;min-height:60vh;outline:none}
+.glowa{position:relative;padding:26px clamp(18px,3vw,40px) 18px;border-bottom:2px solid #b8955a}
+.glowa::before{content:"";position:absolute;inset:0;background:url(../img/szkic-miasto.jpg) right bottom/auto 100% no-repeat;opacity:.38;mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(90deg,transparent 25%,#000 75%);mask-image:linear-gradient(90deg,transparent 25%,#000 75%);pointer-events:none}
+.glowa>*{position:relative}
+.glowa small{font-family:var(--f-tytul);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--krew);font-weight:600}
+.glowa h1{font-family:var(--f-tytul);font-size:clamp(28px,4vw,42px);line-height:1.08;margin:4px 0 6px;color:var(--atrament);overflow-wrap:anywhere}
+.glowa p{margin:0;max-width:62ch;font-size:19px;color:var(--atrament-jasny)}
+.zrodlo{display:block;font-size:15px;color:var(--atrament-jasny);margin-top:6px;font-style:italic}
+.tresc{padding:18px clamp(16px,3vw,40px) 32px}
+.strona h2{font-family:var(--f-tytul);font-size:21px;margin:26px 0 10px;display:flex;align-items:center;gap:12px;color:var(--atrament);line-height:1.2}
+.strona h2::after{content:"";flex:1;min-width:20px;height:1.5px;background:linear-gradient(90deg,#a07a3c,transparent)}
+.tresc>h2:first-child{margin-top:4px}
+.ks-h3{font-family:var(--f-tytul);font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--krew);margin:18px 0 8px}
+.uwagi{font-size:17px;color:var(--atrament-jasny);margin:10px 0 0;font-style:italic}
+
+.liczby{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:1px solid #b8955a;border-bottom:1px solid #b8955a}
+.liczby div{padding:12px 14px;border-left:1px solid rgba(160,122,60,.45);min-width:0}
+.liczby div:first-child{border-left:0}
+.liczby b{display:block;font-family:var(--f-tytul);font-size:clamp(22px,2.4vw,28px);line-height:1.15;color:var(--atrament);overflow-wrap:anywhere}
+.liczby b.cz{color:var(--krew)}
+.liczby span{font-size:16px;color:var(--atrament-jasny)}
+
+.wiersze{list-style:none;margin:0;padding:0}
+.wiersze li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:10px 4px;border-bottom:1px dashed rgba(90,63,40,.35)}
+.wiersze li:last-child{border-bottom:0}
+.wiersze .ik{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(122,23,23,.1);color:var(--krew)}
+.wiersze .ik svg{width:20px;height:20px}
+.wiersze b{font-weight:700;font-size:19px;overflow-wrap:anywhere}
+.wiersze small{display:block;font-size:16px;color:var(--atrament-jasny)}
+.wiersze .p{font-family:var(--f-tytul);font-weight:700;font-size:17px;white-space:nowrap;text-align:right}
+.wiersze .p a{color:var(--krew)}
+.wiersze .plus{color:#2f5a1e}.wiersze .minus{color:var(--krew)}
+.wiersze li.ostrz{background:rgba(122,23,23,.08);border-radius:6px}
+.pasek.cz i{background:linear-gradient(90deg,#7a1717,#b23a2a)}
+
+.dwie{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 32px}
+.ks-postac{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.ks-postac svg{width:96px;height:114px}
+.ks-postac h3{font-family:var(--f-tytul);font-size:clamp(24px,3vw,32px);margin:0;line-height:1.08;overflow-wrap:anywhere}
+.ks-postac p{margin:4px 0 0;color:var(--atrament-jasny)}
+.ks-postac q,.ks-ekipa-karta q{display:block;margin-top:8px;font-style:italic;font-size:18px;color:var(--atrament-jasny);white-space:pre-line;quotes:"„" "”"}
+.chip{display:inline-block;font-size:15px;font-weight:700;padding:1px 9px;border-radius:10px;background:rgba(46,29,18,.08);border:1px solid rgba(90,63,40,.35);margin:6px 6px 0 0}
+.chip.cz{color:var(--krew);border-color:rgba(122,23,23,.5);background:rgba(122,23,23,.08)}
+
+.filtry{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.filtry button{min-height:40px;padding:6px 14px;border-radius:20px;border:1px solid #a07a3c;background:transparent;font:700 17px var(--f-tekst);color:var(--atrament);cursor:pointer}
+.filtry button[aria-pressed="true"]{background:var(--krew);color:var(--zloto-jasne);border-color:var(--krew)}
+.list{position:relative;margin:0 0 14px;background:linear-gradient(180deg,#f6ead0,#e5cf9e);border:1px solid #b8955a;border-radius:4px;box-shadow:0 3px 8px rgba(60,35,15,.25)}
+.list>button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:4px 14px;align-items:center;width:100%;padding:12px 16px;min-height:72px}
+.list>button:focus-visible{outline:2px solid var(--krew);outline-offset:-3px}
+.list .od{font-weight:700;font-size:19px;overflow-wrap:anywhere}
+.list .od small{font-weight:600;color:var(--atrament-jasny);font-size:16px}
+.list .temat{grid-column:2;font-size:17px;color:var(--atrament-jasny);overflow-wrap:anywhere}
+.list .kiedy{grid-column:3;grid-row:1/3;text-align:right;font-size:15px;color:var(--atrament-jasny);white-space:nowrap}
+.list .pieczec{grid-row:1/3;width:54px;height:54px}
+.list.czyt .pieczec{opacity:.75}
+.list.nowy .od::after{content:"nowy";margin-left:10px;font-size:13px;font-family:var(--f-tytul);color:var(--krew);border:1px solid var(--krew);border-radius:8px;padding:0 6px;vertical-align:2px}
+.list .karta{display:none;padding:6px 22px 18px 88px;font-size:19px;white-space:pre-line;overflow-wrap:anywhere;border-top:1px dashed rgba(90,63,40,.35)}
+.list.otw .karta{display:block}
+.list .karta em{display:block;margin-top:10px;font-size:15px;color:var(--atrament-jasny)}
+
+.medale{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px 18px}
+.medal{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;padding:6px 0}
+.medal>i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:var(--f-tytul);font-weight:700;color:#fff6dd;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25),0 1px 3px rgba(0,0,0,.4)}
+.medal>i.braz{background:radial-gradient(circle at 35% 30%,#d79a63,#8a4f22)}
+.medal>i.srebro{background:radial-gradient(circle at 35% 30%,#eef0f2,#8d939a)}
+.medal>i.zloto{background:radial-gradient(circle at 35% 30%,#ffe08a,#b07a17)}
+.medal>i.purpura{background:radial-gradient(circle at 35% 30%,#b77ad0,#4d1a63)}
+.medal.brak>i{background:rgba(90,63,40,.2);color:rgba(90,63,40,.6);box-shadow:none}
+.medal b{font-size:18px;display:block;line-height:1.2}
+.medal small{font-size:15px;color:var(--atrament-jasny)}
+
+.strona .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.strona table{width:100%;border-collapse:collapse;font-size:18px}
+.strona th{font-family:var(--f-tytul);font-size:13px;letter-spacing:.04em;text-align:left;color:var(--atrament-jasny);padding:6px 8px;border-bottom:1.5px solid #a07a3c}
+.strona td{padding:8px;border-bottom:1px dashed rgba(90,63,40,.35);vertical-align:middle}
+.strona td.n,.strona th.n{text-align:right;white-space:nowrap}
+.herbik{display:inline-block;width:14px;height:17px;vertical-align:-2px;margin-right:6px;clip-path:polygon(0 0,100% 0,100% 60%,50% 100%,0 60%)}
+.ks-tow{display:flex;align-items:center;gap:10px;min-width:180px}
+.ks-tow .ik{flex:none;width:34px;height:34px;border-radius:4px;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#3a2a1c,#1d130c);border:1px solid #8a6a3a}
+.ks-tow .ik img{width:32px;height:32px;object-fit:contain}
+.ks-tow .ik span{font-family:var(--f-tytul);font-size:14px;color:#e8cf98}
+.ks-tow small{display:block;font-size:14px;color:var(--atrament-jasny)}
+.ks-ty{margin:0 0 6px;font-size:19px}
+.ks-ty b{font-family:var(--f-tytul);font-size:20px;color:var(--krew)}
+.ks-ty small{font-size:16px;color:var(--atrament-jasny)}
+.ks-wiad{margin:16px 0 0;padding:10px 16px;border-left:3px solid var(--krew);background:rgba(255,248,225,.45);font-style:italic;font-size:19px;white-space:pre-line}
+.ks-kron{padding:10px 0;border-bottom:1px dashed rgba(90,63,40,.35)}
+.ks-kron:last-child{border-bottom:0}
+.ks-kron small{font-family:var(--f-tytul);font-size:13px;color:var(--krew)}
+.ks-kron p{margin:2px 0 0}
+.strona .pole{display:block;margin:10px 0 14px;font-weight:700;font-size:17px}
+.strona .pole span{display:block}
+.strona .pole input{display:block;width:100%;max-width:420px;margin-top:4px;font-size:18px;padding:8px 10px;border:1px solid #a07a3c;border-radius:4px;background:#f8eed8;color:var(--atrament)}
+
+/* ustawienia i ekipa przeniesione na stronę księgi (bez połączenia z grą ustawienia stoją pod spodem, jak dawniej) */
+.strona .ustawienia{margin:0;border:0;background:none;color:var(--atrament)}
+.strona .ustawienia h3{color:#5a1010}
+.strona .ust-siatka{padding:0}
+.strona .ekipa{margin:0;padding:0;border:0}
+.strona .konto-ekipy{background:linear-gradient(180deg,#5a1414,#33100c);border-color:#8c6a33}
+.strona .pusto{color:var(--atrament-jasny);text-align:left}
+.ks-ekipa-karta{margin-top:8px;padding:16px 18px;border:1px solid #b8955a;border-radius:6px;background:rgba(255,248,225,.35)}
+.ks-ekipa-karta .liczby{margin:10px 0}
+
 @media (max-width:1020px){
   .menu{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:#3a0a0a;border-bottom:2px solid #9b7536;padding:8px max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px))}
   .menu.otwarte{display:flex}
@@ -215,4 +341,28 @@ input:focus-visible{outline:2px solid #9c2020;outline-offset:1px}
   .tabela th,.tabela td{padding-left:4px;padding-right:4px}
   .rep{min-width:84px;gap:5px}
   .btn{font-size:19px;padding:10px 20px}
+}
+
+@media (max-width:860px){
+  .ksiega{grid-template-columns:minmax(0,1fr);gap:14px}
+  .spis{position:static;max-height:none;padding:10px}
+  .spis nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+  .spis nav a{flex:none;scroll-snap-align:start;white-space:nowrap}
+  .spis .grupa,.legenda{display:none}
+  .dwie{grid-template-columns:minmax(0,1fr)}
+  .list .karta{padding-left:22px}
+}
+@media (max-width:520px){
+  .ks-postac{grid-template-columns:minmax(0,1fr)}
+  .ks-postac svg{width:64px;height:76px}
+  .list>button{grid-template-columns:46px minmax(0,1fr)}
+  .list .pieczec{width:44px;height:44px}
+  .list .kiedy{grid-column:2;grid-row:auto;text-align:left}
+  .liczby{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .liczby div:nth-child(odd){border-left:0}
+  .liczby div:nth-child(n+3){border-top:1px solid rgba(160,122,60,.45)}
+  .wiersze li{grid-template-columns:auto minmax(0,1fr)}
+  .wiersze .p{grid-column:2;text-align:left;white-space:normal}
+  .strona table{font-size:16px}
+  .strona th,.strona td{padding-left:4px;padding-right:4px}
 }

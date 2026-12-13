@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="img/herb-maly.jpg">
 <title>Moje konto – Crown & Soil</title>
-<meta name="description" content="Konto gracza Crown & Soil – postacie, fachy, miasta, majątek i ekwipunek z serwera.">
+<meta name="description" content="Konto gracza Crown & Soil – księga postaci: listy, fachy i czyny, pieniądze, majątek, miasto, ród, prawo i ceny z serwera.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap">
-<link rel="stylesheet" href="css/konto.css?v=2">
+<link rel="stylesheet" href="css/konto.css?v=3">
 </head>
 <body>
 
@@ -41,7 +41,7 @@
     <section class="brama" id="brama" hidden aria-labelledby="brama-tytul">
       <div class="karta-wejscia pergamin">
         <h1 id="brama-tytul">Konto gracza</h1>
-        <p class="wstep">Zaloguj się, połącz konto z grą i zobacz swoje postacie: fachy, miasta, majątek i ekwipunek – prosto z serwera.</p>
+        <p class="wstep">Zaloguj się, połącz konto z grą i otwórz księgę swojej postaci: listy, fachy i czyny, pieniądze, majątek, miasto, ród i prawo – prosto z serwera.</p>
         <div class="zakladki" role="tablist" aria-label="Logowanie">
           <button type="button" role="tab" id="z-logowanie" aria-controls="f-logowanie" aria-selected="true">Zaloguj</button>
           <button type="button" role="tab" id="z-rejestracja" aria-controls="f-rejestracja" aria-selected="false" tabindex="-1">Załóż konto</button>
@@ -107,26 +107,34 @@
         <p class="uwaga">Jedno konto gry łączy się z jednym kontem strony. Strona tylko pokazuje dane – niczego w grze nie zmienia.</p>
       </div>
 
-      <!-- moje postacie -->
-      <div id="moje" hidden>
-        <div class="naglowek"><h2>Moje postacie</h2></div>
-        <p class="pusto" id="brak-postaci" hidden>Serwer nie przysłał jeszcze danych postaci. Wejdź do gry – dane przyjdą w ciągu minuty.</p>
-        <nav class="wybor-postaci" id="wybor" aria-label="Postacie"></nav>
-        <div id="postac"></div>
+      <!-- księga postaci (13.12 etap 1: zakładki wzorem konta KingdomRP, po naszemu – tylko odczyt) -->
+      <div class="ksiega" id="moje" hidden>
+        <aside class="spis" aria-label="Spis księgi postaci">
+          <div class="ks-kto">
+            <svg viewBox="0 0 44 52" aria-hidden="true"><path d="M2 2h40v26c0 12-10 19-20 22C12 47 2 40 2 28z" fill="#7a1717" stroke="#d6ad5c" stroke-width="2"/><text id="ks-litera" x="22" y="32" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="17" fill="#f4dfa6"></text></svg>
+            <div>
+              <b id="ks-imie">–</b><small id="ks-opis"></small>
+              <label class="ukryj" for="ks-postac">Wybierz postać</label>
+              <select id="ks-postac"></select>
+            </div>
+          </div>
+          <nav id="spis" aria-label="Zakładki"></nav>
+          <p class="legenda" id="ks-stan"></p>
+        </aside>
+        <article class="strona" id="strona" tabindex="-1"></article>
       </div>
+      <p class="pusto" id="brak-postaci" hidden>Serwer nie przysłał jeszcze danych postaci. Wejdź do gry – dane przyjdą w ciągu minuty.</p>
 
-      <!-- ekipa -->
+      <!-- ekipa (przenoszona do zakładki „Ekipa”) -->
       <div class="ekipa" id="ekipa" hidden>
-        <div class="naglowek"><h2>Ekipa – wszystkie postacie</h2></div>
-        <p class="uwaga jasna">Widok dla Administratorów i Właściciela – tylko do odczytu, do pomocy graczom.</p>
-        <label class="szukaj">Szukaj po imieniu <input type="search" id="szukaj" autocomplete="off"></label>
+        <p class="uwagi">Widok dla Administratorów i Właściciela – tylko do odczytu, do pomocy graczom. Listów graczy ekipa nie widzi.</p>
+        <label class="pole">Szukaj po imieniu <input type="search" id="szukaj" autocomplete="off"></label>
         <div class="lista-ekipy" id="lista-ekipy"></div>
         <div id="postac-ekipy"></div>
       </div>
 
-      <!-- ustawienia konta -->
-      <details class="ustawienia">
-        <summary>Ustawienia konta</summary>
+      <!-- ustawienia konta (przenoszone do zakładki „Ustawienia”; bez połączenia z grą – pod spodem) -->
+      <div class="ustawienia" id="ust" hidden>
         <div class="ust-siatka">
           <form id="f-zmien-haslo" class="formularz" novalidate>
             <h3>Zmień hasło</h3>
@@ -143,7 +151,7 @@
             <button class="maly czerwony" type="button" id="usun">Usuń konto strony</button>
           </div>
         </div>
-      </details>
+      </div>
     </section>
 
   </div>
@@ -157,6 +165,6 @@
 </footer>
 
 <script src="js/supabase-2.120.0.js"></script>
-<script src="js/konto.js?v=1"></script>
+<script src="js/konto.js?v=2"></script>
 </body>
 </html>

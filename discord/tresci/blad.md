@@ -1,0 +1,1 @@
+Jeden post = jeden błąd. W tytule krótko, co nie działa. W treści: imię postaci, gdzie i kiedy, co robiłeś, co się stało, a co powinno. Dołącz zrzut albo nagranie. Gdy błąd dotyczy tylko Ciebie (zginęły rzeczy, utknąłeś) – użyj przycisku na kanale pomoc.

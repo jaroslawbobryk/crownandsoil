@@ -546,7 +546,7 @@ const STRONY = {
 
   majatek(s) {
     const k = karta(), m = k.majatek || {};
-    s.append(glowa("Postać", "Majątek i opłaty", "Domy, składy, wozy, konie i stragany – z tygodniową opłatą i terminem. Płacisz u lichwiarza („Zapłać za moje dobytki”)."));
+    s.append(glowa("Postać", "Majątek i opłaty", "Domy, składy, wozy i konie – z tygodniową opłatą i terminem, płacisz u lichwiarza („Zapłać za moje dobytki”). Stragany są bez opłat."));
     const t = tresc(s);
     let D = k.dobytek;
     if (!D) D = (m.domy || []).map((d) => ({ rodz: "dom", n: d.n, pod: d.miasto, u: d.utrz, opl: d.oplacone }));

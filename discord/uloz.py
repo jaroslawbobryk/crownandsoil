@@ -130,7 +130,8 @@ FACHY = [("Rolnik", "🌾"), ("Drwal", "🌲"), ("Górnik", "⛏️"), ("Rybak",
          ("Młynarz", "⚙️"), ("Hodowca", "🐓"), ("Goniec", "📨"), ("Woźnica", "🐴"), ("Kupiec", "💰"), ("Karczmarz", "🍺")]
 RZEMIOSLA = [("Kowal", "⚒️"), ("Płatnerz", "🛡️"), ("Łuczarz", "🏹"), ("Stolarz", "🪚"), ("Krawiec", "🧵"), ("Piwowar", "🍻"), ("Alchemik", "⚗️")]
 ROLA_DYZUR = "🛎️ Dyżur"
-EKIPA = ["⚔️ Administrator", "🛡️ Strażnik", "📜 Pisarz"]
+EKIPA = ["⚔️ Administrator", "🛡️ Strażnik", "📜 Pisarz", "Członek Administracji"]  # Członek Administracji – rola ekipy dodana ręcznie po 30.11
+KATEGORIE_OBCE_ZA = "kancelaria"  # kategorie spoza planu (np. STREFA ADMINISTRACJI) – zaraz za tą, w swojej kolejności
 PORADNIK = [  # (plik, tytuł wątku)
     ("1-pierwsze-kroki.md", "I. Pierwsze kroki"), ("2-fachy.md", "II. Fachy"), ("3-rzemiosla.md", "III. Rzemiosła"),
     ("4-od-surowca.md", "IV. Od surowca do wyrobu"), ("5-handel.md", "V. Handel i pieniądze"), ("6-dom.md", "VI. Dom, konie i wozy"),
@@ -179,7 +180,7 @@ def wiadomosci(kanal_id, ile=50):
 
 
 def zrzut_stanu(st):
-    dane = {"czas": datetime.datetime.utcnow().isoformat() + "Z", "gildia": st.gildia, "role": st.role, "kanaly": st.kanaly, "wiadomosci": {}}
+    dane = {"czas": datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None).isoformat() + "Z", "gildia": st.gildia, "role": st.role, "kanaly": st.kanaly, "wiadomosci": {}}
     for k in st.kanaly:
         if k["type"] in (0, 5):
             try:
@@ -192,7 +193,7 @@ def zrzut_stanu(st):
         except SystemExit as e:
             dane[sc] = str(e)
     KOPIA.mkdir(parents=True, exist_ok=True)
-    plik = KOPIA / f"stan-{datetime.datetime.utcnow():%Y%m%d-%H%M%S}.json"
+    plik = KOPIA / f"stan-{datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None):%Y%m%d-%H%M%S}.json"
     plik.write_text(json.dumps(dane, ensure_ascii=False, indent=1), encoding="utf-8")
     return plik, dane
 
@@ -362,10 +363,68 @@ def uloz(st):
     for k in st.kanaly:
         if k["type"] != 4 and k["id"] not in uzyte and baza(k["name"]) != "zgłoszenia":
             print(f"  zostaje bez zmian (spoza planu): {k['name']}")
+    # kategorie spoza planu (STREFA ADMINISTRACJI itp.) zostają nietknięte, tylko w kolejności za KANCELARIĄ
+    obce_kat = sorted([k for k in st.kanaly if k["type"] == 4 and k["id"] not in ids.values()], key=lambda k: k.get("position", 0))
+    if obce_kat:
+        for k in obce_kat:
+            print(f"  zostaje bez zmian (kategoria spoza planu): {k['name']}")
+        # kategorie mają osobną numerację względem siebie – przesuwamy plan za KANCELARIĄ o liczbę obcych
+        kat_ids = [kw_id for kw_id in (ids.get(kw["k"]) for kw in PLAN) if kw_id]
+        kol = []
+        for kid in kat_ids:
+            kol.append(kid)
+            if kid == ids.get(KATEGORIE_OBCE_ZA):
+                kol += [k["id"] for k in obce_kat]
+        if ids.get(KATEGORIE_OBCE_ZA) not in kat_ids:
+            kol += [k["id"] for k in obce_kat]
+        poz_kat = {kid: i for i, kid in enumerate(kol)}
+        pozycje = [p for p in pozycje if p["id"] not in poz_kat] + [{"id": kid, "position": i} for kid, i in poz_kat.items()]
     if pozycje:
         print(f"  kolejność: {len(pozycje)} pozycji")
         api("PATCH", f"/guilds/{st.gid}/channels", pozycje)
     return ids, ids_rol
+
+
+def ekipa_w_kancelarii(st, ids, ids_rol):
+    """Role ekipy (EKIPA), których brak w nadpisaniach KANCELARII i jej kanałów – dopisuje (PUT jednej roli, reszta bez zmian)."""
+    kat = ids.get("kancelaria")
+    if not kat:
+        return
+    for k in [x for x in st.kanaly if x["id"] == kat or x.get("parent_id") == kat]:
+        jest = {o["id"] for o in k.get("permission_overwrites", [])}
+        for n in EKIPA:
+            rid = ids_rol.get(n)
+            if rid and rid not in jest:
+                print(f"  {k['name']}: dostęp dla roli {n}")
+                api("PUT", f"/channels/{k['id']}/permissions/{rid}", {"type": 0, "allow": str(ROZMOWA | CONNECT | SPEAK), "deny": "0"})
+
+
+def spolecznosc(st, ids):
+    """Pytania powitalne Discorda wymagają trybu Społeczność (Community): regulamin, kanał wiadomości od Discorda dla ekipy,
+    weryfikacja co najmniej niska, filtr treści dla wszystkich. Ochrona przed spamem: @everyone bez „wzmianki @everyone”."""
+    ev = next((r for r in st.role if r["id"] == st.gid), None)
+    MENTION_EVERYONE = 1 << 17
+    if ev and int(ev["permissions"]) & MENTION_EVERYONE:
+        print("OCHRONA: @everyone nie może już pingować wszystkich (@everyone/@here)")
+        api("PATCH", f"/guilds/{st.gid}/roles/{st.gid}", {"permissions": str(int(ev["permissions"]) & ~MENTION_EVERYONE)})
+    if "COMMUNITY" in (st.gildia.get("features") or []):
+        return
+    print("SPOŁECZNOŚĆ (Community) – potrzebna do pytań powitalnych")
+    api("PATCH", f"/guilds/{st.gid}", {"features": list(st.gildia.get("features") or []) + ["COMMUNITY"], "verification_level": 2,
+                                        "explicit_content_filter": 2, "rules_channel_id": ids["regulamin"],
+                                        "public_updates_channel_id": ids["ekipa_logi"]})
+    st.gildia["features"] = list(st.gildia.get("features") or []) + ["COMMUNITY"]
+    st.gildia["verification_level"] = 2
+
+
+def czytanie_wiadomosci():
+    """Zapis zgłoszeń do archiwum czyta wiadomości graczy – aplikacja bota potrzebuje „Message Content” (flaga 1<<19)."""
+    app = api("GET", "/applications/@me")
+    flagi = int(app.get("flags") or 0)
+    if flagi & ((1 << 18) | (1 << 19)):
+        return
+    print("BOT: włączam czytanie treści wiadomości (Message Content) – do zapisu zgłoszeń w archiwum")
+    api("PATCH", "/applications/@me", {"flags": flagi | (1 << 19)})
 
 
 def teksty(st, ids):
@@ -522,7 +581,13 @@ def main():
             st = Stan()
             ids = zbierz_ids(st)
             ids_rol = {r["name"]: r["id"] for r in st.role}
+        ekipa_w_kancelarii(st, ids, ids_rol)
         teksty(st, ids)
+        for krok in (spolecznosc, czytanie_wiadomosci):
+            try:
+                krok(st, ids) if krok is spolecznosc else krok()
+            except SystemExit as e:
+                print(f"  NIE weszło: {e}")
         if WYKONAJ:
             powitanie_discorda(st, ids, ids_rol)
     elif cmd == "pomoc":

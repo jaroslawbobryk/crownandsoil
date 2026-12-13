@@ -94,4 +94,9 @@ let lr = await handler(new Request("https://x/functions/v1/kronikarz/liczniki", 
 wywolania.length = 0;
 lr = await handler(new Request("https://x/functions/v1/kronikarz/liczniki", { method: "POST", headers: { "x-klucz": "k1" } }));
 const lj = await lr.json(); assert.equal(lj.nazwa, "🟢 Gracze: 3/32"); assert.ok(wywolania.some((w) => w.m === "PATCH" && w.sciezka === "/channels/90")); t("liczniki");
+delete env.CRON_KLUCZ;
+lr = await handler(new Request("https://x/functions/v1/kronikarz/liczniki", { method: "POST" }));
+const lj2 = await lr.json(); assert.ok(lj2.nazwa || lj2.pominiete);
+lr = await handler(new Request("https://x/functions/v1/kronikarz/liczniki", { method: "POST" }));
+assert.equal((await lr.json()).pominiete, true); t("liczniki bez klucza – najwyżej raz na 4 min");
 console.log(`\n${ok} prób przeszło`);

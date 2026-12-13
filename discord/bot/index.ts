@@ -3,23 +3,48 @@
 //   • zgłoszenia: przycisk na kanale „pomoc” → okienko → prywatny kanał gracza i ekipy → „Przejmuję” / „Zamknij” → zapis do archiwum
 //   • wybór fachu (zapas, gdy powitanie Discorda nie działa): lista na kanale → role fachów
 //   • liczniki: POST /liczniki (z harmonogramu w bazie co 10 min) → nazwy kanałów „Gracze” i „Adres”
-// Sekrety funkcji (Supabase → Edge Functions → Secrets): DISCORD_TOKEN (token bota), CRON_KLUCZ (dowolne hasło harmonogramu).
+// Sekrety funkcji (Supabase → Edge Functions → Secrets): DISCORD_TOKEN (token bota); CRON_KLUCZ nieobowiązkowy (hasło harmonogramu).
 // KONFIG (numery kanałów i ról) wpisuje discord/uloz.py po ułożeniu serwera – nie poprawiaj ręcznie.
 
 const KONFIG: Konfig = /*KONFIG*/ {
-  app_id: "",
-  bot_id: "",
-  public_key: "",
-  guild: "",
-  kat_zgloszenia: "",
-  kanal_archiwum: "",
-  rola_dyzur: "",
-  role_ekipa: [],
-  role_fachow: {},
-  licznik_gracze: "",
-  licznik_adres: "",
-  adres: "dismissed-biography.tun.ply.gg:26823",
-  status_url: "http://dismissed-biography.tun.ply.gg:26823/status",
+  "app_id": "1576993301616263188",
+  "bot_id": "1576993301616263188",
+  "public_key": "de1cab7cdd3badf577d49be74ecdc99ecc923aa8c03eadc51ec5dcc3432b5f8e",
+  "guild": "1576992556485574757",
+  "kat_zgloszenia": "1581637315607003146",
+  "kanal_archiwum": "1581637321831350343",
+  "rola_dyzur": "1581637247621398698",
+  "role_ekipa": [
+    "1576999476604960900",
+    "1576999480803459072",
+    "1576999485031055512",
+    "1577022777389617192"
+  ],
+  "role_fachow": {
+    "Rolnik": "1576999505881079869",
+    "Drwal": "1576999511228948671",
+    "Górnik": "1576999515972435999",
+    "Rybak": "1576999520213143622",
+    "Zielarz": "1576999524277297152",
+    "Myśliwy": "1576999528198967456",
+    "Młynarz": "1581637207137980546",
+    "Hodowca": "1581637212234186803",
+    "Goniec": "1581637216076308691",
+    "Woźnica": "1581637219225968741",
+    "Kupiec": "1581637222396985374",
+    "Karczmarz": "1581637225282543626",
+    "Kowal": "1576999532548333740",
+    "Płatnerz": "1581637228667605053",
+    "Łuczarz": "1581637231443976303",
+    "Stolarz": "1581637234434510848",
+    "Krawiec": "1581637237144031264",
+    "Piwowar": "1581637240214265978",
+    "Alchemik": "1581637243376902274"
+  },
+  "licznik_gracze": "1581637252918804502",
+  "licznik_adres": "1581637256278446080",
+  "adres": "dismissed-biography.tun.ply.gg:26823",
+  "status_url": "http://dismissed-biography.tun.ply.gg:26823/status"
 } /*KONFIG*/;
 
 interface Konfig {
@@ -296,6 +321,8 @@ async function ustawFachy(it: any): Promise<Response> {
 
 // ---------- liczniki ----------
 
+let ostatnieLiczniki = 0;
+
 async function liczniki(): Promise<Record<string, unknown>> {
   let nazwa = "🔴 Serwer: wyłączony";
   try {
@@ -324,8 +351,14 @@ Deno.serve(async (req) => {
   const cialo = await req.text();
 
   if (url.pathname.endsWith("/liczniki")) {
+    // CRON_KLUCZ nieobowiązkowy: ustawiony – wymagany nagłówek x-klucz; bez niego – najwyżej raz na 4 min na instancję
+    // (licznik tylko czyta /status gry i zmienia nazwę jednego kanału, gdy się różni – nadużycie nic nie psuje).
     const klucz = Deno.env.get("CRON_KLUCZ") ?? "";
-    if (!klucz || req.headers.get("x-klucz") !== klucz) return json({ blad: "zły klucz" }, 401);
+    if (klucz && req.headers.get("x-klucz") !== klucz) return json({ blad: "zły klucz" }, 401);
+    if (!klucz) {
+      if (Date.now() - ostatnieLiczniki < 240_000) return json({ pominiete: true });
+      ostatnieLiczniki = Date.now();
+    }
     return json(await liczniki());
   }
 

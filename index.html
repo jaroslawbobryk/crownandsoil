@@ -242,6 +242,114 @@ footer .wew{display:flex;align-items:center;gap:22px;flex-wrap:wrap;justify-cont
 footer .marka span{font-size:20px}
 footer p{margin:0;max-width:560px}
 
+/* ---------- Ilu nas w królestwie: pasek rekordu graczy (13.12; dane z serwera przez stan_serwera(), bez logowania) ---------- */
+.tlum{background:linear-gradient(180deg,#2a0c0a,#170b08);border-bottom:1px solid #5a3a1a;padding-block:18px 20px}
+.tlum .wew{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 28px;align-items:center}
+.tlum-teraz{display:flex;align-items:center;gap:12px;min-width:0}
+.tlum-teraz b{font-family:var(--f-tytul);font-size:38px;line-height:1;color:var(--zloto-jasne)}
+.tlum-teraz span{font-size:17px;line-height:1.2;color:#d9c094}
+.tlum-teraz span small{display:block;font-size:15px;color:#a98a55;font-style:italic}
+.kropka-zywa{flex:none;width:12px;height:12px;border-radius:50%;background:#7bbf4a;box-shadow:0 0 0 3px rgba(123,191,74,.2),0 0 10px #7bbf4a;animation:puls 2.4s ease-in-out infinite}
+.kropka-zywa.cicho{background:#8a7a60;box-shadow:none;animation:none}
+@keyframes puls{50%{box-shadow:0 0 0 6px rgba(123,191,74,.05),0 0 14px #7bbf4a}}
+.tlum-tor{position:relative;padding-top:30px;min-width:0}
+.tlum-tor .tor{position:relative;height:14px;border-radius:7px;background:rgba(0,0,0,.45);box-shadow:inset 0 1px 3px rgba(0,0,0,.7),0 0 0 1px #6b4c25}
+.tlum-tor .tor i{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:linear-gradient(90deg,#7a1717,#b8452a 60%,#e0b45e);box-shadow:0 0 12px rgba(224,180,94,.35)}
+/* znacznik rekordu: korona nad torem, kreska przez tor, napis obok korony (przy prawym końcu – po lewej) */
+.tlum-tor .rek{position:absolute;top:2px;transform:translateX(-11px);display:flex;align-items:center;gap:5px;font-family:var(--f-tytul);font-size:12px;letter-spacing:.04em;color:var(--zloto-jasne);white-space:nowrap;z-index:1}
+.tlum-tor .rek.lewo{flex-direction:row-reverse;transform:translateX(calc(-100% + 11px))}
+.tlum-tor .rek svg{flex:none;width:22px;height:16px;filter:drop-shadow(0 1px 1px #000)}
+.tlum-tor .rek::after{content:"";position:absolute;left:10px;top:17px;width:2px;height:27px;background:linear-gradient(#f4dfa6,rgba(244,223,166,.35));box-shadow:0 0 3px #000}
+.tlum-tor .rek.lewo::after{left:auto;right:10px}
+.tlum-tor .skala{display:flex;justify-content:space-between;font-size:14px;color:#a98a55;margin-top:4px}
+.tlum-rekord{text-align:right;line-height:1.25}
+.tlum-rekord b{display:block;font-family:var(--f-tytul);font-size:15px;letter-spacing:.04em;color:var(--zloto-jasne)}
+.tlum-rekord span{display:block;font-size:16px;color:#d9c094}
+.tlum-rekord a{display:inline-block;margin-top:6px;font-family:var(--f-tytul);font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--zloto-jasne);border:1px solid #b38a45;border-radius:3px;padding:5px 10px}
+.tlum-rekord a:hover,.tlum-rekord a:focus-visible{background:rgba(214,173,92,.15);outline:none}
+
+/* ---------- stany przy wpisach „Co jest na serwerze” (13.12) ---------- */
+.stany{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin:-16px auto 26px;color:#d9c094;font-size:17px}
+.stany span{display:inline-flex;align-items:center;gap:7px}
+.stan{display:inline-flex;align-items:center;gap:5px;vertical-align:2px;margin-left:8px;font-family:var(--f-tytul);font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:2px 8px 2px 6px;border-radius:10px;border:1px solid;white-space:nowrap}
+.stan::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.stan.jest{color:#355a20;border-color:rgba(53,90,32,.45);background:rgba(109,138,74,.12)}
+.stan.test{color:#8a4b0c;border-color:rgba(176,110,30,.55);background:rgba(214,150,50,.14)}
+.stan.wkrotce{color:#5b2a6e;border-color:rgba(91,42,110,.45);background:rgba(138,90,160,.12)}
+.stany .stan{margin-left:0;font-size:11px}
+.stany .stan.jest{color:#a9d48a;border-color:rgba(169,212,138,.5);background:rgba(109,138,74,.15)}
+.stany .stan.test{color:#f0b86a;border-color:rgba(240,184,106,.55);background:rgba(214,150,50,.12)}
+.stany .stan.wkrotce{color:#d3a6e6;border-color:rgba(211,166,230,.5);background:rgba(138,90,160,.15)}
+.wpis.test{border-color:rgba(176,110,30,.55);background:rgba(255,236,200,.5)}
+.wpis.wkrotce{border-style:dashed;border-color:rgba(91,42,110,.45);background:rgba(240,228,245,.35)}
+
+/* ---------- Glejt przybysza: kroki dołączenia z pieczęciami (13.12; zapis tylko w tej przeglądarce) ---------- */
+.glejt{position:relative;max-width:900px;margin:0 auto;padding:34px clamp(18px,4vw,52px) 30px;border-radius:4px;border:1px solid #8a6a3a;box-shadow:0 18px 40px rgba(0,0,0,.55),inset 0 0 60px rgba(110,70,30,.3)}
+.glejt::before{content:"";position:absolute;inset:10px;border:1px solid rgba(110,70,30,.4);pointer-events:none}
+.glejt-glowa{text-align:center;margin-bottom:18px}
+.glejt-glowa small{display:block;font-family:var(--f-tytul);font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--krew)}
+.glejt-glowa h3{font-family:var(--f-tekst);font-weight:700;font-size:clamp(30px,4vw,40px);line-height:1.05;margin:4px 0 6px;color:var(--atrament)}
+.glejt-glowa p{margin:0 auto;max-width:620px;font-style:italic;font-size:18.5px;color:var(--atrament-jasny)}
+.glejt ol{list-style:none;margin:0;padding:0;counter-reset:g}
+.glejt li{counter-increment:g;display:grid;grid-template-columns:44px minmax(0,1fr) 78px;gap:4px 16px;align-items:center;padding:14px 0;border-bottom:1px dashed rgba(90,63,40,.4)}
+.glejt li:last-child{border-bottom:0}
+.glejt li::before{content:counter(g,upper-roman);font-family:var(--f-tytul);font-weight:700;font-size:20px;color:var(--krew);text-align:center}
+.glejt li h4{font-family:var(--f-tytul);font-size:18px;margin:0 0 2px;color:var(--atrament)}
+.glejt li p{margin:0;font-size:17.5px;line-height:1.45;color:#3d2817}
+.glejt li p a{color:var(--krew);font-weight:700}
+.glejt li.zrobione h4{color:#5a3f28}
+.pieczec-btn{justify-self:center;position:relative;width:70px;height:70px;padding:0;border:0;background:none;cursor:pointer;border-radius:50%}
+.pieczec-btn .pusta{position:absolute;inset:6px;border-radius:50%;border:2px dashed rgba(122,23,23,.45);display:grid;place-items:center;font-family:var(--f-tytul);font-size:9.5px;letter-spacing:.06em;line-height:1.15;color:rgba(122,23,23,.75);text-transform:uppercase;text-align:center;transition:background .2s}
+.pieczec-btn:hover .pusta,.pieczec-btn:focus-visible .pusta{background:rgba(122,23,23,.08);border-color:var(--krew)}
+.pieczec-btn:focus-visible{outline:2px solid var(--krew);outline-offset:2px}
+.pieczec-btn svg{position:absolute;inset:0;width:100%;height:100%;opacity:0;transform:scale(1.6) rotate(-25deg);transition:transform .28s cubic-bezier(.2,1.4,.5,1),opacity .18s;filter:drop-shadow(0 2px 2px rgba(40,10,5,.55))}
+.pieczec-btn[aria-pressed=true] svg{opacity:1;transform:scale(1) rotate(var(--obrot,-8deg))}
+.pieczec-btn[aria-pressed=true] .pusta{opacity:0}
+.glejt-stopka{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:2px solid #b8955a}
+.glejt-stopka p{margin:0;font-size:18px;color:var(--atrament)}
+.glejt-stopka p b{font-family:var(--f-tytul);color:var(--krew)}
+.glejt-stopka button{font-family:var(--f-tytul);font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:3px;border:1px solid #8a6a40;background:rgba(255,248,225,.5);color:#3a1a08;cursor:pointer}
+.glejt-wazny{display:none;align-items:center;gap:14px;margin-top:14px;padding:12px 16px;border:1px solid rgba(122,23,23,.4);border-radius:6px;background:rgba(122,23,23,.07)}
+.glejt.pelny .glejt-wazny{display:flex}
+.glejt-wazny svg{flex:none;width:54px;height:54px}
+.glejt-wazny p{margin:0;font-size:18.5px}
+.glejt-wazny b{font-family:var(--f-tytul);color:var(--krew)}
+
+/* ---------- Poradnik i pytania (13.12) ---------- */
+.poradnik{padding-block:56px 60px}
+.poradnik .podtytul,.pytania .podtytul{text-align:center;font-style:italic;margin:-14px auto 28px;font-size:20px;max-width:760px}
+.poradnik .podtytul{color:var(--atrament-jasny)}
+.rady{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 22px;align-items:start}
+.rada{border:1px solid rgba(90,63,40,.45);border-radius:8px;background:rgba(255,248,225,.45);box-shadow:0 3px 10px rgba(60,35,15,.15)}
+.rada summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:46px minmax(0,1fr) 20px;gap:12px;align-items:center;padding:14px 16px;border-radius:8px}
+.rada summary::-webkit-details-marker{display:none}
+.rada summary:focus-visible{outline:2px solid var(--krew);outline-offset:-2px}
+.rada summary i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:var(--f-tytul);font-weight:700;color:#3a1a08;background:radial-gradient(circle at 35% 30%,#fff0c2,#d6ad5c 60%,#9a7130);box-shadow:0 0 0 2px #3a1a08}
+.rada summary b{display:block;font-family:var(--f-tytul);font-size:17px;color:var(--atrament);line-height:1.2}
+.rada summary small{display:block;font-size:16.5px;font-style:italic;color:var(--atrament-jasny);line-height:1.3}
+.rada summary::after{content:"";width:10px;height:10px;border-right:2px solid var(--krew);border-bottom:2px solid var(--krew);transform:rotate(45deg);margin-top:-6px;transition:transform .2s}
+.rada[open] summary::after{transform:rotate(225deg);margin-top:4px}
+.rada .tresc-rady{padding:0 20px 16px 74px;font-size:18px;line-height:1.5}
+.rada .tresc-rady ul{margin:0;padding-left:20px}
+.rada .tresc-rady li{margin-bottom:6px}
+.rada .tresc-rady p{margin:0 0 8px}
+.rada kbd{display:inline-block;min-width:26px;text-align:center;font-family:var(--f-tytul);font-size:13px;font-weight:700;padding:1px 6px;border-radius:4px;border:1px solid #8a6a3a;background:#f6ead0;box-shadow:0 2px 0 #8a6a3a;color:var(--atrament)}
+.pytania{padding-block:56px 64px;background:radial-gradient(ellipse at 50% 0%,rgba(120,30,20,.35),transparent 65%),#1a0f0b}
+.pytania .naglowek{color:var(--zloto-jasne)}
+.pytania .podtytul{color:#d9c094}
+.faq{max-width:900px;margin:0 auto;border-top:1px solid #6e5227}
+.faq details{border-bottom:1px solid #6e5227}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:14px 4px;font-size:20px;font-weight:700;color:var(--zloto-jasne)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"+";flex:none;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;border:1px solid #b38a45;font-family:var(--f-tytul);font-size:18px;line-height:1;color:var(--zloto)}
+.faq details[open] summary::before{content:"−"}
+.faq summary:focus-visible{outline:2px solid var(--zloto-jasne);outline-offset:2px}
+.faq .odp{padding:0 8px 16px 46px;font-size:18.5px;line-height:1.55;color:#e8d5ad}
+.faq .odp p{margin:0 0 8px}
+.faq .odp a{color:var(--zloto-jasne)}
+.faq-dalej{text-align:center;margin:22px 0 0;color:#d9c094;font-size:18px}
+.faq-dalej a{color:var(--zloto-jasne)}
+
 /* ---------- responsywność ---------- */
 /* menu w jednej linii potrzebuje ok. 1140 px – węższy ekran: przycisk Menu */
 @media (max-width:1140px){
@@ -257,6 +365,10 @@ footer p{margin:0;max-width:560px}
   .fachy dl{grid-template-columns:repeat(2,minmax(0,1fr))}
   .sceny{grid-template-columns:repeat(2,minmax(0,1fr))}
   .kroki{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}
+  .rady{grid-template-columns:minmax(0,1fr)}
+  .tlum .wew{grid-template-columns:auto minmax(0,1fr)}
+  .tlum-rekord{grid-column:1/-1;text-align:left;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+  .tlum-rekord a{margin-top:0}
   .ks{grid-template-columns:minmax(0,1fr);gap:14px}
   .ks-spis{position:static;flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;gap:8px}
   .ks-spis button{flex:none;width:auto;scroll-snap-align:start;padding:8px 14px 8px 10px}
@@ -293,12 +405,32 @@ footer p{margin:0;max-width:560px}
   .miejsca{grid-template-columns:minmax(0,1fr)}
   .klawisze dt{width:94px}
   .btn{font-size:19px;padding:10px 20px}
+  .tlum .wew{grid-template-columns:minmax(0,1fr)}
+  .tlum-teraz b{font-size:32px}
+  .glejt li{grid-template-columns:30px minmax(0,1fr) 62px;gap:4px 10px}
+  .glejt li::before{font-size:17px}
+  .pieczec-btn{width:60px;height:60px}
+  .rada .tresc-rady{padding:0 16px 14px 18px}
+  .faq .odp{padding-left:8px}
   .fakty b{font-size:17px}
 }
 .cta-mobile{display:none;justify-content:center;padding-block:16px 22px;background:#3a0b0b}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="wosk" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#c2342a"/><stop offset=".55" stop-color="#8c1712"/><stop offset="1" stop-color="#4e0907"/></radialGradient>
+    <symbol id="pieczec-cs" viewBox="0 0 60 60">
+      <path d="M30 2c5 0 7 3 11 4s8 0 10 4 1 7 3 10 4 6 3 10-4 5-4 9 2 8-1 11-7 1-10 3-5 5-10 5-7-3-11-4-8 1-10-3-1-7-3-10-4-6-3-10 4-5 4-9-2-8 1-11 7-1 10-3 5-5 10-5z" fill="url(#wosk)"/>
+      <circle cx="30" cy="30" r="18" fill="none" stroke="rgba(255,220,190,.28)" stroke-width="1.6"/>
+      <circle cx="30" cy="30" r="15.5" fill="rgba(60,5,3,.25)"/>
+      <path d="M19 26l4.5 3.5 6.5-8 6.5 8 4.5-3.5-2 9H21z" fill="rgba(255,214,170,.55)" stroke="rgba(60,5,3,.5)" stroke-width=".8"/>
+      <text x="30" y="44" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="8" fill="rgba(255,214,170,.6)">C · S</text>
+    </symbol>
+  </defs>
+</svg>
+
 
 <header class="nav">
   <div class="wew">
@@ -335,6 +467,19 @@ footer p{margin:0;max-width:560px}
       <a class="btn btn-pergamin js-discord" href="#jak-dolaczyc" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#2e1d12" d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18.2 18.2 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.7.1 18.2a19.8 19.8 0 0 0 6 3l1.3-2.1-2-1 .5-.4a14 14 0 0 0 12.1 0l.5.4-2 1 1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.2-.9-9.8-3.5-13.8zM8 15.4c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg>Discord</a>
     </div>
     <div class="zlota-linia"></div>
+  </section>
+
+  <!-- Ilu nas w królestwie (13.12): serwer liczy graczy i rekord, strona czyta same liczby (stan_serwera). Bez danych – pasek schowany. -->
+  <section class="tlum" id="tlum" aria-label="Ilu graczy jest na serwerze" hidden>
+    <div class="wew">
+      <div class="tlum-teraz"><span class="kropka-zywa" id="tlum-kropka"></span><b id="tlum-online">–</b><span id="tlum-opis">w grze teraz<small>stan sprzed chwili</small></span></div>
+      <div class="tlum-tor">
+        <div class="rek" id="tlum-rek"><svg viewBox="0 0 22 16" aria-hidden="true"><path d="M1 5l5 4 5-8 5 8 5-4-2 10H3z" fill="#e0b45e" stroke="#5a3a10" stroke-width="1"/></svg><span id="tlum-rek-n">rekord</span></div>
+        <div class="tor"><i id="tlum-pas" style="width:0"></i></div>
+        <div class="skala"><span>0</span><span id="tlum-maks">32 miejsca</span></div>
+      </div>
+      <div class="tlum-rekord"><b>Rekord: <span id="tlum-rekord" style="display:inline">–</span></b><span id="tlum-kiedy"></span><a class="js-discord" href="#jak-dolaczyc" rel="noopener">Przyprowadź drużynę</a></div>
+    </div>
   </section>
 
   <section class="pergamin o-serwerze" id="o-serwerze">
@@ -402,6 +547,7 @@ footer p{margin:0;max-width:560px}
     <div class="wew">
       <div class="naglowek"><h2>Co jest na serwerze</h2></div>
       <p class="podtytul">Wszystko, co już działa w grze, spisane prostym językiem. Wybierz rozdział.</p>
+      <p class="stany" id="stany"><span><i class="stan jest">działa</i><em id="ile-jest"></em></span><span><i class="stan test">testujemy</i><em id="ile-test"></em></span><span><i class="stan wkrotce">w drodze</i><em id="ile-wkrotce"></em></span></p>
       <div class="ks">
         <nav class="ks-spis" role="tablist" aria-label="Rozdziały">
           <button type="button" role="tab" id="t-kroki" aria-controls="r-kroki" aria-selected="true"><i>I</i><span><b>Pierwsze kroki</b><small>postać, przewodnik, klawisze</small></span></button>
@@ -569,6 +715,8 @@ footer p{margin:0;max-width:560px}
               <div class="wpis"><h5>Rody</h5><p>Ród zakładasz za 1000 groszy. Ma siedem rang z nazwami, żołdem i uprawnieniami, własny skarbiec, wiadomość dnia, dzwon zbiórki i czat. Nowe rody ogłaszamy na Discordzie.</p></div>
               <div class="wpis"><h5>Królestwo i włości</h5><p>Rody zajmują niczyje miasta i dostają dolę z ich skarbca. Wypowiadają wojny, zawierają pokój i sojusze, zgłaszają oblężenia, a wszystko trafia do kroniki królestwa.</p></div>
               <div class="wpis"><h5>Goniec i umowy</h5><p>List idzie tym dłużej, im dalej mieszka adresat. Pieczętujesz go zwykłą, kupiecką albo rodową pieczęcią. U gońca spiszesz umowę najmu, dzierżawy, pożyczki pod zastaw albo kupna, z podpisami obu stron.</p></div>
+              <div class="wpis" data-stan="wkrotce"><h5>Kuttenberg</h5><p>Szykujemy pierwsze miejsca w Kuttenbergu: magazyn przy rynku i łaźnię z baliami i bardem, którą będzie można kupić jak karczmę.</p></div>
+              <div class="wpis" data-stan="wkrotce"><h5>Stany i godności</h5><p>Chłop, mieszczanin, szlachcic, rycerz, duchowny. Godność nadaje ekipa, widać ją przy przedstawianiu się, a jej nadanie trafia do kroniki.</p></div>
               <div class="wpis"><h5>Reputacja</h5><p>Każde miasto pamięta, co robisz, w skali od −100 do 100. Dobra opinia obniża ceny u kramarzy, a kradzieże i bójki ją psują, tak jak w oryginale.</p></div>
             </div>
           </article>
@@ -583,6 +731,8 @@ footer p{margin:0;max-width:560px}
               <div class="wpis"><h5>Ranny, a nie martwy</h5><p>Cios, który by zabił, powala cię ciężko rannego. Masz 10 minut, żeby ktoś zaniósł cię do cyrulika na plecach, przewiesił przez konia albo położył na wozie. Cyrulik opatrzy ranę.</p></div>
               <div class="wpis"><h5>Walka</h5><p>Krew pojawia się w miejscu trafienia, a dobry cios mieczem może ściąć głowę, przed czym chroni hełm. Broń wymaga siły i zręczności, a atuty z gry działają według zasad serwera.</p></div>
               <div class="wpis"><h5>Najazdy i dzikie zwierzęta</h5><p>Zbrojne oddziały napadają na miasta, a ostrzeżenie przychodzi 10, 5 i 1 minutę wcześniej. Po odparciu wszyscy wiedzą, kto walczył. Wilki wychodzą tylko nocą, a dzik zaatakuje, gdy podejdziesz za blisko.</p></div>
+              <div class="wpis" data-stan="test"><h5>Błogosławieństwo</h5><p>Duchowny albo zakonnica raz na dobę błogosławi ludzi obok. Przez godzinę masz +2 do wymowy i +1 do witalności.</p></div>
+              <div class="wpis" data-stan="test"><h5>Strzelnica i zawody</h5><p>Plac ćwiczeń z tarczami i kukłą. Strzelasz serie, a w zawodach staje do czterech łuczników i liczy się ranking.</p></div>
               <div class="wpis"><h5>Karczma i zabawa</h5><p>W karczmie grasz w kości i rzucasz monetą, słuchasz grajków, jesz i pijesz. Do nagrań jest tryb filmowy, który chowa cały interfejs.</p></div>
             </div>
           </article>
@@ -626,17 +776,119 @@ footer p{margin:0;max-width:560px}
   <section class="dolacz" id="jak-dolaczyc">
     <div class="wew">
       <div class="naglowek"><h2>Jak dołączyć</h2></div>
-      <ol class="kroki">
-        <li><h3>Kup grę</h3><p>Potrzebujesz Kingdom Come: Deliverance II na Steam.</p></li>
-        <li><h3>Wejdź na Discord</h3><p>Tam są ogłoszenia, regulamin, adres serwera i pomoc dla nowych.</p></li>
-        <li><h3>Zainstaluj KCD:MP</h3><p>To nakładka do gry wieloosobowej. Instrukcję znajdziesz na Discordzie, a mod serwera „Crown and Soil” pobierze się przy łączeniu.</p></li>
-        <li><h3>Stwórz postać</h3><p>Połącz się z serwerem, wybierz fach i zacznij swoją historię.</p></li>
-      </ol>
+      <!-- Glejt przybysza (13.12): kroki dołączenia, pieczęć przy każdym zrobionym – zapis w tej przeglądarce (localStorage), nic nie idzie do nas -->
+      <div class="glejt pergamin" id="glejt">
+        <div class="glejt-glowa">
+          <small>Anno Domini 1403</small>
+          <h3>Glejt przybysza</h3>
+          <p>Sześć kroków od kupna gry do pierwszego grosza. Przyłóż pieczęć przy każdym, który masz za sobą – strona zapamięta to na tym urządzeniu.</p>
+        </div>
+        <ol>
+          <li data-krok="gra"><div><h4>Kup grę</h4><p>Potrzebujesz Kingdom Come: Deliverance II na Steam.</p></div></li>
+          <li data-krok="discord"><div><h4>Dołącz do Discorda</h4><p>Tam są ogłoszenia, regulamin, adres serwera i pomoc dla nowych. <a class="js-discord" href="#jak-dolaczyc" rel="noopener">Wejdź na Discord</a></p></div></li>
+          <li data-krok="kcdmp"><div><h4>Zainstaluj KCD:MP</h4><p>To nakładka do gry wieloosobowej. Instrukcję krok po kroku znajdziesz na Discordzie.</p></div></li>
+          <li data-krok="polacz"><div><h4>Połącz się z serwerem</h4><p>Adres serwera podajemy na Discordzie. Mod serwera „Crown and Soil” pobierze się przy łączeniu.</p></div></li>
+          <li data-krok="postac"><div><h4>Stwórz postać</h4><p>Poznasz zasady serwera, wybierzesz wygląd oraz imię i nazwisko z epoki. Wygląd zapisuje się na stałe.</p></div></li>
+          <li data-krok="fach"><div><h4>Zamelduj się i wybierz fach</h4><p>Przewodnik w rogu ekranu zaprowadzi cię do pisarza miejskiego. Pierwszy wpis fachu jest za darmo. <a href="#poradnik">Poradnik na pierwszą godzinę</a></p></div></li>
+        </ol>
+        <div class="glejt-stopka">
+          <p>Opieczętowano: <b id="glejt-ile">0 z 6</b></p>
+          <button type="button" id="glejt-zerwij" hidden>Zerwij pieczęcie</button>
+        </div>
+        <div class="glejt-wazny" role="status"><svg viewBox="0 0 60 60" aria-hidden="true"><use href="#pieczec-cs"/></svg><p><b>Glejt ważny.</b> Witaj w Crown &amp; Soil – do zobaczenia w Miskovicach!</p></div>
+      </div>
       <div class="kontakt">
         Sprawy do ekipy serwera i współpraca:
         <div class="mail"><code id="mail">crownandsoil.rp@gmail.com</code><button id="kopiuj" type="button">Kopiuj</button></div>
         <div class="obserwuj"><a href="https://www.tiktok.com/@crownsoilrp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.4 6.4 0 1 0 5.4 6.3V8.6a8.1 8.1 0 0 0 4.7 1.5V6.7a4.7 4.7 0 0 1-4.7-4.7z"/></svg>Obserwuj nas na TikToku: @crownsoilrp</a></div>
       </div>
+    </div>
+  </section>
+
+  <!-- Poradnik przybysza i pytania (13.12): treść z rozdziałów „Co jest na serwerze”, krótko i po kolei -->
+  <section class="pergamin poradnik" id="poradnik">
+    <div class="wew">
+      <div class="naglowek"><h2>Poradnik przybysza</h2></div>
+      <p class="podtytul">Co zrobić w pierwszej godzinie, jak zarobić pierwsze grosze i jak nie wpaść w tarapaty.</p>
+      <div class="rady">
+        <details class="rada" open>
+          <summary><i>I</i><span><b>Pierwsza godzina</b><small>od kreatora do pierwszej zapłaty</small></span></summary>
+          <div class="tresc-rady"><ul>
+            <li>Idź za <b>przewodnikiem</b> w rogu ekranu. Pokaże ci po kolei sakwę, przedstawienie się, pisarza, meldunek, fach i narzędzie. Schowasz go i przywołasz klawiszem <kbd>End</kbd>.</li>
+            <li>U <b>pisarza miejskiego</b> zameldujesz się w mieście i wybierzesz fach. Pierwszy wpis jest za darmo.</li>
+            <li>Po wpisie dostajesz list „Droga…” z radami: od czego zacząć, komu sprzedawać, skąd brać materiały.</li>
+            <li>Komenda <b>/praca</b> prowadzi cię do miejsca pracy twojego fachu.</li>
+            <li>Obcych poznajesz w grze: nad nieznajomym widzisz „Nieznajomy”, dopóki ci się nie przedstawi.</li>
+          </ul></div>
+        </details>
+        <details class="rada">
+          <summary><i>II</i><span><b>Pierwsze grosze</b><small>gdzie sprzedać i gdzie szukać pracy</small></span></summary>
+          <div class="tresc-rady"><ul>
+            <li>Urobek sprzedasz od ręki w <b>składzie przy lesie, stawie albo kopalni</b>. W mieście magazyn płaci według potrzeb miasta.</li>
+            <li>U pisarza czekają <b>codzienne zamówienia ratusza</b> i zapieczętowane listy do innych miast.</li>
+            <li>Na <b>tablicy zleceń</b> gracze wystawiają prace z nagrodą. Pisarz trzyma pieniądze, dopóki zlecenie nie zostanie wykonane.</li>
+            <li>W <b>domu aukcyjnym</b> wystawiasz towar na 48 godzin, a ofertę widać we wszystkich miastach.</li>
+            <li>Pieniądze trzymaj u <b>lichwiarza</b>. Tam też płacisz za dom, skład, wozy i konie.</li>
+          </ul></div>
+        </details>
+        <details class="rada">
+          <summary><i>III</i><span><b>Klawisze na start</b><small>reszta w rozdziale „Pierwsze kroki”</small></span></summary>
+          <div class="tresc-rady"><ul>
+            <li><kbd>E</kbd> rozmowa, praca, otwarcie. Przytrzymane <kbd>E</kbd> to druga czynność: podnieś kosz, załaduj na wóz.</li>
+            <li><kbd>F</kbd> czynność pomocnicza: zakończ łowienie, odstaw taczkę.</li>
+            <li><kbd>I</kbd> ekwipunek, <kbd>P</kbd> rozwój i reputacja, <kbd>M</kbd> mapa.</li>
+            <li><kbd>Z</kbd> menu postaci (przedstaw się, majątek, ród), <kbd>F2</kbd> menu czynności.</li>
+            <li><kbd>Ctrl</kbd> zasięg głosu: 3, 10 albo 30 metrów. <kbd>F6</kbd> gesty.</li>
+          </ul><p><a href="#r-kroki">Wszystkie klawisze</a></p></div>
+        </details>
+        <details class="rada">
+          <summary><i>IV</i><span><b>Życie w mieście</b><small>meldunek, stopnie i reputacja</small></span></summary>
+          <div class="tresc-rady"><ul>
+            <li>Meldujesz się w <b>jednym mieście</b>. Bez meldunku nie kupisz zezwoleń.</li>
+            <li>Uznanie rośnie za czas w mieście, pracę, handel i zlecenia. Wyższy stopień pozwala kupić dom.</li>
+            <li>Każde miasto pamięta, co robisz: <b>reputacja</b> od −100 do 100 zmienia ceny u kramarzy.</li>
+            <li>Doba gry trwa 96 minut. Trzeba jeść i spać, bo głód i zmęczenie obniżają wytrzymałość.</li>
+          </ul></div>
+        </details>
+        <details class="rada">
+          <summary><i>V</i><span><b>Jak nie wpaść w tarapaty</b><small>straż, kłusownictwo, rany</small></span></summary>
+          <div class="tresc-rady"><ul>
+            <li><b>Kłusownictwo</b> kosztuje 1000 groszy kary. Zezwolenie na polowanie kupisz u kramarza, gdy jesteś zameldowany.</li>
+            <li>Kradzież i włamanie widzą świadkowie, a miasto zapamiętuje sprawcę.</li>
+            <li>Zakazane ziela straż zabiera i karze grzywną.</li>
+            <li>Cios, który by zabił, powala cię ciężko rannego. Masz 10 minut, żeby ktoś zaniósł cię do <b>cyrulika</b>.</li>
+            <li>Nie zabijaj bez powodu fabularnego i dawaj innym szansę na reakcję.</li>
+          </ul></div>
+        </details>
+        <details class="rada">
+          <summary><i>VI</i><span><b>Własny kąt</b><small>izba, dom i opłaty</small></span></summary>
+          <div class="tresc-rady"><ul>
+            <li>Na początek wynajmij <b>izbę w karczmie</b> na tydzień, z łóżkiem i skrzynią.</li>
+            <li>Domy kosztują 10 000, 15 000 albo 20 000 groszy, z dopłatą za to, co stoi na działce. Przed zakupem widzisz wszystko.</li>
+            <li>Dom kosztuje co tydzień 2% swojej ceny, płatne z góry u lichwiarza.</li>
+          </ul><p>Gdy coś nie działa: komenda <b>/zgloszenie</b> z opisem trafia prosto do ekipy.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="pytania" id="pytania">
+    <div class="wew">
+      <div class="naglowek"><h2>Pytania przybyszów</h2></div>
+      <p class="podtytul">Krótko o tym, o co pytacie najczęściej.</p>
+      <div class="faq">
+        <details><summary>Co muszę mieć, żeby zagrać?</summary><div class="odp"><p>Własną kopię Kingdom Come: Deliverance II na Steam i nakładkę KCD:MP do gry wieloosobowej. Mod serwera „Crown and Soil” pobierze się przy łączeniu.</p></div></details>
+        <details><summary>Ile kosztuje gra na serwerze?</summary><div class="odp"><p>Serwer nie pobiera opłat. Płacisz tylko za samą grę na Steam.</p></div></details>
+        <details><summary>Gdzie znajdę adres serwera?</summary><div class="odp"><p>Na naszym <a class="js-discord" href="#jak-dolaczyc" rel="noopener">Discordzie</a>, razem z instrukcją instalacji KCD:MP i regulaminem.</p></div></details>
+        <details><summary>Czy muszę znać zasady roleplayu?</summary><div class="odp"><p>Wystarczy zdrowy rozsądek: grasz swoją postacią z 1403 roku przez cały czas i nie używasz wiedzy, której postać nie może mieć. Skrót regulaminu jest w Księdze królestwa, a pełny na <a class="js-discord" href="#jak-dolaczyc" rel="noopener">Discordzie</a>.</p></div></details>
+        <details><summary>Czy potrzebuję mikrofonu?</summary><div class="odp"><p>Bardzo się przydaje. Rozmowy w grze toczą się głosem, w zasięgu 3, 10 albo 30 metrów, jak w prawdziwym tłumie.</p></div></details>
+        <details><summary>Co się dzieje, gdy zginę?</summary><div class="odp"><p>Cios, który by zabił, powala cię ciężko rannego. Masz 10 minut, żeby ktoś zaniósł cię do cyrulika – na plecach, przez konia albo wozem. Powalenie i śmierć zużywają to, co masz na sobie.</p></div></details>
+        <details><summary>Czy stracę postęp, gdy zmienię fach?</summary><div class="odp"><p>Nie. Doświadczenie nigdy nie przepada: kto wróci do porzuconego fachu, odzyskuje pełny poziom.</p></div></details>
+        <details><summary>Jak długo trwa doba w grze?</summary><div class="odp"><p>96 minut. Świat ma wspólny kalendarz, który ruszył 10 maja 1403 roku.</p></div></details>
+        <details><summary>Czy mogę grać z przyjaciółmi?</summary><div class="odp"><p>Tak. Możecie założyć ród za 1000 groszy: siedem rang z żołdem, wspólny skarbiec i dzwon zbiórki. Nowe rody ogłaszamy na <a class="js-discord" href="#jak-dolaczyc" rel="noopener">Discordzie</a>.</p></div></details>
+        <details><summary>Jak zgłosić błąd albo poprosić o pomoc?</summary><div class="odp"><p>W grze wpisz <b>/zgloszenie</b> z opisem – trafi prosto do ekipy. Poza grą pisz na <a class="js-discord" href="#jak-dolaczyc" rel="noopener">Discordzie</a> w dziale pomocy.</p></div></details>
+      </div>
+      <p class="faq-dalej">Nie ma tu twojego pytania? Zapytaj na <a class="js-discord" href="#jak-dolaczyc" rel="noopener">Discordzie</a> albo napisz: crownandsoil.rp@gmail.com.</p>
     </div>
   </section>
 
@@ -682,7 +934,7 @@ const R = {
   mapa:{t:"Mapa Świata",m:"Od Miskovic po Suchodol.",h:`<p>Na mapie znajdziesz miasta z ich urzędami, kopalnie, łowiska, pola uprawne i tereny łowieckie. Nieodkryte miejsca zakrywają chmury, dopóki do nich nie dojdziesz.</p><p>Pełną mapę z opisami miejsc opublikujemy tutaj wkrótce.</p>`},
   kroniki:{t:"Kroniki Serwera",m:"Co się wydarzyło w królestwie.",h:`<p>Tu będziemy spisywać najważniejsze wydarzenia: wybory urzędników, najazdy, wojny rodów i wielkie transakcje.</p><p>Do czasu pierwszych wpisów ogłoszenia i zmiany na serwerze znajdziesz na Discordzie w kategorii <b>Obwieszczenia</b> i <b>Kronika</b>.</p>`},
   regulamin:{t:"Regulamin",m:"Najważniejsze zasady w skrócie.",h:`<ul><li>Grasz swoją postacią przez cały czas. Sprawy spoza gry załatwiasz na Discordzie.</li><li>Nie wykorzystujesz w grze wiedzy, której twoja postać nie może mieć.</li><li>Nie zabijasz bez powodu fabularnego i dajesz innym szansę na reakcję.</li><li>Szanujesz innych graczy, także poza grą.</li><li>Błędy gry zgłaszasz ekipie, a nie wykorzystujesz.</li></ul><p>Pełny regulamin z karami jest na naszym Discordzie.</p>`},
-  poradnik:{t:"Poradnik Nowego Gracza",m:"Pierwsze kroki w 1403 roku.",h:`<ul><li>Stwórz postać z imieniem i nazwiskiem z epoki.</li><li>Idź za przewodnikiem w rogu ekranu. Pokaże ci drogę do pisarza.</li><li>Zamelduj się w mieście u pisarza i wybierz fach. Bez meldunku nie kupisz zezwoleń.</li><li>Zarabiaj, sprzedając urobek w magazynie albo na aukcji.</li><li>Pod <b>Z</b> masz menu postaci, pod <b>F2</b> menu czynności, a pod <b>F6</b> gesty.</li><li>Pytaj na Discordzie w kategorii <b>Centrum pomocy</b>.</li></ul><p class="wiecej"><a href="#r-kroki">Wszystkie klawisze i pierwsze kroki</a></p>`}
+  poradnik:{t:"Poradnik Nowego Gracza",m:"Pierwsze kroki w 1403 roku.",h:`<ul><li>Stwórz postać z imieniem i nazwiskiem z epoki.</li><li>Idź za przewodnikiem w rogu ekranu. Pokaże ci drogę do pisarza.</li><li>Zamelduj się w mieście u pisarza i wybierz fach. Bez meldunku nie kupisz zezwoleń.</li><li>Zarabiaj, sprzedając urobek w magazynie albo na aukcji.</li><li>Pod <b>Z</b> masz menu postaci, pod <b>F2</b> menu czynności, a pod <b>F6</b> gesty.</li><li>Pytaj na Discordzie w kategorii <b>Centrum pomocy</b>.</li></ul><p class="wiecej"><a href="#poradnik">Cały poradnik przybysza</a> · <a href="#r-kroki">Wszystkie klawisze</a></p>`}
 };
 const okno = document.getElementById("okno"), tresc = document.getElementById("okno-tresc");
 document.querySelectorAll(".kafel").forEach(k => k.addEventListener("click", () => {
@@ -751,6 +1003,85 @@ addEventListener("scroll", () => {
   let akt = 0; sekcje.forEach((s,i) => { if (s.getBoundingClientRect().top < 140) akt = i; });
   linki.forEach((l,i) => l.classList.toggle("aktywny", i === akt));
 }, {passive:true});
+
+// Odnośnik z okna kafla do sekcji strony – zamknij okno
+okno.addEventListener("click", e => { const a = e.target.closest('a[href^="#"]'); if (a && !a.getAttribute("href").startsWith("#r-")) okno.close(); });
+
+// ---------- Stany przy wpisach „Co jest na serwerze” (13.12): bez znaczka = działa ----------
+(() => {
+  const NAZWY = { jest: "działa", test: "testujemy", wkrotce: "w drodze" };
+  const ile = { jest: 0, test: 0, wkrotce: 0 };
+  document.querySelectorAll(".rozdzial .wpis").forEach(w => {
+    const st = NAZWY[w.dataset.stan] ? w.dataset.stan : "jest";
+    ile[st]++;
+    if (st !== "jest") w.classList.add(st);
+    const h = w.querySelector("h5"); if (!h) return;
+    const z = document.createElement("span"); z.className = "stan " + st; z.textContent = NAZWY[st];
+    h.append(z);
+  });
+  for (const k in ile) { const e = document.getElementById("ile-" + k); if (e) e.textContent = ile[k]; }
+})();
+
+// ---------- Glejt przybysza: pieczęcie zapisane tylko w tej przeglądarce ----------
+(() => {
+  const g = document.getElementById("glejt"); if (!g) return;
+  const KLUCZ = "cs-glejt";
+  let zrobione = [];
+  try { zrobione = JSON.parse(localStorage.getItem(KLUCZ) || "[]"); if (!Array.isArray(zrobione)) zrobione = []; } catch { zrobione = []; }
+  const kroki = [...g.querySelectorAll("li[data-krok]")];
+  const OBROTY = ["-11deg", "6deg", "-4deg", "9deg", "-8deg", "3deg"];
+  const odswiez = () => {
+    let n = 0;
+    kroki.forEach(li => { const on = zrobione.includes(li.dataset.krok); if (on) n++; li.classList.toggle("zrobione", on); li.querySelector(".pieczec-btn").setAttribute("aria-pressed", on); });
+    document.getElementById("glejt-ile").textContent = n + " z " + kroki.length;
+    document.getElementById("glejt-zerwij").hidden = n === 0;
+    g.classList.toggle("pelny", n === kroki.length);
+  };
+  const zapisz = () => { try { localStorage.setItem(KLUCZ, JSON.stringify(zrobione)); } catch {} };
+  kroki.forEach((li, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "pieczec-btn"; b.style.setProperty("--obrot", OBROTY[i % OBROTY.length]);
+    b.setAttribute("aria-label", "Pieczęć: " + li.querySelector("h4").textContent);
+    b.innerHTML = '<span class="pusta" aria-hidden="true">przyłóż<br>pieczęć</span><svg viewBox="0 0 60 60" aria-hidden="true"><use href="#pieczec-cs"/></svg>';
+    b.addEventListener("click", () => {
+      const k = li.dataset.krok;
+      zrobione = zrobione.includes(k) ? zrobione.filter(x => x !== k) : [...zrobione, k];
+      zapisz(); odswiez();
+    });
+    li.append(b);
+  });
+  document.getElementById("glejt-zerwij").addEventListener("click", () => { zrobione = []; zapisz(); odswiez(); });
+  odswiez();
+})();
+
+// ---------- Ilu nas w królestwie: liczby z serwera (Supabase, funkcja stan_serwera – bez logowania, bez imion) ----------
+(() => {
+  const SB_URL = "https://jceqqiqjpoawuwbwuchm.supabase.co", SB_KEY = "sb_publishable_HgHDzdKU965ZlXn-w-v3tg_wwWScHLM";
+  const pasek = document.getElementById("tlum");
+  const miejsca = (n) => n + (n === 1 ? " miejsce" : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? " miejsca" : " miejsc");
+  function pokaz(d) {
+    const rekord = Number(d && d.rekord) || 0;
+    if (rekord < 1) return;                       // serwer jeszcze nie liczy – pasek zostaje schowany
+    const maks = Math.max(Number(d.maks) || 32, rekord);
+    const on = (d.online === null || d.online === undefined) ? null : Number(d.online);
+    document.getElementById("tlum-online").textContent = on === null ? "–" : on;
+    document.getElementById("tlum-kropka").classList.toggle("cicho", !on);
+    document.getElementById("tlum-opis").innerHTML = on === null ? 'w grze teraz<small>serwer chwilowo nie podaje liczby</small>' : (on === 1 ? "osoba w grze" : "osób w grze") + "<small>stan sprzed kilku minut</small>";
+    document.getElementById("tlum-pas").style.width = (100 * Math.min(on || 0, maks) / maks) + "%";
+    const rek = document.getElementById("tlum-rek");
+    rek.style.left = (100 * rekord / maks) + "%";
+    rek.classList.toggle("lewo", rekord / maks > 0.7);
+    document.getElementById("tlum-rek-n").textContent = "rekord " + rekord;
+    document.getElementById("tlum-maks").textContent = miejsca(maks);
+    document.getElementById("tlum-rekord").textContent = rekord + " naraz";
+    const t = Number(d.rekord_t);
+    document.getElementById("tlum-kiedy").textContent = (t ? "padł " + new Date(t * 1000).toLocaleDateString("pl-PL", { day: "numeric", month: "long", year: "numeric" }) + ". " : "") + (on !== null && on >= rekord ? "Właśnie go bijemy!" : "Pobijmy go razem.");
+    pasek.hidden = false;
+  }
+  if (window.STAN_PROBKA) return pokaz(window.STAN_PROBKA);   // podgląd bez serwera
+  fetch(SB_URL + "/rest/v1/rpc/stan_serwera", { method: "POST", headers: { apikey: SB_KEY, "Content-Type": "application/json" }, body: "{}" })
+    .then(r => r.ok ? r.json() : null).then(pokaz).catch(() => {});
+})();
 
 document.getElementById("kopiuj").addEventListener("click", async e => {
   const b = e.currentTarget;

@@ -1,0 +1,29 @@
+# Crown & Soil – https://crownandsoil.pl (hosting Seohost, serwer LiteSpeed).
+# Na GitHub Pages ten plik nic nie robi. Na hosting trafia przez seohost/wdroz.sh.
+
+DirectoryIndex index.html
+Options -Indexes
+
+RewriteEngine On
+
+# Zawsze https i adres bez www (poza ścieżką .well-known – tamtędy sprawdzany jest certyfikat SSL).
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://crownandsoil.pl%{REQUEST_URI} [R=301,L,NE]
+
+# Stare adresy z GitHub Pages (…/crownandsoil/konto.html) → nowe (/konto.html).
+RewriteRule ^crownandsoil/?(.*)$ /$1 [R=301,L,NE]
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  # Strony, skrypty i style – przeglądarka zawsze pyta, czy jest nowsza wersja (pliki nie mają ?v=).
+  <FilesMatch "\.(html|js|css)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # Obrazki i ikony – tydzień w pamięci przeglądarki.
+  <FilesMatch "\.(webp|png|jpe?g|gif|svg|ico|woff2?)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>

@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="img/herb-maly.jpg">
 <title>Moje konto – Crown & Soil</title>
-<meta name="description" content="Konto gracza Crown & Soil – księga postaci: listy, fachy i czyny, pieniądze, majątek, miasto, ród, prawo i ceny z serwera.">
+<meta name="description" content="Konto gracza Crown & Soil – logowanie loginem z gry, księga postaci: listy, fachy i czyny, pieniądze, majątek, miasto, ród, prawo, ceny i mapa na żywo.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap">
-<link rel="stylesheet" href="css/konto.css?v=3">
+<link rel="stylesheet" href="css/konto.css?v=4">
 </head>
 <body>
 
@@ -37,36 +37,23 @@
     <p class="ladowanie" id="ladowanie">Otwieram księgę…</p>
     <p class="komunikat" id="komunikat" role="status" hidden></p>
 
-    <!-- ===== nie zalogowany ===== -->
+    <!-- ===== nie zalogowany (14.12: login i hasło z gry – konto strony zakłada się samo) ===== -->
     <section class="brama" id="brama" hidden aria-labelledby="brama-tytul">
       <div class="karta-wejscia pergamin">
         <h1 id="brama-tytul">Konto gracza</h1>
-        <p class="wstep">Zaloguj się, połącz konto z grą i otwórz księgę swojej postaci: listy, fachy i czyny, pieniądze, majątek, miasto, ród i prawo – prosto z serwera.</p>
-        <div class="zakladki" role="tablist" aria-label="Logowanie">
-          <button type="button" role="tab" id="z-logowanie" aria-controls="f-logowanie" aria-selected="true">Zaloguj</button>
-          <button type="button" role="tab" id="z-rejestracja" aria-controls="f-rejestracja" aria-selected="false" tabindex="-1">Załóż konto</button>
-          <button type="button" role="tab" id="z-reset" aria-controls="f-reset" aria-selected="false" tabindex="-1">Nie pamiętam hasła</button>
-        </div>
+        <p class="wstep">Zaloguj się <b>tym samym loginem i hasłem co w grze</b> i otwórz księgę swojej postaci: listy, fachy i czyny, pieniądze, majątek, miasto, ród, prawo i mapę na żywo.</p>
 
-        <form id="f-logowanie" class="formularz" role="tabpanel" aria-labelledby="z-logowanie" novalidate>
-          <label>E-mail <input type="email" name="email" autocomplete="email" required></label>
-          <label>Hasło <input type="password" name="haslo" autocomplete="current-password" required></label>
+        <form id="f-logowanie" class="formularz" novalidate>
+          <label>Login z gry <input type="text" name="login" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="120" required></label>
+          <label>Hasło z gry <input type="password" name="haslo" autocomplete="current-password" maxlength="100" required></label>
           <button class="btn btn-krew" type="submit">Zaloguj się</button>
         </form>
-
-        <form id="f-rejestracja" class="formularz" role="tabpanel" aria-labelledby="z-rejestracja" hidden novalidate>
-          <label>E-mail <input type="email" name="email" autocomplete="email" required></label>
-          <label>Hasło <small>(co najmniej 8 znaków)</small> <input type="password" name="haslo" autocomplete="new-password" minlength="8" required></label>
-          <label>Powtórz hasło <input type="password" name="haslo2" autocomplete="new-password" minlength="8" required></label>
-          <p class="uwaga">Na podany adres wyślemy wiadomość z linkiem. Konto działa po jego kliknięciu.</p>
-          <button class="btn btn-krew" type="submit">Załóż konto</button>
-        </form>
-
-        <form id="f-reset" class="formularz" role="tabpanel" aria-labelledby="z-reset" hidden novalidate>
-          <label>E-mail <input type="email" name="email" autocomplete="email" required></label>
-          <p class="uwaga">Wyślemy link do ustawienia nowego hasła.</p>
-          <button class="btn btn-krew" type="submit">Wyślij link</button>
-        </form>
+        <ul class="wskazowki">
+          <li><b>Nie masz loginu?</b> Wejdź na serwer – przy wejściu założysz login i hasło. Konto na stronie powstanie samo, nic tu nie zakładasz.</li>
+          <li><b>Nie pamiętasz hasła?</b> Napisz do ekipy na Discordzie – dostaniesz w grze hasło jednorazowe i ustawisz własne. Hasło zmieniasz w grze: <code>/haslo stare nowe</code>.</li>
+          <li>Hasło nie wychodzi z Twojego komputera – strona wysyła tylko jego skrót.</li>
+        </ul>
+        <p class="uwaga dawne">Masz dawne konto e-mail? Wpisz adres e-mail w polu loginu.</p>
       </div>
     </section>
 
@@ -90,9 +77,10 @@
         <button class="maly" type="button" id="wyloguj">Wyloguj</button>
       </div>
 
-      <!-- połącz z grą -->
+      <!-- połącz z grą – tylko dawne konta e-mail (konto z loginu gry łączy się samo) -->
       <div class="polacz pergamin" id="polacz" hidden>
         <h2>Połącz z grą</h2>
+        <p class="uwaga">To dawne konto e-mail. Najprościej zaloguj się loginem i hasłem z gry – konto z loginu ma Twoje postacie od razu. Jeśli wolisz to konto:</p>
         <ol class="kroki-polacz">
           <li>Wejdź do gry na serwer Crown &amp; Soil.</li>
           <li>Wpisz na czacie <code>/strona</code> – dostaniesz kod, np. <b>K7M-42Q</b> (ważny 10 minut). W okienku z kodem kliknij „Kopiuj kod”.</li>
@@ -123,7 +111,7 @@
         </aside>
         <article class="strona" id="strona" tabindex="-1"></article>
       </div>
-      <p class="pusto" id="brak-postaci" hidden>Serwer nie przysłał jeszcze danych postaci. Wejdź do gry – dane przyjdą w ciągu minuty.</p>
+      <p class="pusto" id="brak-postaci" hidden>Serwer nie przysłał jeszcze danych postaci. Wejdź do gry albo wpisz tam <code>/strona</code> – dane przyjdą w ciągu minuty.</p>
 
       <!-- ekipa (przenoszona do zakładki „Ekipa”) -->
       <div class="ekipa" id="ekipa" hidden>
@@ -136,18 +124,21 @@
       <!-- ustawienia konta (przenoszone do zakładki „Ustawienia”; bez połączenia z grą – pod spodem) -->
       <div class="ustawienia" id="ust" hidden>
         <div class="ust-siatka">
-          <form id="f-zmien-haslo" class="formularz" novalidate>
-            <h3>Zmień hasło</h3>
-            <label>Nowe hasło <input type="password" name="haslo" autocomplete="new-password" minlength="8" required></label>
-            <label>Powtórz hasło <input type="password" name="haslo2" autocomplete="new-password" minlength="8" required></label>
-            <button class="maly" type="submit">Zapisz hasło</button>
-          </form>
+          <div>
+            <h3>Hasło</h3>
+            <p id="ust-haslo">Na stronie logujesz się hasłem z gry. Zmieniasz je w grze: <code>/haslo stare nowe</code> – strona przyjmie nowe po chwili, a inne zalogowane przeglądarki zostaną wylogowane.</p>
+            <form id="f-zmien-haslo" class="formularz" novalidate hidden>
+              <label>Nowe hasło <input type="password" name="haslo" autocomplete="new-password" minlength="8" required></label>
+              <label>Powtórz hasło <input type="password" name="haslo2" autocomplete="new-password" minlength="8" required></label>
+              <button class="maly" type="submit">Zapisz hasło</button>
+            </form>
+          </div>
           <div>
             <h3>Połączenie z grą</h3>
             <p id="stan-polaczenia">–</p>
             <button class="maly" type="button" id="odlacz" hidden>Odłącz od gry</button>
             <h3>Usuń konto strony</h3>
-            <p>Usuwa konto na stronie i połączenie z grą. Postacie w grze zostają.</p>
+            <p id="usun-opis">Usuwa konto na stronie i połączenie z grą. Postacie w grze zostają.</p>
             <button class="maly czerwony" type="button" id="usun">Usuń konto strony</button>
           </div>
         </div>
@@ -165,6 +156,7 @@
 </footer>
 
 <script src="js/supabase-2.120.0.js"></script>
-<script src="js/konto.js?v=3"></script>
+<script src="js/mapa.js?v=1"></script>
+<script src="js/konto.js?v=4"></script>
 </body>
 </html>

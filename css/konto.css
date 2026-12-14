@@ -14,9 +14,9 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-body{background:var(--tlo);color:var(--pergamin);font-family:var(--f-tekst);font-size:19px;line-height:1.55;overflow-x:hidden}
+body{margin:0;background:var(--tlo);color:var(--pergamin);font-family:var(--f-tekst);font-size:19px;line-height:1.55;overflow-x:hidden}
 img{max-width:100%;display:block}
 a{color:inherit}
 .wew{max-width:var(--szer);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -78,7 +78,7 @@ main.konto{flex:1;padding-block:40px 60px;background:
 .ukryj{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 [hidden]{display:none !important}
 .przewin{overflow-x:auto;-webkit-overflow-scrolling:touch}
-code{font-family:var(--f-tytul);font-size:.9em;padding:1px 6px;border-radius:3px;background:rgba(122,23,23,.12);border:1px solid rgba(122,23,23,.3)}
+code{font-family:var(--f-tytul);font-size:.9em;padding:1px 6px;border-radius:3px;background:rgba(122,23,23,.12);border:1px solid rgba(122,23,23,.3);-webkit-box-decoration-break:clone;box-decoration-break:clone}
 
 /* ---------- brama: logowanie, rejestracja, reset ---------- */
 .brama{display:flex;justify-content:center}
@@ -216,6 +216,7 @@ input:focus-visible{outline:2px solid #9c2020;outline-offset:1px}
 .spis a i svg{width:20px;height:20px}
 .spis a em{margin-left:auto;font-style:normal;font-size:13px;font-family:var(--f-tytul);min-width:22px;height:22px;padding:0 5px;border-radius:11px;display:grid;place-items:center;background:radial-gradient(circle at 35% 35%,#c23a2a,#7a1212 70%);color:#ffe9c2;box-shadow:0 1px 2px rgba(0,0,0,.6)}
 .legenda{font-size:14.5px;color:#a98a55;margin:12px 8px 0;line-height:1.35}
+.spis-przelacz{display:none}
 
 .strona{color:var(--atrament);background-color:var(--pergamin);background-image:radial-gradient(ellipse at 20% 0%,rgba(255,250,230,.55),transparent 55%),radial-gradient(ellipse at 100% 100%,rgba(150,110,60,.28),transparent 60%);box-shadow:inset 0 0 80px rgba(110,70,30,.35),0 14px 40px rgba(0,0,0,.55);border-radius:6px;border:1px solid #8a6a3a;overflow:hidden;min-height:60vh;outline:none}
 .glowa{position:relative;padding:26px clamp(18px,3vw,40px) 18px;border-bottom:2px solid #b8955a}
@@ -347,13 +348,47 @@ input:focus-visible{outline:2px solid #9c2020;outline-offset:1px}
 }
 
 @media (max-width:860px){
+  main.konto{padding-block:16px 44px}
+  /* pasek konta w jednym miejscu: „Moje konto” i login po lewej, „Wyloguj” po prawej */
+  .pasek-konta{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 12px;margin-bottom:14px}
+  .pasek-konta h1{font-size:22px;line-height:1.2}
+  .pasek-konta .kto{grid-column:1;margin-left:0;font-size:15px;line-height:1.3;overflow-wrap:anywhere}
+  .pasek-konta .maly{grid-column:2;grid-row:1/3}
   .ksiega{grid-template-columns:minmax(0,1fr);gap:14px}
-  .spis{position:static;max-height:none;padding:10px}
-  .spis nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
-  .spis nav a{flex:none;scroll-snap-align:start;white-space:nowrap}
-  .spis .grupa,.legenda{display:none}
+  .spis{position:static;max-height:none;padding:10px;overflow:visible}
+  .ks-kto{padding:2px 2px 10px;margin-bottom:10px;gap:10px}
+  .ks-kto svg{width:34px;height:40px}
+  .ks-kto b{font-size:16px}
+  .ks-kto small{font-size:14.5px}
+  /* zakładki: jeden przycisk z otwartą zakładką, pod nim cała lista w dwóch kolumnach – nic nie wychodzi za ekran */
+  .spis-przelacz{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;padding:6px 12px;border:1px solid #b38a45;border-radius:6px;background:linear-gradient(90deg,var(--krew),#4a0e0e);color:var(--zloto-jasne);font:inherit;text-align:left;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(244,223,166,.08)}
+  .spis-przelacz:focus-visible{outline:2px solid var(--zloto-jasne);outline-offset:2px}
+  .spis-przelacz>i{width:22px;height:22px;flex:none;display:grid;place-items:center;color:var(--zloto)}
+  .spis-przelacz>i svg{width:20px;height:20px}
+  .sp-nazwa{display:flex;flex-direction:column;min-width:0;line-height:1.15}
+  .sp-nazwa small{font-family:var(--f-tytul);font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#d8bd85}
+  .sp-nazwa b{font-size:18.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .spis-przelacz em{margin-left:auto;font-style:normal;font-size:13px;font-family:var(--f-tytul);min-width:22px;height:22px;padding:0 5px;border-radius:11px;display:grid;place-items:center;background:radial-gradient(circle at 35% 35%,#c23a2a,#7a1212 70%);color:#ffe9c2;box-shadow:0 1px 2px rgba(0,0,0,.6);flex:none}
+  .sp-wiecej{margin-left:auto;flex:none;display:flex;align-items:center;gap:8px;font-family:var(--f-tytul);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#ecd49c;text-align:right;line-height:1.2}
+  .spis-przelacz em+.sp-wiecej{margin-left:8px}
+  .sp-wiecej::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+  .spis.otwarty .sp-wiecej::after{transform:translateY(2px) rotate(-135deg)}
+  .spis nav{display:none}
+  .spis.otwarty nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 6px;margin-top:8px}
+  .spis.otwarty .grupa{grid-column:1/-1;margin:8px 4px 0}
+  .spis nav a{min-height:44px;padding:6px 8px;gap:8px;font-size:16.5px;line-height:1.15;border:1px solid rgba(107,76,37,.6);background:rgba(0,0,0,.18)}
+  .spis nav a.akt{border-color:#b38a45}
+  .spis nav a em{flex:none}
+  .legenda{display:none}
   .dwie{grid-template-columns:minmax(0,1fr)}
   .list .karta{padding-left:22px}
+}
+@media (max-width:420px){
+  .sp-wiecej{max-width:86px;font-size:10px}
+  .spis.otwarty nav{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .spis nav a{font-size:15.5px;padding:6px 6px;gap:6px}
+  .spis nav a i{width:18px}
+  .spis nav a i svg{width:18px;height:18px}
 }
 @media (max-width:520px){
   .ks-postac{grid-template-columns:minmax(0,1fr)}
@@ -368,6 +403,41 @@ input:focus-visible{outline:2px solid #9c2020;outline-offset:1px}
   .wiersze .p{grid-column:2;text-align:left;white-space:normal}
   .strona table{font-size:16px}
   .strona th,.strona td{padding-left:4px;padding-right:4px}
+}
+@media (max-width:560px){
+  body{font-size:17.5px}
+  .nav .wew{min-height:60px}
+  .marka img{width:40px;height:50px}
+  html{scroll-padding-top:72px}
+  .glowa{padding:16px 16px 12px}
+  .glowa small{font-size:11.5px}
+  .glowa h1{font-size:25px;margin:2px 0 4px}
+  .glowa p{font-size:17px;line-height:1.45}
+  .zrodlo{font-size:14px}
+  .tresc{padding:12px 14px 24px}
+  .strona h2{font-size:18.5px;margin:20px 0 8px}
+  .ks-postac h3{font-size:24px}
+  .wiersze li{padding:9px 2px}
+  .wiersze b{font-size:18px}
+  .wiersze small{font-size:15px}
+  .liczby div{padding:10px 12px}
+  .liczby b{font-size:21px}
+  .liczby span{font-size:15px}
+  .uwagi{font-size:16px}
+}
+@media (max-width:640px){
+  .strona .tab-karty{overflow:visible}
+  .strona .tab-karty table,.strona .tab-karty tbody,.strona .tab-karty tr,.strona .tab-karty td{display:block}
+  .strona .tab-karty thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .strona .tab-karty tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;padding:10px 2px;border-bottom:1px dashed rgba(90,63,40,.35)}
+  .strona .tab-karty td,.strona .tab-karty td.n{border:0;padding:0;text-align:left;white-space:normal;min-width:0;overflow-wrap:anywhere}
+  .strona .tab-karty td:first-child{grid-column:1/-1;font-size:18px}
+  .strona .tab-karty td+td::before{content:attr(data-l);display:block;font-family:var(--f-tytul);font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--atrament-jasny);line-height:1.35}
+  .strona .tab-karty .ks-tow{min-width:0;flex-wrap:wrap;row-gap:0}
+  .strona .tab-karty .ks-tow small{flex-basis:100%;padding-left:44px}
+}
+@media (max-width:360px){
+  .sp-wiecej{font-size:0;gap:0}
 }
 
 /* =====================================================================================================================

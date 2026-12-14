@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap">
-<link rel="stylesheet" href="css/konto.css?v=5">
+<link rel="stylesheet" href="css/konto.css?v=6">
 </head>
 <body>
 
@@ -109,6 +109,8 @@
               <select id="ks-postac"></select>
             </div>
           </div>
+          <!-- telefon (do 860 px): zakładki pod jednym przyciskiem, rozwijane w siatkę – bez przewijania paska na boki -->
+          <button class="spis-przelacz" id="spis-przelacz" type="button" aria-expanded="false" aria-controls="spis"></button>
           <nav id="spis" aria-label="Zakładki"></nav>
           <p class="legenda" id="ks-stan"></p>
         </aside>
@@ -160,6 +162,6 @@
 
 <script src="js/supabase-2.120.0.js"></script>
 <script src="js/mapa.js?v=3"></script>
-<script src="js/konto.js?v=5"></script>
+<script src="js/konto.js?v=6"></script>
 </body>
 </html>

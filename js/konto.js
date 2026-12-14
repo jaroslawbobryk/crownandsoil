@@ -670,12 +670,13 @@ const STRONY = {
   },
 
   mapa(s) {
-    s.append(glowa("Postać", "Mapa na żywo", "Gdzie jest teraz Twoja postać – otwórz na drugim monitorze albo w telefonie i graj.", "region Kuttenbergu"));
+    s.append(glowa("Postać", "Mapa na żywo", "Gdzie jest teraz Twoja postać i ludzie z Twojego rodu – otwórz na drugim monitorze albo w telefonie i graj.", "region Kuttenbergu"));
     const t = tresc(s);
     if (!window.MapaNaZywo) { t.append(pusto("Mapa nie wczytała się. Odśwież stronę.")); return; }
     MapaNaZywo.otworz(t, {
       sb, konto: K.konto,
       imiePostaci: (id) => { const w = K.wiersze.find((x) => Number((x.karta || {}).id ?? x.id) === Number(id)); return w ? imie(w.karta) : null; },
+      rodPostaci: (id) => { const w = K.wiersze.find((x) => Number((x.karta || {}).id ?? x.id) === Number(id)); return (w && w.karta && w.karta.rod) || null; },
     });
   },
 

@@ -1,5 +1,6 @@
-// Konto gracza Crown & Soil (konto.html): logowanie e-mailem i hasłem (Supabase), „Połącz z grą” kodem z /strona,
-// „Moje postacie” z danymi z serwera gry (kopia – serwer wysyła ją przy zapisie postaci), widok ekipy (ranga od Administratora).
+// Konto gracza Crown & Soil (konto.html): logowanie loginem i hasłem z gry (14.12 – konto strony zakłada serwer gry, blok SLM;
+// strona liczy skrót PBKDF2 hasła w przeglądarce i loguje przez rpc zaloguj_z_gry), dawne konta e-mail – adres w polu loginu
+// i „Połącz z grą” kodem z /strona; „Moje postacie” z danymi z serwera gry (kopia), mapa na żywo (js/mapa.js), widok ekipy.
 // Strona tylko czyta. Reguły dostępu pilnuje baza (RLS): gracz widzi tylko postacie swojego konta gry.
 "use strict";
 
@@ -32,7 +33,7 @@ function komunikat(t, blad = false, ms = 9000) {
   if (t) k.scrollIntoView({ block: "nearest", behavior: "smooth" });
 }
 const BLEDY = {
-  invalid_credentials: "Zły e-mail albo hasło.",
+  invalid_credentials: "Zły login albo hasło.",
   email_not_confirmed: "Najpierw potwierdź adres e-mail – kliknij link w wiadomości od nas (sprawdź też spam).",
   user_already_exists: "Konto z tym adresem już istnieje. Zaloguj się albo użyj „Nie pamiętam hasła”.",
   email_exists: "Konto z tym adresem już istnieje. Zaloguj się albo użyj „Nie pamiętam hasła”.",
@@ -65,15 +66,15 @@ function pokaz(widok) {
   if (h.get("error")) { komunikat(BLEDY[h.get("error_code")] || "Link z wiadomości nie zadziałał: " + (h.get("error_description") || h.get("error")), true, 0); history.replaceState(null, "", ADRES); }
 })();
 
-// ---------- zakładki logowania ----------
-const zakl = ["z-logowanie", "z-rejestracja", "z-reset"].map($);
-function zakladka(b) {
-  zakl.forEach((z) => { const on = z === b; z.setAttribute("aria-selected", on); z.tabIndex = on ? 0 : -1; $(z.getAttribute("aria-controls")).hidden = !on; });
+// ---------- logowanie: login i hasło z gry (14.12, karta „Login i hasło z gry”) ----------
+// Skrót jak na serwerze gry (blok SLM): PBKDF2-HMAC-SHA256(hasło, „crownandsoil|<login>”, 10 000 przebiegów), 32 bajty hex.
+const ITER = 10000, SOL = "crownandsoil|";
+async function skrotHasla(login, haslo) {
+  const enc = new TextEncoder();
+  const k = await crypto.subtle.importKey("raw", enc.encode(haslo), "PBKDF2", false, ["deriveBits"]);
+  const b = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: enc.encode(SOL + login), iterations: ITER }, k, 256);
+  return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
 }
-zakl.forEach((b, i) => {
-  b.addEventListener("click", () => zakladka(b));
-  b.addEventListener("keydown", (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); const n = zakl[(i + d + zakl.length) % zakl.length]; n.focus(); zakladka(n); });
-});
 const zajety = async (form, fn) => {
   const b = form.querySelector('button[type="submit"]');
   b.disabled = true;
@@ -89,31 +90,31 @@ const hasla = (f) => {
 $("f-logowanie").addEventListener("submit", (e) => {
   e.preventDefault();
   const f = e.currentTarget;
+  const kto = f.login.value.trim(), haslo = f.haslo.value;
+  if (!kto || !haslo) return komunikat("Wpisz login i hasło z gry.", true);
   zajety(f, async () => {
-    const { error } = await sb.auth.signInWithPassword({ email: f.email.value.trim(), password: f.haslo.value });
-    if (error) return komunikat(bladPl(error), true);
-    komunikat("");
-  });
-});
-$("f-rejestracja").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const f = e.currentTarget;
-  const h = hasla(f); if (!h) return;
-  zajety(f, async () => {
-    const { data, error } = await sb.auth.signUp({ email: f.email.value.trim(), password: h, options: { emailRedirectTo: ADRES } });
-    if (error) return komunikat(bladPl(error), true);
-    if (data && data.session) return;   // potwierdzanie maili wyłączone – od razu zalogowany
-    komunikat("Sprawdź skrzynkę " + f.email.value.trim() + " – wysłaliśmy link potwierdzający (zajrzyj też do spamu). Po kliknięciu wrócisz tutaj zalogowany.", false, 0);
+    if (kto.includes("@")) {   // dawne konto e-mail
+      const { error } = await sb.auth.signInWithPassword({ email: kto, password: haslo });
+      if (error) return komunikat(error.code === "invalid_credentials" ? "Zły e-mail albo hasło." : bladPl(error), true);
+      return komunikat("");
+    }
+    const login = kto.toLowerCase();
+    if (!/^[a-z0-9_.-]{3,20}$/.test(login)) return komunikat("Login z gry ma od 3 do 20 znaków: litery bez polskich znaków, cyfry, _ . -", true);
+    if (!(window.crypto && crypto.subtle)) return komunikat("Ta przeglądarka nie umie bezpiecznie policzyć skrótu hasła. Otwórz stronę w nowszej przeglądarce.", true);
+    const v = await skrotHasla(login, haslo);
+    const { data, error } = await sb.rpc("zaloguj_z_gry", { login, v });
+    if (error) {
+      if (error.code === "PGRST202" || /zaloguj_z_gry/.test(error.message || "")) return komunikat("Logowanie loginem z gry jeszcze nie działa – serwer strony czeka na aktualizację.", true);
+      return komunikat(bladPl(error), true);
+    }
+    if (!data || !data.ok) {
+      const z = data && Number.isFinite(data.zostalo) && data.zostalo <= 5 ? " Zostało prób: " + data.zostalo + " (potem 15 minut przerwy)." : "";
+      return komunikat(((data && data.blad) || "Nie udało się zalogować.") + z + " Hasło jednorazowe od ekipy najpierw zmień w grze na własne.", true, 0);
+    }
+    const r = await sb.auth.signInWithPassword({ email: data.email, password: data.haslo });
+    if (r.error) return komunikat(bladPl(r.error), true);
     f.reset();
-  });
-});
-$("f-reset").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const f = e.currentTarget;
-  zajety(f, async () => {
-    const { error } = await sb.auth.resetPasswordForEmail(f.email.value.trim(), { redirectTo: ADRES });
-    if (error) return komunikat(bladPl(error), true);
-    komunikat("Jeśli konto z tym adresem istnieje, wysłaliśmy link do ustawienia nowego hasła.", false, 0);
+    komunikat("");
   });
 });
 async function ustawHaslo(f) {
@@ -124,10 +125,10 @@ async function ustawHaslo(f) {
   komunikat("Hasło zapisane.");
   return true;
 }
-$("f-nowe-haslo").addEventListener("submit", (e) => { e.preventDefault(); const f = e.currentTarget; zajety(f, async () => { if (await ustawHaslo(f)) { odzyskiwanie = false; wczytajPanel(); } }); });
+$("f-nowe-haslo").addEventListener("submit", (e) => { e.preventDefault(); const f = e.currentTarget; zajety(f, async () => { if (await ustawHaslo(f)) { odzyskiwanie = false; wczytajPanel(); } }); });   // dawne konta e-mail (link z maila)
 $("f-zmien-haslo").addEventListener("submit", (e) => { e.preventDefault(); const f = e.currentTarget; zajety(f, () => ustawHaslo(f)); });
 
-$("wyloguj").addEventListener("click", async () => { await sb.auth.signOut(); komunikat("Wylogowano."); });
+$("wyloguj").addEventListener("click", async () => { if (window.MapaNaZywo) MapaNaZywo.zamknij(); await sb.auth.signOut(); komunikat("Wylogowano."); });
 
 // ---------- połącz z grą ----------
 // 7.12 (właściciel: „jakby można było to skopiować”): wklejony kod w każdej postaci – „K7M-42Q”, „k7m 42q”, „K7M42Q” albo cała
@@ -228,6 +229,7 @@ const SVG = {
   pioro: '<path d="M20 4c-8 0-14 6-15 15l3-3c5 0 9-4 12-12zM5 19l7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
   kolo: '<circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" stroke="currentColor" stroke-width="2"/>',
   oko: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/>',
+  mapa: '<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" fill="none" stroke="currentColor" stroke-width="2"/>',
 };
 const svg = (n) => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"); s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true"); s.innerHTML = SVG[n] || ""; return s; };
 const liczba = (n) => (Number(n) || 0).toLocaleString("pl-PL");
@@ -328,6 +330,7 @@ const nowe = () => listyPostaci().filter((l) => !l.czyt).length;
 const ZAKL = [
   ["Postać"],
   ["przeglad", "Przegląd", "dom"],
+  ["mapa", "Mapa na żywo", "mapa"],
   ["listy", "Listy", "list"],
   ["fachy", "Fachy i czyny", "mlot"],
   ["ekwipunek", "Ekwipunek", "worek"],
@@ -371,6 +374,7 @@ function rysujKto() {
   $("ks-stan").textContent = "Stan z " + dataPl(wiersz().aktualizacja) + (k.w_grze ? " · postać jest teraz w grze" : "") + ". Strona niczego w grze nie zmienia.";
 }
 function pokazStrone(przewin) {
+  if (window.MapaNaZywo) MapaNaZywo.zamknij();   // mapa pyta bazę tylko, gdy jej zakładka jest otwarta
   const id = zaklAkt();
   rysujSpis(id);
   rysujKto();
@@ -665,6 +669,16 @@ const STRONY = {
     t.append(el("p", "uwagi", "Ceny za sztukę. Oferty domu aukcyjnego liczą się po pełnej wartości towaru."));
   },
 
+  mapa(s) {
+    s.append(glowa("Postać", "Mapa na żywo", "Gdzie jest teraz Twoja postać – otwórz na drugim monitorze albo w telefonie i graj.", "region Kuttenbergu"));
+    const t = tresc(s);
+    if (!window.MapaNaZywo) { t.append(pusto("Mapa nie wczytała się. Odśwież stronę.")); return; }
+    MapaNaZywo.otworz(t, {
+      sb, konto: K.konto,
+      imiePostaci: (id) => { const w = K.wiersze.find((x) => Number((x.karta || {}).id ?? x.id) === Number(id)); return w ? imie(w.karta) : null; },
+    });
+  },
+
   kronika(s) {
     const sw = K.swiat;
     s.append(glowa("Królestwo", "Kronika", "Wydarzenia królestwa – te same, co w grze w Księdze królestwa."));
@@ -731,7 +745,14 @@ async function wczytajPanel() {
     if (!user) { pokaz("brama"); return; }
     if (odzyskiwanie) { pokaz("nowe-haslo"); return; }
     pokaz("panel");
-    $("kto").textContent = user.email || "";
+    const loginGry = (user.user_metadata && user.user_metadata.z_gry && user.user_metadata.login) || "";
+    const ktoTekst = loginGry ? "login: " + loginGry : (user.email || "");
+    $("kto").textContent = ktoTekst;
+    $("ust-haslo").hidden = !loginGry;
+    $("f-zmien-haslo").hidden = !!loginGry;   // dawne konto e-mail – hasło zmienia się tutaj
+    $("usun-opis").textContent = loginGry
+      ? "Usuwa konto na stronie. Postacie w grze zostają, a przy następnym logowaniu w grze strona założy konto od nowa."
+      : "Usuwa konto na stronie i połączenie z grą. Postacie w grze zostają.";
     await wczytajMape();
     const [pol, ekipa] = await Promise.all([
       sb.from("polaczenia").select("konto, od").eq("user_id", user.id).maybeSingle(),
@@ -740,9 +761,11 @@ async function wczytajPanel() {
     if (pol.error) throw pol.error;
     const konto = pol.data && pol.data.konto;
     K.konto = konto; K.ekipa = !!ekipa.data;
-    $("polacz").hidden = !!konto;
-    $("odlacz").hidden = !konto;
-    $("stan-polaczenia").textContent = konto ? "Połączone od " + dataPl(pol.data.od) + "." : "Konto strony nie jest połączone z grą.";
+    $("polacz").hidden = !!konto || !!loginGry;
+    $("odlacz").hidden = !konto || !!loginGry;
+    $("stan-polaczenia").textContent = loginGry
+      ? (konto ? "Konto z loginu „" + loginGry + "” – połączone z grą samo, od " + dataPl(pol.data.od) + "." : "Konto z loginu „" + loginGry + "” czeka na dane z gry – zaloguj się w grze.")
+      : (konto ? "Połączone od " + dataPl(pol.data.od) + "." : "Konto strony nie jest połączone z grą.");
     if (!konto) {
       $("moje").hidden = true; $("brak-postaci").hidden = true;
       $("panel").append(USTAW); USTAW.hidden = false;
@@ -761,7 +784,7 @@ async function wczytajPanel() {
     const wiersze = po.data || [];
     $("brak-postaci").hidden = wiersze.length > 0;
     $("moje").hidden = wiersze.length === 0;
-    if (ko.data && ko.data.ranga_nazwa && ko.data.ranga_nazwa !== "Gracz") $("kto").textContent = (user.email || "") + " · " + ko.data.ranga_nazwa;
+    if (ko.data && ko.data.ranga_nazwa && ko.data.ranga_nazwa !== "Gracz") $("kto").textContent = ktoTekst + " · " + ko.data.ranga_nazwa;
     if (!$("strona").contains(USTAW)) USTAW.hidden = true;   // ustawienia – w zakładce księgi
     if (wiersze.length) pokazKsiege(wiersze, ko.data && ko.data.korony);
     else { $("panel").append(USTAW); USTAW.hidden = false; }
@@ -832,6 +855,6 @@ $("szukaj").addEventListener("input", rysujEkipe);
 sb.auth.onAuthStateChange((zdarzenie, sesja) => {
   if (zdarzenie === "PASSWORD_RECOVERY") { odzyskiwanie = true; pokaz("nowe-haslo"); komunikat("Ustaw nowe hasło."); return; }
   if (location.hash.includes("access_token")) history.replaceState(null, "", ADRES);
-  if (zdarzenie === "SIGNED_OUT" || !sesja) { pokaz("brama"); return; }
+  if (zdarzenie === "SIGNED_OUT" || !sesja) { if (window.MapaNaZywo) MapaNaZywo.zamknij(); pokaz("brama"); return; }
   if (zdarzenie === "SIGNED_IN" || zdarzenie === "INITIAL_SESSION" || zdarzenie === "USER_UPDATED") setTimeout(wczytajPanel, 0);
 });

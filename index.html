@@ -36,7 +36,7 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 body{background:var(--tlo);color:var(--pergamin);font-family:var(--f-tekst);font-size:19px;line-height:1.55;overflow-x:hidden}
 img{max-width:100%;display:block}
@@ -380,8 +380,8 @@ footer p{margin:0;max-width:560px}
   .tlum-rekord{grid-column:1/-1;text-align:left;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
   .tlum-rekord a{margin-top:0}
   .ks{grid-template-columns:minmax(0,1fr);gap:14px}
-  .ks-spis{position:static;flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;gap:8px}
-  .ks-spis button{flex:none;width:auto;scroll-snap-align:start;padding:8px 14px 8px 10px}
+  .ks-spis{position:static;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));padding:4px 2px 6px;gap:8px}
+  .ks-spis button{padding:8px 12px 8px 10px;min-height:54px}
   .ks-spis button:hover,.ks-spis button:focus-visible{transform:none}
   .ks-spis small{display:none}
   .miejsca{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -426,6 +426,14 @@ footer p{margin:0;max-width:560px}
   .glejt li{grid-template-columns:30px minmax(0,1fr) 62px;gap:4px 10px}
   .glejt li::before{font-size:17px}
   .pieczec-btn{width:60px;height:60px}
+  .pieczec-btn .pusta{inset:4px;font-size:8px;letter-spacing:.02em}
+  .nav .wew{min-height:60px}
+  .marka img{width:40px;height:50px}
+  html{scroll-padding-top:72px}
+  .ks-spis{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .ks-spis button{gap:8px;padding:6px 8px;min-height:50px}
+  .ks-spis i{width:30px;height:30px;font-size:11.5px}
+  .ks-spis b{font-size:12.5px;letter-spacing:0}
   .rada .tresc-rady{padding:0 16px 14px 18px}
   .faq .odp{padding-left:8px}
   .fakty b{font-size:17px}

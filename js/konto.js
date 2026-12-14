@@ -277,14 +277,15 @@ function wiersze(lista) {
 function pasek(p, cz) { const d = el("div", "pasek" + (cz ? " cz" : "")); const i = el("i"); i.style.width = Math.max(0, Math.min(100, p)) + "%"; d.append(i); return d; }
 const pusto = (t) => el("p", "uwagi", t);
 const brakSerwera = () => pusto("Te dane serwer zacznie wysyłać po najbliższej aktualizacji gry. Wejdź do gry albo zajrzyj później.");
+// tabela od 4 kolumn – na telefonie każdy wiersz to karta (nazwa w kolumnie 1, reszta z podpisem z nagłówka), bez przewijania na boki
 function tabela(nag, wiersze, num) {
-  const w = el("div", "scroll"), t = el("table"), th = el("thead"), tr = el("tr");
+  const w = el("div", "scroll" + (nag.length >= 4 ? " tab-karty" : "")), t = el("table"), th = el("thead"), tr = el("tr");
   nag.forEach((n, i) => tr.append(el("th", num && num.includes(i) ? "n" : null, n)));
   th.append(tr); t.append(th);
   const tb = el("tbody");
   for (const r of wiersze) {
     const x = el("tr");
-    r.forEach((v, i) => { const td = el("td", num && num.includes(i) ? "n" : null); if (v instanceof Node) td.append(v); else td.textContent = v ?? "–"; x.append(td); });
+    r.forEach((v, i) => { const td = el("td", num && num.includes(i) ? "n" : null); td.dataset.l = nag[i]; if (v instanceof Node) td.append(v); else td.textContent = v ?? "–"; x.append(td); });
     tb.append(x);
   }
   t.append(tb); w.append(t);
@@ -364,7 +365,22 @@ function rysujSpis(akt) {
     if (id === "listy" && nowe()) { const e = el("em", null, nowe()); e.title = "nieodebrane w grze"; a.append(e); }
     nav.append(a);
   }
+  // telefon: przycisk spisu pokazuje otwartą zakładkę (i nowe listy), lista zakładek rozwija się pod nim
+  const zt = ZAKL.find((x) => x[0] === akt) || ZAKL[1];
+  const prz = $("spis-przelacz");
+  const zi = el("i"); zi.append(svg(zt[2]));
+  const zn = el("span", "sp-nazwa"); zn.append(el("small", null, "Zakładka"), el("b", null, zt[1]));
+  prz.replaceChildren(zi, zn);
+  if (akt !== "listy" && nowe()) { const e = el("em", null, nowe()); e.title = "nowe listy"; prz.append(e); }
+  prz.append(el("span", "sp-wiecej", "Wszystkie zakładki"));
 }
+function spisOtwarty(o) {
+  $("spis-przelacz").setAttribute("aria-expanded", o);
+  $("spis-przelacz").closest(".spis").classList.toggle("otwarty", o);
+}
+$("spis-przelacz").addEventListener("click", () => spisOtwarty($("spis-przelacz").getAttribute("aria-expanded") !== "true"));
+$("spis").addEventListener("click", (e) => { if (e.target.closest("a")) spisOtwarty(false); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $("spis-przelacz").getAttribute("aria-expanded") === "true") { spisOtwarty(false); $("spis-przelacz").focus(); } });
 function rysujKto() {
   const k = karta();
   $("ks-imie").textContent = imie(k);

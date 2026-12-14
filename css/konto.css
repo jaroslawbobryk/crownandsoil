@@ -381,7 +381,7 @@ input:focus-visible{outline:2px solid #9c2020;outline-offset:1px}
 .mapa-tlo{position:absolute;left:0;top:0;width:6144px;height:5120px;max-width:none;pointer-events:none}
 .mapa-kafle img{position:absolute;max-width:none;opacity:0;transition:opacity .4s;pointer-events:none}
 .mapa-kafle img.jest{opacity:1}
-.mapa-ja{position:absolute;left:0;top:0;width:0;height:0;transform:scale(var(--odw,1));transform-origin:0 0;transition:left 2.9s linear,top 2.9s linear;pointer-events:none;z-index:2}
+.mapa-ja{position:absolute;left:0;top:0;width:0;height:0;transform:scale(var(--odw,1));transform-origin:0 0;transition:left 2.9s linear,top 2.9s linear;pointer-events:none;z-index:3}
 .mapa-ja.bez-ruchu{transition:none}
 .mapa-ja>*{position:absolute;left:0;top:0}
 .mapa-strzalka{display:block;width:0;height:0;transform-origin:0 0}
@@ -392,10 +392,51 @@ input:focus-visible{outline:2px solid #9c2020;outline-offset:1px}
 .mapa-ja.stara .mapa-strzalka::before{animation:none;opacity:0}
 .mapa-podpis{white-space:nowrap;transform:translate(-50%,18px);padding:2px 8px;border-radius:3px;background:rgba(26,15,11,.85);border:1px solid #8a6a3a;color:var(--zloto-jasne);font:700 14px var(--f-tekst);letter-spacing:.02em}
 @keyframes mapa-tetno{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.6);opacity:0}}
-.mapa-przyciski{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px;z-index:3}
+.mapa-przyciski{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px;z-index:4}
 .mapa-przyciski .maly{background:rgba(26,15,11,.85);min-height:34px;padding:6px 12px;font-size:11.5px}
 .mapa-przyciski .maly.kw{align-self:flex-end;width:40px;height:40px;padding:0;font:700 24px/1 var(--f-tekst);letter-spacing:0}
 .mapa-przyciski .maly[aria-pressed="true"]{background:linear-gradient(180deg,#9c2020,#6a1010);border-color:#e0b86a}
+/* 14.12 22:26 – podpisy miejscowości z gry, ludzie z rodu, legenda po lewej, pełny ekran */
+.mapa-miejsca,.mapa-ludzie{position:absolute;left:0;top:0;width:0;height:0}
+.mapa-miejsce{position:absolute;white-space:nowrap;transform-origin:0 0;transform:scale(var(--odw,1)) translate(-50%,-50%);font:700 13px/1 var(--f-tytul);letter-spacing:.09em;text-transform:uppercase;color:#2e1d12;text-shadow:0 0 2px #f6e7bf,0 0 3px #f6e7bf,0 0 6px rgba(246,231,191,.9);pointer-events:none;transition:opacity .25s;z-index:1}
+.mapa-miejsce.miasto{font-size:17px;letter-spacing:.11em;color:#5a1010}
+.mapa-miejsce.ukryte{opacity:0}
+.mapa-osoba{position:absolute;left:0;top:0;width:0;height:0;transform:scale(var(--odw,1));transform-origin:0 0;transition:left 2.9s linear,top 2.9s linear;pointer-events:none;z-index:2;--kolor:#2a5c8a}
+.mapa-osoba.bez-ruchu{transition:none}
+.mapa-osoba>*{position:absolute;left:0;top:0}
+.mapa-osoba-strz{display:block;width:0;height:0;transform-origin:0 0;transition:transform .6s ease-out}
+.mapa-osoba-strz::before{content:"";position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:var(--kolor);border:2px solid #f4dfa6;box-shadow:0 1px 3px rgba(0,0,0,.7)}
+.mapa-osoba-strz::after{content:"";position:absolute;left:-4px;top:-14px;width:8px;height:7px;background:#f4dfa6;clip-path:polygon(50% 0,100% 100%,0 100%);filter:drop-shadow(0 0 1px rgba(0,0,0,.8))}
+.mapa-osoba-imie{white-space:nowrap;transform:translate(12px,-50%);padding:1px 6px;border-radius:3px;background:rgba(26,15,11,.8);border-left:3px solid var(--kolor);color:#f4dfa6;font:600 12.5px var(--f-tekst)}
+.mapa-legenda{position:absolute;left:10px;top:10px;z-index:4;width:250px;max-height:calc(100% - 20px);display:flex;flex-direction:column;background:rgba(26,15,11,.9);border:1px solid #9b7536;border-radius:5px;box-shadow:0 4px 14px rgba(0,0,0,.5);color:var(--zloto-jasne);font-size:15px;line-height:1.3}
+.mapa-legenda.zwinieta{width:auto}
+.mapa-leg-glowa{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;border-bottom:1px solid rgba(155,117,54,.6);color:var(--zloto-jasne);font:700 12px var(--f-tytul);letter-spacing:.12em;text-transform:uppercase;padding:9px 12px;cursor:pointer;text-align:left}
+.mapa-legenda.zwinieta .mapa-leg-glowa{border-bottom:0}
+.mapa-leg-glowa::after{content:"";margin-left:auto;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-135deg) translate(-2px,-2px)}
+.mapa-legenda.zwinieta .mapa-leg-glowa::after{transform:rotate(45deg) translate(-2px,-2px)}
+.mapa-leg-glowa:focus-visible{outline:2px solid #d6ad5c;outline-offset:-2px}
+.mapa-leg-tresc{overflow:auto;padding:8px 12px 10px;min-height:0}
+.mapa-leg-znaki{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.mapa-leg-znaki li{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mapa-leg-znaki label{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:28px}
+.mapa-leg-znaki input{width:17px;height:17px;margin:0;accent-color:#9c2020;cursor:pointer}
+.mapa-leg-znaki li>span:nth-child(2){font-weight:700}
+.lz-opis{margin-left:auto;font-size:13.5px;color:#d8c08a;font-style:italic}
+.lz{position:relative;display:inline-block;flex:none;width:20px;height:20px}
+.lz-ja::after{content:"";position:absolute;left:3px;top:0;width:14px;height:18px;background:#9c2020;clip-path:polygon(50% 0,100% 100%,50% 76%,0 100%);filter:drop-shadow(0 0 1px #f4dfa6)}
+.lz-rod::before,.lz-osoba::before{content:"";position:absolute;left:3px;top:3px;width:10px;height:10px;border-radius:50%;background:var(--kolor,#2a5c8a);border:2px solid #f4dfa6}
+.lz-miasto{width:auto;height:auto;padding:0 3px;font:700 11px/18px var(--f-tytul);letter-spacing:.05em;color:#2e1d12;background:#e9d7a6;border-radius:2px;font-style:normal}
+.mapa-leg-tresc h4{margin:12px 0 5px;padding-top:9px;border-top:1px solid rgba(155,117,54,.5);font:700 11px var(--f-tytul);letter-spacing:.12em;text-transform:uppercase;color:#d6ad5c}
+.mapa-leg-lista{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+.mapa-leg-lista button{display:grid;grid-template-columns:20px minmax(0,1fr) auto;column-gap:6px;align-items:center;width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:3px;color:var(--zloto-jasne);font:inherit;padding:4px 5px;cursor:pointer}
+.mapa-leg-lista button:hover,.mapa-leg-lista button:focus-visible{border-color:#9b7536;background:rgba(155,117,54,.15);outline:none}
+.mapa-leg-lista .lz{grid-row:1/3}
+.mapa-leg-lista b{grid-column:2/4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mapa-leg-lista small{grid-column:2;grid-row:2;font-size:13px;color:#cdb582;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lz-odl{grid-column:3;grid-row:2;font-size:13px;color:#f4dfa6;white-space:nowrap;text-align:right}
+.mapa-leg-uwaga{margin:10px 0 0;font-size:13.5px;color:#cdb582;font-style:italic}
+.mapa-ramka.pelny{border:0;border-radius:0;box-shadow:none}
+.mapa-ramka.pelny .mapa-okno{aspect-ratio:auto;height:100vh;max-height:none}
 .mapa-stan{margin:0 0 10px;font-size:18px;font-weight:600;color:var(--atrament)}
 .mapa-stan.zywe::before{content:"";display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:50%;background:#6b8f3a;box-shadow:0 0 6px #9fd35a;vertical-align:1px}
 .mapa-stan.blad{color:#8c1c16}
@@ -404,8 +445,11 @@ input:focus-visible{outline:2px solid #9c2020;outline-offset:1px}
   .mapa-ramka{overflow:visible;border-radius:6px 6px 0 0}
   .mapa-przyciski{position:static;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:6px;padding:8px 6px;background:#1d110b;border-top:1px solid #6b4c25}
   .mapa-przyciski .maly.kw{align-self:auto;width:44px;height:36px}
+  .mapa-legenda{position:static;width:auto;max-height:none;border:0;border-top:1px solid #6b4c25;border-radius:0;box-shadow:none;background:#1d110b}
+  .mapa-legenda.zwinieta{width:auto}
+  .mapa-leg-glowa{padding:11px 12px}
 }
 @media (prefers-reduced-motion:reduce){
-  .mapa-ja{transition:none}
+  .mapa-ja,.mapa-osoba{transition:none}
   .mapa-strzalka::before{animation:none}
 }

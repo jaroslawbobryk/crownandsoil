@@ -14,7 +14,8 @@
   for (let i = 0; i < 9; i++) { const r = Math.floor(i / 3), c = i % 3; KAFLE.push({ src: "img/mapa/mapa_g" + i + ".jpg", x: c * 2048, y: r * 1707, w: 2048, h: r === 2 ? 1706 : 1707 }); }
   const CO = 3000, OGLADAM = 20000, SWIEZE = 12;
   const MAKS = 2;           // najbliżej: 1 piksel mapy = 2 piksele ekranu
-  const ZNAK = { kutnohorsko: "Kuttenberg", trosecko: "Trosky" };
+  const ZNAK = { kutnohorsko: "Kuttenberg", kuttenberg: "Kuttenberg", trosecko: "Trosky", trosky: "Trosky" };
+  const KUTT = /^(kutnohorsko|kuttenberg)$/i;   // GetLevelName na serwerze daje „Kuttenberg” (14.12 – sprawdzone na żywej bazie)
   // podpisy miejscowości z gry (ui_map_label.xml, polska lokalizacja – jak okno mapy w grze: ui/mapa/mapa.js, REG.kutnohorsko.l):
   // [nazwa, x, y w pikselach regionu 12288 × 10240 (tu połowa), klucz]; przy tłoku zostają ważniejsze – kolejność WAGA z gry
   const MIEJSCA = [["Opatowice", 4234, 2666, "opatovice"], ["Suchdol", 2433, 4092, "suchdol"], ["Horzany", 6194, 2249, "horany"],
@@ -45,8 +46,8 @@
   }
   const czytaj = () => { try { return JSON.parse(localStorage.getItem(USTAW) || "{}") || {}; } catch { return {}; } };
   const zapisz = (u) => { try { localStorage.setItem(USTAW, JSON.stringify(u)); } catch {} };
-  function przed(t) {
-    const s = Math.max(0, Math.round(Date.now() / 1000 - t));
+  function przed(t, teraz) {
+    const s = Math.max(0, Math.round((teraz || Date.now() / 1000) - t));
     if (s < 60) return s <= 3 ? "przed chwilą" : s + " s temu";
     const m = Math.round(s / 60);
     if (m < 60) return m + " min temu";
@@ -266,7 +267,8 @@
 
     // ludzie z rodu: znaczniki na mapie i lista w legendzie (tylko gdy Twoje położenie jest świeże – serwer liczy ich, gdy jesteś w grze)
     function rysujLudzi(rod, zywa) {
-      const l = zywa && rod && Array.isArray(rod.l) ? rod.l.filter((x) => x && Number.isFinite(Number(x.x)) && Number.isFinite(Number(x.y))) : [];
+      const maRod = !!(zywa && rod && !rod.bez);
+      const l = maRod && Array.isArray(rod.l) ? rod.l.filter((x) => x && Number.isFinite(Number(x.x)) && Number.isFinite(Number(x.y))) : [];
       const sa = new Set();
       for (const x of l) {
         const id = String(x.postac);
@@ -292,10 +294,10 @@
       for (const [id, o] of s.ludzie) if (!sa.has(id)) { o.e.remove(); s.ludzie.delete(id); }
       // legenda
       const kartaRod = s.poz && s.rodPostaci ? s.rodPostaci(s.poz.postac) : null;
-      const r = (zywa && rod) || (!zywa && kartaRod) || null;
+      const r = maRod ? rod : (zywa && rod && rod.bez) ? null : kartaRod;
       zRodZnak.style.setProperty("--kolor", r && KOLOR.test(r.kolor || "") ? r.kolor : "#2a5c8a");
       zRodLab.lastChild.textContent = r && r.n ? (/^r[óo]d\b/i.test(r.n) ? r.n : "Ród „" + r.n + "”") : "Ludzie z rodu";
-      zRodOpis.textContent = zywa && rod ? (l.length ? l.length + " w grze" : "nikt inny w grze") : "";
+      zRodOpis.textContent = maRod ? (l.length ? l.length + " w grze" : "nikt inny w grze") : "";
       lista.replaceChildren();
       listaT.hidden = lista.hidden = !(zywa && l.length);
       const my = s.poz;
@@ -308,7 +310,8 @@
         b.addEventListener("click", () => { sledz(false); if (s.sk < 0.5) s.sk = 0.5; doPostaci(600, false, { x: Number(x.x), y: Number(x.y) }); });
         li.append(b); lista.append(li);
       }
-      legUw.textContent = zywa && rod ? (l.length ? "Kliknij osobę – mapa pokaże, gdzie jest." : "Gdy ktoś z rodu wejdzie do gry, pojawi się tu i na mapie.")
+      legUw.textContent = maRod ? (l.length ? "Kliknij osobę – mapa pokaże, gdzie jest." : "Gdy ktoś z rodu wejdzie do gry, pojawi się tu i na mapie.")
+        : zywa && !rod ? "Serwer gry nie wysyła teraz ludzi z rodu – pojawią się tu, gdy zacznie."
         : zywa ? "Nie należysz do rodu. Gdy wstąpisz do rodu w grze (Z → Ród), zobaczysz tu jego ludzi, którzy są w grze – a oni Ciebie."
         : (r && r.n ? "Ludzi z rodu widać, gdy jesteś w grze." : "Ludzi ze swojego rodu widzisz, gdy jesteś w grze.");
     }
@@ -328,7 +331,14 @@
         return pokazStan(s.brakTabeli ? "Mapa na żywo zacznie działać po aktualizacji serwera strony." : "Nie mogę pobrać położenia – sprawdzam ponownie co 3 sekundy.", true);
       }
       if (!data) { ja.hidden = true; rysujLudzi(null, false); return pokazStan("Czekam na położenie z gry. Wejdź do gry – serwer zacznie je wysyłać najpóźniej po kilkunastu sekundach."); }
-      const t = Date.parse(data.t) / 1000;
+      const t = Date.parse(data.t) / 1000, kl = Date.now() / 1000;
+      // zegar komputera gracza bywa przestawiony (14.12: u właściciela 11 min do tyłu) – czas serwera liczę z kolejnych zapisów
+      // położenia (zapis co 3 s: t ≤ czas serwera), a „na żywo” = zapis świeży i zmienił się w ostatnich SWIEZE sekundach
+      if (s.tOst === undefined || t !== s.tOst) {
+        if (s.tOst !== undefined) s.off = Math.max(s.off === undefined ? -Infinity : s.off, t - kl);
+        s.tOst = t; s.tZm = kl;
+      }
+      const teraz = kl + (s.off || 0);
       const nowe = !s.poz || s.poz.x !== data.x || s.poz.y !== data.y || s.poz.kat !== data.kat;
       const pierwsze = !s.poz;
       s.poz = { x: data.x, y: data.y, z: data.z, kat: data.kat, t, postac: data.postac, poziom: data.poziom };
@@ -341,16 +351,16 @@
       if (s.kat === null) s.kat = k; else { let d = ((k - s.kat) % 360 + 540) % 360 - 180; s.kat += d; }
       strz.style.transform = `rotate(${s.kat}deg)`;
       if (pierwsze) { void ja.offsetWidth; ja.classList.remove("bez-ruchu"); }
-      const zywa = Date.now() / 1000 - t < SWIEZE;
+      const zywa = teraz - t < SWIEZE && kl - s.tZm < SWIEZE;
       ja.classList.toggle("stara", !zywa);
       const imie = (s.imiePostaci && s.imiePostaci(data.postac)) || "Twoja postać";
       podpis.textContent = imie;
       zJaN.textContent = imie;
       rysujLudzi(data.rod, zywa);
-      const poza = data.poziom && data.poziom !== "kutnohorsko";
-      if (poza) pokazStan(imie + " jest poza Kuttenbergiem (" + (ZNAK[data.poziom] || data.poziom) + ") – ta mapa obejmuje tylko region Kuttenbergu. Położenie " + przed(t) + ".");
-      else if (zywa) pokazStan("Na żywo · " + imie + " · położenie " + przed(t) + ".", false, true);
-      else pokazStan("Ostatnio widziana " + przed(t) + " – " + imie + " nie jest teraz w grze albo serwer nie wysyła położenia.");
+      const poza = data.poziom && !KUTT.test(data.poziom);
+      if (poza) pokazStan(imie + " jest poza Kuttenbergiem (" + (ZNAK[String(data.poziom).toLowerCase()] || data.poziom) + ") – ta mapa obejmuje tylko region Kuttenbergu. Położenie " + przed(t, teraz) + ".");
+      else if (zywa) pokazStan("Na żywo · " + imie + " · położenie " + przed(t, teraz) + ".", false, true);
+      else pokazStan("Ostatnio widziana " + przed(t, teraz) + " – " + imie + " nie jest teraz w grze albo serwer nie wysyła położenia.");
       if (pierwsze && s.sledz) s.sk = Math.max(s.sk, 0.5);   // pierwsze położenie – bliżej, żeby było widać okolicę
       if (s.sledz && (nowe || pierwsze)) doPostaci(pierwsze ? 0 : CO - 100, true);
     }

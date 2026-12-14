@@ -57,13 +57,19 @@ a{color:inherit}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--krew-ciemna)}
 .nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:
   linear-gradient(180deg,#5a1010,#3a0a0a);border-bottom:2px solid #9b7536;box-shadow:0 6px 18px rgba(0,0,0,.55)}
-.nav .wew{display:flex;align-items:center;gap:20px;min-height:70px}
+.nav .wew{display:flex;align-items:center;gap:12px;min-height:70px;max-width:1300px}
 .marka{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
 .marka img{width:48px;height:60px;object-fit:cover;object-position:50% 30%;-webkit-mask-image:radial-gradient(ellipse 48% 50% at 50% 50%,#000 70%,transparent 100%);mask-image:radial-gradient(ellipse 48% 50% at 50% 50%,#000 70%,transparent 100%)}
 .marka span{font-family:var(--f-tytul);font-weight:700;font-size:24px;letter-spacing:.02em;background:linear-gradient(180deg,#fff1c4,#d9a94f 60%,#a77a2f);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
 .menu{display:flex;gap:2px;margin-left:auto;list-style:none;padding:0;margin-block:0}
-.menu a{display:block;white-space:nowrap;font-family:var(--f-tytul);font-size:13.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--zloto-jasne);padding:9px 11px;border:1px solid transparent;border-radius:3px;transition:border-color .2s,background .2s}
+.menu a{display:block;white-space:nowrap;font-family:var(--f-tytul);font-size:13.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--zloto-jasne);padding:9px 7px;border:1px solid transparent;border-radius:3px;transition:border-color .2s,background .2s}
 .menu a:hover,.menu a:focus-visible,.menu a.aktywny{border-color:#b38a45;background:rgba(0,0,0,.22);outline:none}
+/* 14.12: wejście na konto (logowanie loginem i hasłem z gry) – zawsze widoczne, także obok przycisku Menu na wąskim ekranie */
+.konto-btn{flex:none;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;font-family:var(--f-tytul);font-size:13.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:#fff1c4;padding:8px 13px;border:1px solid #d9b066;border-radius:3px;background:linear-gradient(180deg,#a52424,#6a1010);box-shadow:0 0 0 1px #2a0606,inset 0 1px 0 rgba(255,230,180,.25);transition:filter .2s,box-shadow .2s}
+.konto-btn:hover,.konto-btn:focus-visible{filter:brightness(1.12);box-shadow:0 0 0 1px #2a0606,0 0 14px rgba(240,200,110,.45);outline:none}
+.konto-btn svg{width:16px;height:16px;flex:none}
+.menu li.konto-waski{display:none}
+.menu li.konto-waski a{color:#fff1c4;font-weight:700}
 .social{display:flex;gap:8px;flex:none}
 .social a{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;border:1px solid #b38a45;color:var(--zloto-jasne);background:rgba(0,0,0,.2);transition:background .2s,box-shadow .2s}
 .social a:hover,.social a:focus-visible{background:rgba(214,173,92,.18);box-shadow:0 0 12px rgba(240,200,110,.4);outline:none}
@@ -355,8 +361,8 @@ footer p{margin:0;max-width:560px}
 .faq-dalej a{color:var(--zloto-jasne)}
 
 /* ---------- responsywność ---------- */
-/* menu w jednej linii potrzebuje ok. 1140 px – węższy ekran: przycisk Menu */
-@media (max-width:1140px){
+/* menu w jednej linii z przyciskiem „Zaloguj się” potrzebuje ok. 1250 px – węższy ekran: przycisk Menu */
+@media (max-width:1260px){
   .menu{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:#3a0a0a;border-bottom:2px solid #9b7536;padding:8px max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px))}
   .menu.otwarte{display:flex}
   .menu a{padding:12px 8px;border-bottom:1px solid rgba(214,173,92,.2);border-radius:0}
@@ -392,8 +398,14 @@ footer p{margin:0;max-width:560px}
   .hs-cta{display:none}
   .cta-mobile{display:flex!important}
 }
+/* 561–640 px: Discord i TikTok w pasku ustępują przyciskowi „Zaloguj się” (są niżej na stronie) */
+@media (max-width:640px){
+  .nav .social{display:none}
+}
 @media (max-width:560px){
   .nav .social{display:none}
+  .nav .konto-btn{display:none}
+  .menu li.konto-waski{display:block}
   .marka span{font-size:20px}
   .cechy ul{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cechy li{border-left:0}
@@ -444,6 +456,7 @@ footer p{margin:0;max-width:560px}
     </a>
     <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
     <ul class="menu" id="menu">
+      <li class="konto-waski"><a href="konto.html" class="js-konto">Zaloguj się</a></li>
       <li><a href="#start" class="aktywny">Strona główna</a></li>
       <li><a href="#o-serwerze">O serwerze</a></li>
       <li><a href="#rozgrywka">Rozgrywka</a></li>
@@ -451,6 +464,7 @@ footer p{margin:0;max-width:560px}
       <li><a href="#swiat">Świat</a></li>
       <li><a href="#jak-dolaczyc">Jak dołączyć</a></li>
     </ul>
+    <a class="konto-btn" id="konto-btn" href="konto.html" title="Logowanie loginem i hasłem z gry"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5z"/></svg><span>Zaloguj się</span></a>
     <div class="social">
       <a class="js-discord" href="#jak-dolaczyc" rel="noopener" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18.2 18.2 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.7.1 18.2a19.8 19.8 0 0 0 6 3l1.3-2.1-2-1 .5-.4a14 14 0 0 0 12.1 0l.5.4-2 1 1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.2-.9-9.8-3.5-13.8zM8 15.4c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg></a>
       <a href="https://www.tiktok.com/@crownsoilrp" target="_blank" rel="noopener" aria-label="TikTok @crownsoilrp" title="TikTok @crownsoilrp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.4 6.4 0 1 0 5.4 6.3V8.6a8.1 8.1 0 0 0 4.7 1.5V6.7a4.7 4.7 0 0 1-4.7-4.7z"/></svg></a>
@@ -949,6 +963,8 @@ document.querySelectorAll(".kafel").forEach(k => k.addEventListener("click", () 
 document.getElementById("zamknij").addEventListener("click", () => okno.close());
 okno.addEventListener("click", e => { if (e.target === okno) okno.close(); });
 
+// Zalogowany na stronie (sesja Supabase w tej przeglądarce) – przycisk prowadzi do „Moje konto”.
+try { if (Object.keys(localStorage).some(k => /^sb-.*-auth-token$/.test(k))) document.querySelectorAll("#konto-btn span, .js-konto").forEach(e => e.textContent = "Moje konto"); } catch {}
 const burger = document.getElementById("burger"), menu = document.getElementById("menu");
 burger.addEventListener("click", () => { const o = menu.classList.toggle("otwarte"); burger.setAttribute("aria-expanded", o); });
 menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => { menu.classList.remove("otwarte"); burger.setAttribute("aria-expanded", false); }));
@@ -1002,7 +1018,7 @@ addEventListener("hashchange", () => { const h = location.hash.slice(1); if (h.s
 
 // Podświetlenie aktywnej pozycji menu
 const sekcje = ["start","o-serwerze","rozgrywka","na-serwerze","swiat","jak-dolaczyc"].map(id => document.getElementById(id));
-const linki = [...menu.querySelectorAll("a")];
+const linki = [...menu.querySelectorAll("a:not(.js-konto)")];   // bez „Zaloguj się” (telefon) – kolejność jak sekcje
 addEventListener("scroll", () => {
   let akt = 0; sekcje.forEach((s,i) => { if (s.getBoundingClientRect().top < 140) akt = i; });
   linki.forEach((l,i) => l.classList.toggle("aktywny", i === akt));

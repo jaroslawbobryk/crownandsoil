@@ -130,18 +130,27 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 /* ---------- Wybierz swoją drogę ---------- */
 .droga{padding-block:56px 0}
-.karty{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px}
-.karta{margin:0;text-align:center}
-.karta .ramka{display:block;border-radius:10px;overflow:hidden;box-shadow:0 10px 22px rgba(60,30,10,.45);transition:transform .25s,box-shadow .25s;background:#2a120c}
-.karta .ramka img{width:100%;aspect-ratio:146/314;object-fit:cover}
-.karta:hover .ramka{transform:translateY(-6px);box-shadow:0 16px 30px rgba(60,30,10,.55),0 0 0 2px var(--zloto)}
-.karta figcaption{font-size:17px;line-height:1.4;margin-top:12px;color:var(--atrament-jasny);font-style:italic}
-.fachy{margin:46px 0 0;padding:26px 28px;border:1px solid rgba(90,63,40,.5);border-radius:6px;background:rgba(255,248,225,.4)}
-.fachy h3{font-family:var(--f-tytul);font-size:20px;letter-spacing:.06em;margin:0 0 6px;color:var(--krew);text-align:center}
-.fachy > p{text-align:center;margin:0 0 18px;font-style:italic;color:var(--atrament-jasny)}
-.fachy dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 26px;margin:0}
-.fachy dt{font-family:var(--f-tytul);font-weight:700;font-size:17px;color:var(--atrament)}
-.fachy dd{margin:2px 0 0;font-size:16.5px;line-height:1.4;color:var(--atrament-jasny)}
+/* 15.12: wszystkie fachy i rzemiosła jako małe karty (portret + nazwa), opis po kliknięciu w oknie (treść z wpisu Księgi) */
+.drogi-wstep{text-align:center;font-style:italic;color:var(--atrament-jasny);max-width:780px;margin:-12px auto 28px;font-size:18px;line-height:1.45}
+.drogi-grupa{margin:0 0 30px}
+.drogi-grupa > h3{display:flex;align-items:center;justify-content:center;gap:16px;font-family:var(--f-tytul);font-size:18px;font-weight:700;letter-spacing:.08em;color:var(--krew);margin:0 0 16px}
+.drogi-grupa > h3::before,.drogi-grupa > h3::after{content:"";flex:1;max-width:260px;height:1px;background:linear-gradient(90deg,transparent,rgba(90,63,40,.6))}
+.drogi-grupa > h3::after{background:linear-gradient(270deg,transparent,rgba(90,63,40,.6))}
+.drogi-siatka{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 16px;list-style:none;margin:0;padding:0}
+.drogi-siatka li{flex:0 0 calc((100% - 7 * 16px) / 8);min-width:0}
+.kf{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent}
+.kf-obraz{position:relative;display:block;aspect-ratio:3/4;border-radius:8px;overflow:hidden;background:#2a120c;box-shadow:0 0 0 2px #b58b43,0 0 0 4px #3a1a08,0 8px 16px rgba(60,30,10,.38);transition:transform .22s,box-shadow .22s}
+.kf-obraz::after{content:"";position:absolute;inset:5px;border:1px solid rgba(240,210,140,.5);border-radius:5px;pointer-events:none}
+.kf-obraz img{display:block;width:100%;height:100%;object-fit:cover}
+.kf-brak{position:absolute;inset:0;background:url(img/herb-maly.jpg) center 42%/46% auto no-repeat,radial-gradient(ellipse at 50% 40%,#5e1a14,#22100b 75%);opacity:.9}
+.kf-nazwa{display:block;margin:12px 4px 0;padding:5px 4px 6px;font-family:var(--f-tytul);font-weight:700;font-size:14.5px;letter-spacing:.03em;line-height:1.15;color:#f6e3b4;background:linear-gradient(180deg,#8e1d1d,#5a0f0f);border:1px solid #c99b4e;border-radius:4px;box-shadow:0 2px 6px rgba(60,30,10,.35);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kf:hover .kf-obraz,.kf:focus-visible .kf-obraz{transform:translateY(-4px);box-shadow:0 0 0 2px #e6c27a,0 0 0 4px #3a1a08,0 12px 22px rgba(60,30,10,.5),0 0 18px rgba(240,200,110,.45)}
+.kf:focus-visible{outline:none}
+.kf:focus-visible .kf-nazwa{border-color:#fff0c2}
+.kf-okno{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:24px;align-items:start}
+.kf-okno .kf-obraz{box-shadow:0 0 0 2px #b58b43,0 0 0 4px #3a1a08,0 8px 18px rgba(60,30,10,.4)}
+.kf-okno .nr{margin:0 0 2px;font-style:italic;color:var(--krew);font-size:17px}
+.kf-okno h3 .stan{font-size:11px;vertical-align:6px}
 .panorama{margin-top:40px;width:100%;height:auto;mix-blend-mode:multiply;opacity:.9}
 .fachy-link{text-align:center;margin:20px 0 0}
 .fachy-link a,.wiecej a{font-family:var(--f-tytul);font-size:15px;font-weight:600;letter-spacing:.04em;color:var(--krew);text-decoration:none;border-bottom:1px solid rgba(122,23,23,.45);padding-bottom:2px}
@@ -370,8 +379,7 @@ footer p{margin:0;max-width:560px}
 @media (max-width:1020px){
   .cechy ul{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}
   .cechy li:nth-child(4){border-left:0}
-  .karty{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .fachy dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .drogi-siatka li{flex-basis:calc((100% - 3 * 16px) / 4)}
   .sceny{grid-template-columns:repeat(2,minmax(0,1fr))}
   .kroki{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}
   .rady{grid-template-columns:minmax(0,1fr)}
@@ -409,10 +417,12 @@ footer p{margin:0;max-width:560px}
   .cechy ul{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cechy li{border-left:0}
   .cechy li:last-child{grid-column:1/-1}
-  .karty{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-  .karta:last-child{grid-column:1/-1;width:calc(50% - 7px);justify-self:center}
-  .fachy{padding:20px 16px}
-  .fachy dl{grid-template-columns:1fr}
+  .drogi-siatka{gap:16px 12px}
+  .drogi-siatka li{flex-basis:calc((100% - 2 * 12px) / 3)}
+  .kf-nazwa{font-size:13px;margin-top:10px;padding:4px 3px 5px}
+  .drogi-wstep{font-size:17px}
+  .kf-okno{grid-template-columns:minmax(0,1fr);gap:16px}
+  .kf-okno .kf-obraz{width:min(200px,60%);margin:0 auto}
   .sceny{grid-template-columns:1fr}
   .kroki{grid-template-columns:1fr}
   .zwoj{padding:24px 20px}
@@ -541,29 +551,38 @@ footer p{margin:0;max-width:560px}
   <section class="pergamin droga" id="rozgrywka">
     <div class="wew">
       <div class="naglowek"><h2>Wybierz swoją drogę</h2></div>
-      <div class="karty">
-        <figure class="karta"><span class="ramka"><img src="img/fach0.jpg" alt="Górnik z kilofem" loading="lazy"></span><figcaption>Kopie rudę i kamień w kopalniach pod okiem magazyniera.</figcaption></figure>
-        <figure class="karta"><span class="ramka"><img src="img/fach1.jpg" alt="Kowal przy kowadle" loading="lazy"></span><figcaption>Kuje narzędzia i broń. Lepszy kowal to wyższa jakość wyrobu.</figcaption></figure>
-        <figure class="karta"><span class="ramka"><img src="img/fach2.jpg" alt="Kupiec z sakiewką" loading="lazy"></span><figcaption>Handluje w domu aukcyjnym, prowadzi stragan i konwoje.</figcaption></figure>
-        <figure class="karta"><span class="ramka"><img src="img/fach3.jpg" alt="Rycerz w zbroi" loading="lazy"></span><figcaption>Służy panu i straży, pilnuje prawa i odpiera najazdy.</figcaption></figure>
-        <figure class="karta"><span class="ramka"><img src="img/fach4.jpg" alt="Chłop z widłami" loading="lazy"></span><figcaption>Uprawia pola, strzyże owce i żywi całe miasto.</figcaption></figure>
+      <p class="drogi-wstep">12 fachów i 8 rzemiosł. Każda postać ma dwa fachy do 100. poziomu, jedno rzemiosło główne i jedno pomocnicze. Wybierasz je u pisarza w mieście. Kliknij kartę, żeby przeczytać, co robi.</p>
+      <div class="drogi-grupa">
+        <h3>Fachy</h3>
+        <ul class="drogi-siatka">
+          <li><button class="kf" type="button" data-wpis="Drwal" data-grupa="Las i kopalnia" data-r="r-fachy"><span class="kf-obraz"><span class="kf-brak" aria-hidden="true"></span></span><span class="kf-nazwa">Drwal</span></button></li>
+          <li><button class="kf" type="button" data-wpis="Górnik" data-grupa="Las i kopalnia" data-r="r-fachy"><span class="kf-obraz"><img src="img/drogi/gornik.jpg" alt="" loading="lazy"></span><span class="kf-nazwa">Górnik</span></button></li>
+          <li><button class="kf" type="button" data-wpis="Myśliwy" data-grupa="Łowy i zbieractwo" data-r="r-fachy"><span class="kf-obraz"><span class="kf-brak" aria-hidden="true"></span></span><span class="kf-nazwa">Myśliwy</span></button></li>
+          <li><button class="kf" type="button" data-wpis="Zielarz" data-grupa="Łowy i zbieractwo" data-r="r-fachy"><span class="kf-obraz"><span class="kf-brak" aria-hidden="true"></span></span><span class="kf-nazwa">Zielarz</span></button></li>
+          <li><button class="kf" type="button" data-wpis="Rybak" data-grupa="Łowy i zbieractwo" data-r="r-fachy"><span class="kf-obraz"><span class="kf-brak" aria-hidden="true"></span></span><span class="kf-nazwa">Rybak</span></button></li>
+          <li><button class="kf" type="button" data-wpis="Rolnik" data-grupa="Wieś" data-r="r-fachy"><span class="kf-obraz"><img src="img/drogi/rolnik.jpg" alt="" loading="lazy"></span><span class="kf-nazwa">Rolnik</span></button></li>
+          <li><button class="kf" type="button" data-wpis="Młynarz" data-grupa="Wieś" data-r="r-fachy"><span class="kf-obraz"><span class="kf-brak" aria-hidden="true"></span></span><span class="kf-nazwa">Młynarz</span></button></li>
+          <li><button class="kf" type="button" data-wpis="Hodowca" data-grupa="Wieś" data-r="r-fachy"><span class="kf-obraz"><span class="kf-brak" aria-hidden="true"></span></span><span class="kf-nazwa">Hodowca</span></button></li>
+          <li><button class="kf" type="button" data-wpis="Goniec" data-grupa="Droga i handel" data-r="r-fachy"><span class="kf-obraz"><span class="kf-brak" aria-hidden="true"></span></span><span class="kf-nazwa">Goniec</span></button></li>
+          <li><button class="kf" type="button" data-wpis="Woźnica" data-grupa="Droga i handel" data-r="r-fachy"><span class="kf-obraz"><span class="kf-brak" aria-hidden="true"></span></span><span class="kf-nazwa">Woźnica</span></button></li>
+          <li><button class="kf" type="button" data-wpis="Kupiec" data-grupa="Droga i handel" data-r="r-fachy"><span class="kf-obraz"><img src="img/drogi/kupiec.jpg" alt="" loading="lazy"></span><span class="kf-nazwa">Kupiec</span></button></li>
+          <li><button class="kf" type="button" data-wpis="Karczmarz" data-grupa="Karczma" data-r="r-fachy"><span class="kf-obraz"><span class="kf-brak" aria-hidden="true"></span></span><span class="kf-nazwa">Karczmarz</span></button></li>
+        </ul>
       </div>
-
-      <div class="fachy">
-        <h3>Fachy i rzemiosła</h3>
-        <p>12 fachów i 8 rzemiosł. Każda postać ma dwa fachy do 100. poziomu, jedno rzemiosło główne i jedno pomocnicze. Wybierasz je u pisarza w mieście.</p>
-        <dl>
-          <div><dt>Las i kopalnia</dt><dd>Drwal, górnik</dd></div>
-          <div><dt>Łowy i zbieractwo</dt><dd>Myśliwy, zielarz, rybak</dd></div>
-          <div><dt>Wieś</dt><dd>Rolnik, młynarz, hodowca</dd></div>
-          <div><dt>Droga i handel</dt><dd>Goniec, woźnica, kupiec</dd></div>
-          <div><dt>Karczma</dt><dd>Karczmarz, który też gotuje</dd></div>
-          <div><dt>Kuźnia i kruszec</dt><dd>Kowalstwo, płatnerstwo, złotnictwo</dd></div>
-          <div><dt>Drewno i sukno</dt><dd>Stolarstwo, łuczarstwo, krawiectwo</dd></div>
-          <div><dt>Trunki i mikstury</dt><dd>Piwowarstwo, alchemia</dd></div>
-        </dl>
-        <p class="fachy-link"><a href="#r-fachy">Co robi każdy fach</a></p>
+      <div class="drogi-grupa">
+        <h3>Rzemiosła</h3>
+        <ul class="drogi-siatka">
+          <li><button class="kf" type="button" data-wpis="Kowalstwo" data-grupa="Kuźnia i kruszec" data-r="r-rzemiosla"><span class="kf-obraz"><img src="img/drogi/kowal.jpg" alt="" loading="lazy"></span><span class="kf-nazwa">Kowal</span></button></li>
+          <li><button class="kf" type="button" data-wpis="Płatnerstwo" data-grupa="Kuźnia i kruszec" data-r="r-rzemiosla"><span class="kf-obraz"><span class="kf-brak" aria-hidden="true"></span></span><span class="kf-nazwa">Płatnerz</span></button></li>
+          <li><button class="kf" type="button" data-wpis="Złotnictwo" data-grupa="Kuźnia i kruszec" data-r="r-rzemiosla"><span class="kf-obraz"><span class="kf-brak" aria-hidden="true"></span></span><span class="kf-nazwa">Złotnik</span></button></li>
+          <li><button class="kf" type="button" data-wpis="Łuczarstwo" data-grupa="Drewno i sukno" data-r="r-rzemiosla"><span class="kf-obraz"><span class="kf-brak" aria-hidden="true"></span></span><span class="kf-nazwa">Łuczarz</span></button></li>
+          <li><button class="kf" type="button" data-wpis="Stolarstwo" data-grupa="Drewno i sukno" data-r="r-rzemiosla"><span class="kf-obraz"><span class="kf-brak" aria-hidden="true"></span></span><span class="kf-nazwa">Stolarz</span></button></li>
+          <li><button class="kf" type="button" data-wpis="Krawiectwo" data-grupa="Drewno i sukno" data-r="r-rzemiosla"><span class="kf-obraz"><span class="kf-brak" aria-hidden="true"></span></span><span class="kf-nazwa">Krawiec</span></button></li>
+          <li><button class="kf" type="button" data-wpis="Piwowarstwo" data-grupa="Trunki i mikstury" data-r="r-rzemiosla"><span class="kf-obraz"><span class="kf-brak" aria-hidden="true"></span></span><span class="kf-nazwa">Piwowar</span></button></li>
+          <li><button class="kf" type="button" data-wpis="Alchemia" data-grupa="Trunki i mikstury" data-r="r-rzemiosla"><span class="kf-obraz"><span class="kf-brak" aria-hidden="true"></span></span><span class="kf-nazwa">Alchemik</span></button></li>
+        </ul>
       </div>
+      <p class="fachy-link"><a href="#r-fachy">Wszystkie fachy w Księdze</a></p>
     </div>
     <img class="panorama" src="img/panorama.jpg" alt="" loading="lazy">
   </section>
@@ -968,6 +987,24 @@ const okno = document.getElementById("okno"), tresc = document.getElementById("o
 document.querySelectorAll(".kafel").forEach(k => k.addEventListener("click", () => {
   const r = R[k.dataset.r];
   tresc.innerHTML = `<h3 id="okno-tytul">${r.t}</h3><p class="motto">${r.m}</p>${r.h}`;
+  okno.showModal();
+}));
+// Karty fachów (15.12): okno z portretem i opisem z wpisu Księgi („Co jest na serwerze”), bez powtarzania tekstu
+document.querySelectorAll(".kf").forEach(k => k.addEventListener("click", () => {
+  const nazwa = k.querySelector(".kf-nazwa").textContent;
+  const wpis = [...document.querySelectorAll(".rozdzial .wpis")].find(w => { const h = w.querySelector("h5"); return h && h.firstChild && h.firstChild.textContent.trim() === k.dataset.wpis; });
+  const rzem = k.dataset.r === "r-rzemiosla";
+  const o = document.createElement("div"); o.className = "kf-okno";
+  o.append(k.querySelector(".kf-obraz").cloneNode(true));
+  const t = document.createElement("div");
+  const nr = document.createElement("p"); nr.className = "nr"; nr.textContent = (rzem ? "Rzemiosło" : "Fach") + " · " + k.dataset.grupa;
+  const h = document.createElement("h3"); h.id = "okno-tytul"; h.textContent = nazwa;
+  const st = wpis && wpis.querySelector("h5 .stan:not(.jest)"); if (st) h.append(st.cloneNode(true));   // „działa” bez znaczka
+  const op = document.createElement("p"); op.textContent = wpis ? wpis.querySelector("p").textContent : "";
+  const w = document.createElement("p"); w.className = "wiecej";
+  const a = document.createElement("a"); a.href = "#" + k.dataset.r; a.textContent = rzem ? "Wszystkie rzemiosła w Księdze" : "Wszystkie fachy w Księdze";
+  w.append(a); t.append(nr, h, op, w); o.append(t);
+  tresc.replaceChildren(o);
   okno.showModal();
 }));
 document.getElementById("zamknij").addEventListener("click", () => okno.close());

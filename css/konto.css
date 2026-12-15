@@ -311,6 +311,27 @@ input:focus-visible{outline:2px solid #9c2020;outline-offset:1px}
 .ks-kron:last-child{border-bottom:0}
 .ks-kron small{font-family:var(--f-tytul);font-size:13px;color:var(--krew)}
 .ks-kron p{margin:2px 0 0}
+/* kalendarz królestwa (15.12): najbliższe wydarzenie, pasek tygodnia, wpisy */
+.kal-najb{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;padding:14px 18px;border:1px solid #b8955a;border-radius:8px;background:linear-gradient(180deg,rgba(255,248,225,.7),rgba(216,192,145,.45));box-shadow:inset 0 0 18px rgba(150,110,60,.2)}
+.kal-najb.trwa{border-color:var(--krew);background:linear-gradient(180deg,rgba(122,23,23,.1),rgba(122,23,23,.04))}
+.kal-znak{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,#9c2020,#4a0d0b);color:var(--zloto-jasne);box-shadow:0 0 0 2px #c99b4e,0 3px 8px rgba(60,30,10,.35)}
+.kal-znak svg{width:30px;height:30px}
+.kal-najb small{display:block;font-family:var(--f-tytul);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--krew);font-weight:700}
+.kal-najb b{display:block;font-family:var(--f-tytul);font-size:clamp(20px,2.4vw,25px);line-height:1.15;overflow-wrap:anywhere}
+.kal-kiedy{display:block;font-weight:700;font-size:18px;color:var(--atrament-jasny)}
+.kal-najb q{display:block;margin-top:4px;font-style:italic;font-size:17.5px;color:var(--atrament-jasny);quotes:"„" "”"}
+.kal-tydz{list-style:none;margin:0 0 6px;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.kal-tydz li{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;padding:7px 2px 8px;border:1px solid rgba(160,122,60,.45);border-radius:6px;background:rgba(255,248,225,.35);text-align:center}
+.kal-tydz small{font-family:var(--f-tytul);font-size:12px;letter-spacing:.06em;color:var(--atrament-jasny);font-weight:700}
+.kal-tydz b{font-family:var(--f-tytul);font-size:20px;line-height:1.1}
+.kal-zn{display:flex;gap:2px;justify-content:center;min-height:20px;color:var(--krew)}
+.kal-zn svg{width:20px;height:20px}
+.kal-tydz li.ma{border-color:#a07a3c;background:rgba(255,248,225,.7)}
+.kal-tydz li.dzis{border:2px solid var(--krew);background:rgba(122,23,23,.08);padding:6px 1px 7px}
+.kal-tydz li.dzis small{color:var(--krew)}
+.kal-tydz li.bylo{opacity:.55}
+.wiersze small.s2{font-style:italic}
+.wiersze li.bylo{opacity:.6}
 .strona .pole{display:block;margin:10px 0 14px;font-weight:700;font-size:17px}
 .strona .pole span{display:block}
 .strona .pole input{display:block;width:100%;max-width:420px;margin-top:4px;font-size:18px;padding:8px 10px;border:1px solid #a07a3c;border-radius:4px;background:#f8eed8;color:var(--atrament)}
@@ -513,6 +534,14 @@ input:focus-visible{outline:2px solid #9c2020;outline-offset:1px}
 .mapa-stan.zywe::before{content:"";display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:50%;background:#6b8f3a;box-shadow:0 0 6px #9fd35a;vertical-align:1px}
 .mapa-stan.blad{color:#8c1c16}
 @media (max-width:560px){
+  .kal-najb{gap:12px;padding:12px 14px}
+  .kal-znak{width:44px;height:44px}
+  .kal-znak svg{width:24px;height:24px}
+  .kal-tydz{gap:3px}
+  .kal-tydz small{font-size:10.5px;letter-spacing:0}
+  .kal-tydz b{font-size:16px}
+  .kal-zn svg{width:15px;height:15px}
+  .kal-zn{min-height:15px;gap:1px}
   .mapa-okno{aspect-ratio:4/5}
   .mapa-ramka{overflow:visible;border-radius:6px 6px 0 0}
   .mapa-przyciski{position:static;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:6px;padding:8px 6px;background:#1d110b;border-top:1px solid #6b4c25}

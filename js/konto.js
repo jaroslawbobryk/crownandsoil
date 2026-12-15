@@ -229,6 +229,7 @@ const SVG = {
   pioro: '<path d="M20 4c-8 0-14 6-15 15l3-3c5 0 9-4 12-12zM5 19l7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
   kolo: '<circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" stroke="currentColor" stroke-width="2"/>',
   oko: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/>',
+  kal: '<rect x="3" y="5" width="18" height="16" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h3M14 14h3M7 17h3" fill="none" stroke="currentColor" stroke-width="2"/>',
   mapa: '<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" fill="none" stroke="currentColor" stroke-width="2"/>',
 };
 const svg = (n) => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"); s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true"); s.innerHTML = SVG[n] || ""; return s; };
@@ -265,9 +266,9 @@ function liczby(pary) {
 function wiersze(lista) {
   const ul = el("ul", "wiersze");
   for (const r of lista) {
-    const li = el("li", r.o ? "ostrz" : null);
-    const ik = el("span", "ik"); ik.append(svg(r.i || "zwoj"));
-    const op = el("span"); op.append(el("b", null, r.t)); if (r.s) op.append(el("small", null, r.s)); if (r.pasek !== undefined) op.append(pasek(r.pasek, r.pcz));
+    const li = el("li", [r.o ? "ostrz" : "", r.cl || ""].join(" ").trim() || null);
+    const ik = el("span", "ik"); ik.append(r.znak || svg(r.i || "zwoj"));
+    const op = el("span"); op.append(el("b", null, r.t)); if (r.s) op.append(el("small", null, r.s)); if (r.s2) op.append(el("small", "s2", r.s2)); if (r.pasek !== undefined) op.append(pasek(r.pasek, r.pcz));
     const p = el("span", "p " + (r.k || "")); if (r.p instanceof Node) p.append(r.p); else if (r.p) p.textContent = r.p;
     li.append(ik, op, p);
     ul.append(li);
@@ -342,6 +343,7 @@ const ZAKL = [
   ["rod", "Mój ród", "tarcza"],
   ["prawo", "Prawo", "waga"],
   ["Królestwo"],
+  ["kalendarz", "Kalendarz", "kal"],
   ["krolestwo", "Włości i rody", "korona"],
   ["ceny", "Ceny aukcji", "targ"],
   ["kronika", "Kronika", "pioro"],
@@ -404,7 +406,115 @@ function pokazStrone(przewin) {
   if (przewin && window.scrollY > 300) s.scrollIntoView({ block: "start" });
 }
 window.addEventListener("hashchange", () => { if (!$("moje").hidden) pokazStrone(true); });
+setInterval(() => { if (!$("moje").hidden && zaklAkt() === "kalendarz") pokazStrone(false); }, 60000);   // „za 5 min”, „trwa” – co minutę
 $("ks-postac").addEventListener("change", (e) => { K.akt = Number(e.target.value) || 0; pokazStrone(false); });
+
+// ---------- kalendarz królestwa (15.12; Jarosław 13:32 „Tutaj nie mamy kalendarza” – zrzut Moje konto) ----------
+// Te same wydarzenia co w grze (Panel → Kalendarz, /kalendarz, Obwieszczenia) i na stronie głównej. Dane: swiat.dane.kalendarz
+// (serwer, blok KLW: { w:[{t,d,data,g,k,i,m,o}], tz:"Europe/Warsaw" }); bez nich – stały tydzień, ten sam co KALENDARZ w index.html.
+// Godziny i „dziś” w czasie polskim, dni także po dawnemu (święta stałe – jak w Obwieszczeniach w grze).
+const KAL = (() => {
+  const ZAPAS = [
+    { d: 3, g: "20:00", k: 60, i: "miecz", t: "Turniej przy kukle", m: "Miskovice", o: "Kto zada najwięcej ciosów w 30 sekund. Nagrody ogłasza ekipa." },
+    { d: 6, g: "18:00", k: 180, i: "waga", t: "Jarmark", m: "Targ w Miskovicach", o: "Stragany graczy, dom aukcyjny i handel z wozów. Przywieź towar z innych miast." },
+    { d: 0, g: "20:00", k: 60, i: "tarcza", t: "Obrona przed najazdem", m: "Miasto podajemy w grze", o: "Zbójcy ruszają na jedno z miast. Ostrzeżenie przyjdzie 10, 5 i 1 minutę przed atakiem." },
+  ];
+  const DNI = ["Niedziela", "Poniedziałek", "Wtorek", "Środa", "Czwartek", "Piątek", "Sobota"];
+  const DNI_KR = ["Nd", "Pn", "Wt", "Śr", "Cz", "Pt", "Sb"];
+  const DNI_W = ["w niedzielę", "w poniedziałek", "we wtorek", "w środę", "w czwartek", "w piątek", "w sobotę"];
+  const MIES = ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września", "października", "listopada", "grudnia"];
+  // święta stałe ok. 1400 – [dopełniacz, miejscownik] (ta sama tabela co ui/tablica/obwieszczenia.js w grze)
+  const SW = {
+    "01-01": ["Nowego Roku", "Nowym Roku"], "01-06": ["Trzech Króli", "Trzech Królach"], "01-21": ["św. Agnieszki", "św. Agnieszce"],
+    "01-25": ["Nawrócenia św. Pawła", "Nawróceniu św. Pawła"], "02-02": ["Matki Boskiej Gromnicznej", "Matce Boskiej Gromnicznej"],
+    "02-05": ["św. Agaty", "św. Agacie"], "03-12": ["św. Grzegorza", "św. Grzegorzu"], "03-25": ["Zwiastowania Pańskiego", "Zwiastowaniu Pańskim"],
+    "04-23": ["św. Wojciecha", "św. Wojciechu"], "04-25": ["św. Marka", "św. Marku"], "05-01": ["świętych Filipa i Jakuba", "świętych Filipie i Jakubie"],
+    "05-04": ["św. Floriana", "św. Florianie"], "05-08": ["św. Stanisława", "św. Stanisławie"], "06-15": ["św. Wita", "św. Wicie"],
+    "06-24": ["św. Jana Chrzciciela", "św. Janie Chrzcicielu"], "06-29": ["świętych Piotra i Pawła", "świętych Piotrze i Pawle"],
+    "07-04": ["św. Prokopa", "św. Prokopie"], "07-22": ["św. Marii Magdaleny", "św. Marii Magdalenie"], "07-25": ["św. Jakuba", "św. Jakubie"],
+    "07-26": ["św. Anny", "św. Annie"], "08-10": ["św. Wawrzyńca", "św. Wawrzyńcu"], "08-15": ["Wniebowzięcia Panny Maryi", "Wniebowzięciu Panny Maryi"],
+    "08-24": ["św. Bartłomieja", "św. Bartłomieju"], "09-01": ["św. Idziego", "św. Idzim"], "09-08": ["Narodzenia Panny Maryi", "Narodzeniu Panny Maryi"],
+    "09-16": ["św. Ludmiły", "św. Ludmile"], "09-21": ["św. Mateusza", "św. Mateuszu"], "09-28": ["św. Wacława", "św. Wacławie"],
+    "09-29": ["św. Michała", "św. Michale"], "10-15": ["św. Jadwigi", "św. Jadwidze"], "10-18": ["św. Łukasza", "św. Łukaszu"],
+    "10-28": ["świętych Szymona i Judy", "świętych Szymonie i Judzie"], "11-01": ["Wszystkich Świętych", "Wszystkich Świętych"],
+    "11-02": ["Zaduszek", "Zaduszkach"], "11-11": ["św. Marcina", "św. Marcinie"], "11-19": ["św. Elżbiety", "św. Elżbiecie"],
+    "11-25": ["św. Katarzyny", "św. Katarzynie"], "11-30": ["św. Andrzeja", "św. Andrzeju"], "12-04": ["św. Barbary", "św. Barbarze"],
+    "12-06": ["św. Mikołaja", "św. Mikołaju"], "12-08": ["Poczęcia Panny Maryi", "Poczęciu Panny Maryi"], "12-13": ["św. Łucji", "św. Łucji"],
+    "12-21": ["św. Tomasza", "św. Tomaszu"], "12-25": ["Bożego Narodzenia", "Bożym Narodzeniu"], "12-26": ["św. Szczepana", "św. Szczepanie"],
+    "12-27": ["św. Jana Ewangelisty", "św. Janie Ewangeliście"], "12-28": ["Młodzianków", "Młodziankach"],
+  };
+  // znaki wydarzeń (viewBox 32 – te same co na stronie głównej i w grze)
+  const ZNAKI = {
+    woz: '<path d="M3 11h17v7H3z"/><path d="M20 14l8-4"/><circle cx="8" cy="22" r="4"/><circle cx="17" cy="22" r="4"/><path d="M8 20v4M6 22h4M17 20v4M15 22h4"/>',
+    miecz: '<path d="M26 4l-1 5L12 22l-3-3L22 6z"/><path d="M7 16l9 9"/><path d="M10 22l-5 5"/><circle cx="4.5" cy="27.5" r="1.6"/>',
+    kufel: '<path d="M8 11h12v15a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2z"/><path d="M20 14h3a3 3 0 0 1 3 3v3a3 3 0 0 1-3 3h-3"/><path d="M7 11c-1-4 3-6 5-4 1-3 6-3 7 0 3-1 4 2 2 4"/><path d="M12 15v9M16 15v9"/>',
+    waga: '<path d="M16 5v21M10 27h12M6 9h20"/><path d="M6 9l-4 8h8zM26 9l-4 8h8z"/><path d="M2 17a4 2 0 0 0 8 0M22 17a4 2 0 0 0 8 0"/>',
+    tarcza: '<path d="M16 3l11 4v8c0 7.5-4.8 11.6-11 14-6.2-2.4-11-6.5-11-14V7z"/><path d="M16 8v16M10 14h12"/>',
+    korona: '<path d="M5 24 3 10l7 6 6-10 6 10 7-6-2 14z"/><path d="M5 28h22"/><circle cx="16" cy="4.5" r="1.5"/>',
+    krzyz: '<path d="M16 3v23M9 10h14"/><path d="M11 29h10"/>',
+    luk: '<path d="M9 3c9 4 13 9 13 13s-4 9-13 13"/><path d="M9 3v26"/><path d="M4 16h24M24 13l4 3-4 3"/>',
+  };
+  const znak = (i) => {
+    const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    s.setAttribute("viewBox", "0 0 32 32"); s.setAttribute("aria-hidden", "true"); s.setAttribute("fill", "none"); s.setAttribute("stroke", "currentColor");
+    s.setAttribute("stroke-width", "2"); s.setAttribute("stroke-linecap", "round"); s.setAttribute("stroke-linejoin", "round");
+    s.innerHTML = ZNAKI[i] || ZNAKI.tarcza;
+    return s;
+  };
+  const GODZ = /^([01]?\d|2[0-3]):[0-5]\d$/;
+  const minuty = (g) => { const [h, m] = String(g).split(":").map(Number); return h * 60 + (m || 0); };
+  const doGodz = (n) => { n = ((n % 1440) + 1440) % 1440; return Math.floor(n / 60) + ":" + String(n % 60).padStart(2, "0"); };
+  const dzienNr = (t) => { const x = /^(\d{4})-(\d{2})-(\d{2})$/.exec(t || ""); return x ? Math.round(Date.UTC(+x[1], +x[2] - 1, +x[3]) / 864e5) : null; };
+  const dataD = (n) => new Date(n * 864e5);
+  const slownie = (n) => { const d = dataD(n); return d.getUTCDate() + " " + MIES[d.getUTCMonth()]; };
+  const md = (n) => { const d = dataD(n); return String(d.getUTCMonth() + 1).padStart(2, "0") + "-" + String(d.getUTCDate()).padStart(2, "0"); };
+  // dzień po dawnemu: „w dzień św. Łucji”, „w wigilię św. Tomasza”, „w sobotę po św. Łucji” (do 6 dni po święcie); poza tym – nic
+  function poDawnemu(n) {
+    if (n === null) return "";
+    if (SW[md(n)]) return "w dzień " + SW[md(n)][0];
+    if (SW[md(n + 1)]) return "w wigilię " + SW[md(n + 1)][0];
+    for (let k = 1; k <= 6; k++) { const w = SW[md(n - k)]; if (w) return DNI_W[dataD(n).getUTCDay()] + " po " + w[1]; }
+    return "";
+  }
+  // teraz w czasie polskim; podgląd może podać window.KAL_TERAZ = { d, g, data }
+  function teraz() {
+    if (window.KAL_TERAZ) return { d: window.KAL_TERAZ.d, min: minuty(window.KAL_TERAZ.g), dz: dzienNr(window.KAL_TERAZ.data) };
+    const c = {};
+    new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Warsaw", weekday: "short", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+      .formatToParts(new Date()).forEach((p) => { c[p.type] = p.value; });
+    return { d: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(c.weekday), min: Number(c.hour) % 24 * 60 + Number(c.minute), dz: dzienNr(c.year + "-" + c.month + "-" + c.day) };
+  }
+  // wydarzenia: z gry (gdy serwer przysłał kalendarz – także pusty), inaczej stały tydzień; złe wpisy pomijane
+  function wydarzenia(sw) {
+    const k = sw && sw.kalendarz;
+    const z = k && k.w ? (Array.isArray(k.w) ? k.w : Object.values(k.w)) : null;
+    const L = (z || ZAPAS).filter((e) => e && e.t && GODZ.test(e.g || "") && (dzienNr(e.data) !== null || (Number.isInteger(e.d) && e.d >= 0 && e.d <= 6)))
+      .map((e) => ({ t: String(e.t), d: dzienNr(e.data) !== null ? null : e.d, dz: dzienNr(e.data), g: e.g, k: Math.max(1, Number(e.k) || 60), i: e.i, m: e.m || "", o: e.o || "" }));
+    return { L, zGry: !!z };
+  }
+  // jeden wpis na konkretny dzień (nr dnia): start i koniec w minutach od „teraz”
+  function wpisy(W, n, od, ile) {
+    const o = [];
+    for (let dz = od; dz < od + ile; dz++) {
+      const wd = dataD(dz).getUTCDay();
+      for (const e of W) {
+        if (e.dz !== null ? e.dz !== dz : e.d !== wd) continue;
+        const start = (dz - n.dz) * 1440 + minuty(e.g) - n.min;
+        o.push({ e, dz, wd, start, kon: start + e.k, trwa: start <= 0 && start + e.k > 0, bylo: start + e.k <= 0 });
+      }
+    }
+    return o.sort((a, b) => a.start - b.start);
+  }
+  function kiedyTxt(x) {
+    if (x.trwa) return "trwa do " + doGodz(minuty(x.e.g) + x.e.k);
+    if (x.bylo) return "minęło";
+    if (x.start < 60) return "za " + x.start + " min";
+    const r = x.dz - teraz().dz;
+    return r === 0 ? "dziś o " + x.e.g : r === 1 ? "jutro o " + x.e.g : r <= 6 ? DNI_W[x.wd] + " o " + x.e.g : slownie(x.dz) + " o " + x.e.g;
+  }
+  const dzienMies = (n) => dataD(n).getUTCDate();
+  return { DNI, DNI_KR, DNI_W, znak, minuty, doGodz, slownie, dzienMies, poDawnemu, teraz, wydarzenia, wpisy, kiedyTxt };
+})();
 
 // ---------- strony ----------
 const tresc = (s) => { const d = el("div", "tresc"); s.append(d); return d; };
@@ -694,6 +804,58 @@ const STRONY = {
       imiePostaci: (id) => { const w = K.wiersze.find((x) => Number((x.karta || {}).id ?? x.id) === Number(id)); return w ? imie(w.karta) : null; },
       rodPostaci: (id) => { const w = K.wiersze.find((x) => Number((x.karta || {}).id ?? x.id) === Number(id)); return (w && w.karta && w.karta.rod) || null; },
     });
+  },
+
+  kalendarz(s) {
+    const { L, zGry } = KAL.wydarzenia(K.swiat), n = KAL.teraz();
+    s.append(glowa("Królestwo", "Kalendarz", "Wydarzenia królestwa – te same, co w grze pod /kalendarz i w „Obwieszczeniach”. Godziny podajemy w czasie polskim.",
+      zGry ? "z gry" + (K.swiatT ? " · stan z " + dataPl(K.swiatT) : "") : "stały tydzień – gra jeszcze nie przysłała kalendarza"));
+    const t = tresc(s);
+    if (n.dz === null) { t.append(pusto("Nie da się teraz ustalić daty. Odśwież stronę.")); return; }
+    const pon = n.dz - (n.d + 6) % 7;
+    const tydz = KAL.wpisy(L, n, pon, 7);
+    const dalej = KAL.wpisy(L, n, n.dz, 32).filter((x) => !x.bylo);
+    const duza = (x) => x.charAt(0).toUpperCase() + x.slice(1);
+    // najbliższe albo trwające – obwieszczenie po dawnemu, godzina prawdziwa
+    const nb = dalej[0];
+    if (nb) {
+      const b = el("div", "kal-najb" + (nb.trwa ? " trwa" : ""));
+      const ik = el("span", "kal-znak"); ik.append(KAL.znak(nb.e.i));
+      const o = el("div");
+      o.append(el("small", null, nb.trwa ? "Trwa teraz" : "Najbliższe"), el("b", null, nb.e.t), el("span", "kal-kiedy", [nb.e.m, KAL.kiedyTxt(nb)].filter(Boolean).join(" · ")));
+      o.append(el("q", null, duza(KAL.poDawnemu(nb.dz) || KAL.DNI_W[nb.wd]) + ", dnia " + KAL.slownie(nb.dz) +
+        (nb.trwa ? ", od godziny " + nb.e.g + " do " + KAL.doGodz(KAL.minuty(nb.e.g) + nb.e.k) + "." : ", o godzinie " + nb.e.g + ".")));
+      b.append(ik, o);
+      t.append(b);
+    } else t.append(pusto(zGry ? "Na najbliższy miesiąc nic nie zapisano. Wydarzenia wpisuje ekipa w grze." : "Brak wydarzeń."));
+    // ten tydzień: pasek pn–nd i wpisy po kolei
+    t.append(h2("Ten tydzień"));
+    const pas = el("ol", "kal-tydz");
+    for (let i = 0; i < 7; i++) {
+      const dz = pon + i, w = tydz.filter((x) => x.dz === dz);
+      const li = el("li", [dz === n.dz ? "dzis" : dz < n.dz ? "bylo" : "", w.length ? "ma" : ""].join(" ").trim() || null);
+      li.title = KAL.DNI[(i + 1) % 7] + ", " + KAL.slownie(dz) + (w.length ? ": " + w.map((x) => x.e.g + " " + x.e.t).join(", ") : " – dzień pracy");
+      li.append(el("small", null, KAL.DNI_KR[(i + 1) % 7]), el("b", null, String(KAL.dzienMies(dz))));
+      const zn = el("span", "kal-zn");
+      for (const x of w.slice(0, 2)) zn.append(KAL.znak(x.e.i));
+      li.append(zn);
+      pas.append(li);
+    }
+    t.append(pas);
+    t.append(tydz.length ? wiersze(tydz.map((x) => {
+      const pd = KAL.poDawnemu(x.dz);
+      return {
+        znak: KAL.znak(x.e.i), t: x.e.t, o: x.trwa, cl: x.bylo ? "bylo" : null,
+        s: [KAL.DNI[x.wd] + ", " + KAL.slownie(x.dz) + (pd ? " (" + pd + ")" : ""), x.e.g + "–" + KAL.doGodz(KAL.minuty(x.e.g) + x.e.k), x.e.m, x.e.dz !== null ? "tylko tego dnia" : ""].filter(Boolean).join(" · "),
+        s2: x.e.o, p: KAL.kiedyTxt(x), k: x.trwa ? "plus" : "",
+      };
+    })) : pusto("W tym tygodniu nic nie zapisano – dni pracy: handel, rzemiosło i sprawy u pisarza."));
+    // dalej: jednorazowe po tym tygodniu (do miesiąca)
+    const poza = dalej.filter((x) => x.e.dz !== null && x.dz > pon + 6).slice(0, 6);
+    if (poza.length) t.append(h2("Dalej w kalendarzu"), wiersze(poza.map((x) => ({
+      znak: KAL.znak(x.e.i), t: x.e.t, s: [KAL.DNI[x.wd] + ", " + KAL.slownie(x.dz), x.e.g, x.e.m].filter(Boolean).join(" · "), s2: x.e.o, p: KAL.kiedyTxt(x),
+    }))));
+    t.append(h2("W grze"), pusto("Herold ogłasza każde wydarzenie na czacie 30 i 10 minut przed startem i na początku. Kalendarz w grze: komenda /kalendarz i rozdział „Obwieszczenia” w księdze woźnego sądowego (w mieście bez woźnego – u pisarza). Wydarzenia wpisuje ekipa w Panelu."));
   },
 
   kronika(s) {

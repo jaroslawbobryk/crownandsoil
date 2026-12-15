@@ -15,9 +15,7 @@
 <title>Crown & Soil</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Crown & Soil – serwer roleplay Kingdom Come: Deliverance II. Czechy, Anno Domini 1403.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap">
+<link rel="stylesheet" href="css/fonty.css">
 <style>
 /* Układ: pasy na całą szerokość na zmianę – szkarłat ze złotem i pergamin – jak karta z kroniki. */
 :root{
@@ -251,6 +249,7 @@ footer{background:#120a07;border-top:2px solid #6e5227;padding-block:28px 34px;c
 footer .wew{display:flex;align-items:center;gap:22px;flex-wrap:wrap;justify-content:space-between}
 footer .marka span{font-size:20px}
 footer p{margin:0;max-width:560px}
+.stopka-linki a{color:var(--zloto-jasne)}
 
 /* ---------- Ilu nas w królestwie: pasek rekordu graczy (13.12; dane z serwera przez stan_serwera(), bez logowania) ---------- */
 .tlum{background:linear-gradient(180deg,#2a0c0a,#170b08);border-bottom:1px solid #5a3a1a;padding-block:18px 20px}
@@ -552,15 +551,15 @@ footer p{margin:0;max-width:560px}
 
       <div class="fachy">
         <h3>Fachy i rzemiosła</h3>
-        <p>12 fachów i 7 rzemiosł. Każda postać ma dwa fachy do 100. poziomu, jedno rzemiosło główne i jedno pomocnicze. Wybierasz je u pisarza w mieście.</p>
+        <p>12 fachów i 8 rzemiosł. Każda postać ma dwa fachy do 100. poziomu, jedno rzemiosło główne i jedno pomocnicze. Wybierasz je u pisarza w mieście.</p>
         <dl>
           <div><dt>Las i kopalnia</dt><dd>Drwal, górnik</dd></div>
           <div><dt>Łowy i zbieractwo</dt><dd>Myśliwy, zielarz, rybak</dd></div>
           <div><dt>Wieś</dt><dd>Rolnik, młynarz, hodowca</dd></div>
           <div><dt>Droga i handel</dt><dd>Goniec, woźnica, kupiec</dd></div>
           <div><dt>Karczma</dt><dd>Karczmarz, który też gotuje</dd></div>
-          <div><dt>Kuźnia i broń</dt><dd>Kowalstwo, płatnerstwo, łuczarstwo</dd></div>
-          <div><dt>Drewno i sukno</dt><dd>Stolarstwo, krawiectwo</dd></div>
+          <div><dt>Kuźnia i kruszec</dt><dd>Kowalstwo, płatnerstwo, złotnictwo</dd></div>
+          <div><dt>Drewno i sukno</dt><dd>Stolarstwo, łuczarstwo, krawiectwo</dd></div>
           <div><dt>Trunki i mikstury</dt><dd>Piwowarstwo, alchemia</dd></div>
         </dl>
         <p class="fachy-link"><a href="#r-fachy">Co robi każdy fach</a></p>
@@ -608,7 +607,7 @@ footer p{margin:0;max-width:560px}
               <div><dt><kbd>E</kbd></dt><dd>główna czynność tego, na co patrzysz: rozmowa, praca, otwarcie</dd></div>
               <div><dt><kbd>E</kbd> długo</dt><dd>przytrzymaj, a zrobisz drugą czynność: podnieś kosz, podlej zagon, załaduj na wóz</dd></div>
               <div><dt><kbd>F</kbd></dt><dd>czynność pomocnicza: zakończ łowienie, odstaw taczkę; trzymane – oprawianie zwierzyny</dd></div>
-              <div><dt><kbd>B</kbd></dt><dd>ładunek twojego wozu, a na działce domu Księga posesji</dd></div>
+              <div><dt><kbd>B</kbd></dt><dd>na działce domu: Księga posesji</dd></div>
               <div><dt><kbd>I</kbd></dt><dd>ekwipunek</dd></div>
               <div><dt><kbd>P</kbd></dt><dd>rozwój postaci, atuty i reputacja</dd></div>
               <div><dt><kbd>M</kbd></dt><dd>mapa</dd></div>
@@ -668,13 +667,14 @@ footer p{margin:0;max-width:560px}
               <div class="wpis"><h5>Warsztat</h5><p>Przy kowadle, warsztacie, kołowrotku czy stole alchemicznym otwiera się okno z przepisami, materiałami i paskiem pracy. Otworzy je tylko rzemieślnik danego fachu, a postać pracuje z animacją.</p></div>
               <div class="wpis"><h5>Jakość od I do IV</h5><p>Jakość wybierasz sam: II od 25. poziomu, III od 50., IV od 75. Lepsza jakość wymaga więcej materiałów i czasu, a czwarta także srebra albo złota. Lepsze narzędzie daje fachowcom większy urobek.</p></div>
               <div class="wpis"><h5>Majstersztyk</h5><p>Od 50. poziomu cech może przyjąć twój majstersztyk. Dopiero wtedy rzemiosło rośnie dalej, aż do 100. Majstersztyk zawsze wychodzi w najwyższej jakości.</p></div>
-              <div class="wpis"><h5>Naprawa</h5><p>Kowal i płatnerz naprawiają broń, narzędzia i zbroje przy brusie, krawiec ubrania i buty, a łuczarz łuki i kusze. Każde powalenie w walce zużywa to, co masz na sobie.</p></div>
+              <div class="wpis"><h5>Naprawa</h5><p>Kowal i płatnerz naprawiają przy brusie broń, narzędzia i zbroje, a łuczarz łuki i kusze. Ubrania i buty naprawiasz sam zestawem krawieckim albo szewskim. Każde powalenie w walce zużywa to, co masz na sobie.</p></div>
               <div class="wpis"><h5>Zamówienia</h5><p>Gracze zamawiają u ciebie wyroby przez tablicę u pisarza, a pisarz pilnuje zapłaty. Za zamówienie odebrane przez klienta i za pierwszą zrobioną rzecz dostajesz pięć razy więcej doświadczenia.</p></div>
             </div>
-            <h4>Siedem rzemiosł</h4>
+            <h4>Osiem rzemiosł</h4>
             <div class="wpisy">
               <div class="wpis"><h5>Kowalstwo</h5><p>Przy kowadle, z młotem w ręku, kujesz broń, narzędzia, podkowy i okucia. W zakładce Elementy powstają jelce, głowice, stal z żelaza i miedź z rudy.</p></div>
               <div class="wpis"><h5>Płatnerstwo</h5><p>Zbroje, hełmy i nałokcice, a w Elementach blacha stalowa, sprzączki i guziki. Dom z kuźnią kupi tylko kowal albo płatnerz.</p></div>
+              <div class="wpis" data-stan="test"><h5>Złotnictwo</h5><p>Przy stole złotniczym robisz ze złota i srebra pierścienie, naszyjniki i ozdoby, oprawiasz w nie kamienie, także rubiny od górnika, i przetapiasz stare wyroby. Założona biżuteria pomaga w targach u kramarzy, a z kamieniem bardziej. Biżuteria się nie zużywa.</p></div>
               <div class="wpis"><h5>Łuczarstwo</h5><p>Łuki i strzały z polan, skór i okuć przy warsztacie łuczarskim. Łuczarz naprawia też łuki i kusze.</p></div>
               <div class="wpis"><h5>Stolarstwo</h5><p>Z polan robisz deski, z desek meble i ustawiasz je na działkach domów, także cudzych, za pozwoleniem. Stawiasz innym warsztaty: kołowrotek, krosienko, brus i kowadło. Od 10. poziomu możesz zostać architektem miasta.</p></div>
               <div class="wpis"><h5>Krawiectwo</h5><p>Przy kołowrotku przędziesz len, wełnę i pokrzywę, przy krosienku tkasz płótno, sukno i filc, barwisz je i szyjesz odzież oraz przeszywanice. Wyższe przepisy wymagają skór od myśliwego i guzików od płatnerza.</p></div>
@@ -736,9 +736,11 @@ footer p{margin:0;max-width:560px}
             <div class="wpisy">
               <div class="wpis"><h5>Miasta</h5><p>Miskovice i Suchodol mają osobnych pisarzy, tablice zleceń, skarbce i mapy łanów. Kolejne miasta i wsie dojdą wraz z rozwojem serwera.</p></div>
               <div class="wpis"><h5>Meldunek i stopnie</h5><p>Meldujesz się u pisarza w jednym mieście. Uznanie rośnie za czas, pracę, handel i zlecenia: Mieszkaniec, Obywatel, Mieszczanin, Patrycjusz, Ławnik, Rajca i Ojciec miasta. Wyższy stopień pozwala kupić dom.</p></div>
-              <div class="wpis"><h5>Urzędy</h5><p>Pan miasta wyznacza rządcę, wójta, sędziego, kapitana straży i architekta, a kapitan mianuje strażników. Urzędnicy przyjmują prośby, nakładają grzywny, wystawiają listy gończe i pozwolenia na broń.</p></div>
+              <div class="wpis"><h5>Urzędy</h5><p>Pan miasta wyznacza rządcę, sędziego, kapitana straży i architekta, a kapitan mianuje strażników. Wójta od stycznia 2027 wybierają mieszczanie, a do tego czasu wyznacza go pan. Urzędnicy przyjmują prośby, nakładają grzywny, wystawiają listy gończe i pozwolenia na broń.</p></div>
+              <div class="wpis" data-stan="wkrotce"><h5>Wybory wójta</h5><p>Co miesiąc u pisarza: do 3. dnia zgłaszają się kandydaci, od 4. do 6. głosują mieszczanie. Głos ma konto zameldowane w mieście od tygodnia, ze stopniem Obywatela i co najmniej 10 godzinami gry, a kto gra dłużej, ma mocniejszy głos. Pan nie odwoła wybranego wójta. Pierwsze wybory: 1–6 stycznia 2027.</p></div>
+              <div class="wpis" data-stan="wkrotce"><h5>Podatki miasta</h5><p>Każde miasto ma własne podatki: szos od domu, targowe od straganów, czopowe od karczmy, opłatę za meldunek i pogłówne. Wójt zmienia je u pisarza, ale tylko w widełkach ustalonych przez ekipę, raz na tydzień i o jeden krok. Ze skarbca w każdą niedzielę idzie żołd dla urzędników i strażników.</p></div>
               <div class="wpis"><h5>Skarbiec miasta</h5><p>Wpływają do niego opłaty za meldunek i u pisarza, część prowizji z aukcji i grzywny. Pan, rządca i wójt widzą księgę wpływów.</p></div>
-              <div class="wpis"><h5>Rody</h5><p>Ród zakładasz za 1000 groszy. Ma siedem rang z nazwami, żołdem i uprawnieniami, własny skarbiec, wiadomość dnia, dzwon zbiórki i czat. Nowe rody ogłaszamy na Discordzie.</p></div>
+              <div class="wpis" data-stan="test"><h5>Rody</h5><p>Ród zakładasz za 1000 groszy. Ma do 12 rang z własnymi nazwami, żołdem i prawami, w tym z dziennym limitem pobrań ze skarbca. Do tego herb, księga skarbca, wiadomość dnia, dzwon zbiórki i czat. Do rodu prosisz o przyjęcie albo dostajesz zaproszenie. Nowe rody ogłaszamy na Discordzie.</p></div>
               <div class="wpis"><h5>Królestwo i włości</h5><p>Rody zajmują niczyje miasta i dostają dolę z ich skarbca. Wypowiadają wojny, zawierają pokój i sojusze, zgłaszają oblężenia, a wszystko trafia do kroniki królestwa.</p></div>
               <div class="wpis"><h5>Goniec i umowy</h5><p>List idzie tym dłużej, im dalej mieszka adresat. Pieczętujesz go zwykłą, kupiecką albo rodową pieczęcią. U gońca spiszesz umowę najmu, dzierżawy, pożyczki pod zastaw albo kupna, z podpisami obu stron.</p></div>
               <div class="wpis" data-stan="wkrotce"><h5>Kuttenberg</h5><p>Szykujemy pierwsze miejsca w Kuttenbergu: magazyn przy rynku i łaźnię z baliami i bardem, którą będzie można kupić jak karczmę.</p></div>
@@ -906,12 +908,12 @@ footer p{margin:0;max-width:560px}
         <details><summary>Co muszę mieć, żeby zagrać?</summary><div class="odp"><p>Własną kopię Kingdom Come: Deliverance II na Steam i nakładkę KCD:MP do gry wieloosobowej. Mod serwera „Crown and Soil” pobierze się przy łączeniu.</p></div></details>
         <details><summary>Ile kosztuje gra na serwerze?</summary><div class="odp"><p>Serwer nie pobiera opłat. Płacisz tylko za samą grę na Steam.</p></div></details>
         <details><summary>Gdzie znajdę adres serwera?</summary><div class="odp"><p>Na naszym <a class="js-discord" href="#jak-dolaczyc" rel="noopener">Discordzie</a>, razem z instrukcją instalacji KCD:MP i regulaminem.</p></div></details>
-        <details><summary>Czy muszę znać zasady roleplayu?</summary><div class="odp"><p>Wystarczy zdrowy rozsądek: grasz swoją postacią z 1403 roku przez cały czas i nie używasz wiedzy, której postać nie może mieć. Skrót regulaminu jest w Księdze królestwa, a pełny na <a class="js-discord" href="#jak-dolaczyc" rel="noopener">Discordzie</a>.</p></div></details>
+        <details><summary>Czy muszę znać zasady roleplayu?</summary><div class="odp"><p>Wystarczy zdrowy rozsądek: grasz swoją postacią z 1403 roku przez cały czas i nie używasz wiedzy, której postać nie może mieć. Skrót regulaminu jest w Księdze królestwa, a pełny – z zasadami odgrywania postaci – na stronie <a href="regulamin.html">Regulamin</a> i na <a class="js-discord" href="#jak-dolaczyc" rel="noopener">Discordzie</a>.</p></div></details>
         <details><summary>Czy potrzebuję mikrofonu?</summary><div class="odp"><p>Bardzo się przydaje. Rozmowy w grze toczą się głosem, w zasięgu 3, 10 albo 30 metrów, jak w prawdziwym tłumie.</p></div></details>
         <details><summary>Co się dzieje, gdy zginę?</summary><div class="odp"><p>Cios, który by zabił, powala cię ciężko rannego. Masz 10 minut, żeby ktoś zaniósł cię do cyrulika – na plecach, przez konia albo wozem. Powalenie i śmierć zużywają to, co masz na sobie.</p></div></details>
         <details><summary>Czy stracę postęp, gdy zmienię fach?</summary><div class="odp"><p>Nie. Doświadczenie nigdy nie przepada: kto wróci do porzuconego fachu, odzyskuje pełny poziom.</p></div></details>
         <details><summary>Jak długo trwa doba w grze?</summary><div class="odp"><p>96 minut. Świat ma wspólny kalendarz, który ruszył 10 maja 1403 roku.</p></div></details>
-        <details><summary>Czy mogę grać z przyjaciółmi?</summary><div class="odp"><p>Tak. Możecie założyć ród za 1000 groszy: siedem rang z żołdem, wspólny skarbiec i dzwon zbiórki. Nowe rody ogłaszamy na <a class="js-discord" href="#jak-dolaczyc" rel="noopener">Discordzie</a>.</p></div></details>
+        <details><summary>Czy mogę grać z przyjaciółmi?</summary><div class="odp"><p>Tak. Możecie założyć ród za 1000 groszy: do 12 rang z żołdem i prawami, wspólny skarbiec i dzwon zbiórki. Nowe rody ogłaszamy na <a class="js-discord" href="#jak-dolaczyc" rel="noopener">Discordzie</a>.</p></div></details>
         <details><summary>Jak zgłosić błąd albo poprosić o pomoc?</summary><div class="odp"><p>W grze wpisz <b>/zgloszenie</b> z opisem – trafi prosto do ekipy. Poza grą pisz na <a class="js-discord" href="#jak-dolaczyc" rel="noopener">Discordzie</a> w dziale pomocy.</p></div></details>
       </div>
       <p class="faq-dalej">Nie ma tu twojego pytania? Zapytaj na <a class="js-discord" href="#jak-dolaczyc" rel="noopener">Discordzie</a> albo napisz: crownandsoil.rp@gmail.com.</p>
@@ -930,7 +932,7 @@ footer p{margin:0;max-width:560px}
 <footer>
   <div class="wew">
     <a class="marka" href="#start"><img src="img/herb-maly.jpg" alt=""><span>Crown &amp; Soil</span></a>
-    <p>Serwer roleplay Kingdom Come: Deliverance II. Projekt fanowski, niezwiązany z Warhorse Studios ani Deep Silver.</p>
+    <p>Serwer roleplay Kingdom Come: Deliverance II. Projekt fanowski, niezwiązany z Warhorse Studios ani Deep Silver.<br><span class="stopka-linki"><a href="regulamin.html">Regulamin</a> · <a href="regulamin.html#prywatnosc">Prywatność</a></span></p>
     <div class="social">
         <a class="js-discord" href="#jak-dolaczyc" rel="noopener" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18.2 18.2 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.7.1 18.2a19.8 19.8 0 0 0 6 3l1.3-2.1-2-1 .5-.4a14 14 0 0 0 12.1 0l.5.4-2 1 1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.2-.9-9.8-3.5-13.8zM8 15.4c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg></a>
         <a href="https://www.tiktok.com/@crownsoilrp" target="_blank" rel="noopener" aria-label="TikTok @crownsoilrp" title="TikTok @crownsoilrp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.4 6.4 0 1 0 5.4 6.3V8.6a8.1 8.1 0 0 0 4.7 1.5V6.7a4.7 4.7 0 0 1-4.7-4.7z"/></svg></a>
@@ -952,14 +954,14 @@ if (DISCORD) document.querySelectorAll(".js-discord").forEach(a => { a.href = DI
 
 const R = {
   lore:{t:"Świat i Lore",m:"Czechy, Anno Domini 1403.",h:`<p>Król Wacław IV siedzi w niewoli u własnego brata Zygmunta. Możni dzielą kraj między siebie, a na drogach grasują najemnicy i rozbójnicy.</p><p>Z dala od wielkiej polityki toczy się zwykłe życie: w kopalniach, kuźniach, na polach i targach. To ono jest sercem serwera. Twoja postać nie jest wybrańcem, tylko człowiekiem swoich czasów.</p>`},
-  profesje:{t:"Profesje",m:"Fach to chleb, imię i miejsce w mieście.",h:`<ul><li><b>12 fachów:</b> drwal, górnik, myśliwy, zielarz, rybak, rolnik, młynarz, hodowca, goniec, woźnica, kupiec i karczmarz.</li><li><b>7 rzemiosł:</b> kowalstwo, płatnerstwo, łuczarstwo, stolarstwo, krawiectwo, piwowarstwo i alchemia.</li><li>Dwa fachy rosną do <b>100. poziomu</b>, rzemiosło główne do 50., a po majstersztyku do 100. Do tego jedno rzemiosło pomocnicze.</li><li><b>Jakość wyrobów</b> od I do IV zależy od poziomu rzemieślnika.</li></ul><p class="wiecej"><a href="#r-fachy">Opis każdego fachu</a></p>`},
+  profesje:{t:"Profesje",m:"Fach to chleb, imię i miejsce w mieście.",h:`<ul><li><b>12 fachów:</b> drwal, górnik, myśliwy, zielarz, rybak, rolnik, młynarz, hodowca, goniec, woźnica, kupiec i karczmarz.</li><li><b>8 rzemiosł:</b> kowalstwo, płatnerstwo, złotnictwo, łuczarstwo, stolarstwo, krawiectwo, piwowarstwo i alchemia.</li><li>Dwa fachy rosną do <b>100. poziomu</b>, rzemiosło główne do 50., a po majstersztyku do 100. Do tego jedno rzemiosło pomocnicze.</li><li><b>Jakość wyrobów</b> od I do IV zależy od poziomu rzemieślnika.</li></ul><p class="wiecej"><a href="#r-fachy">Opis każdego fachu</a></p>`},
   gospodarka:{t:"Gospodarka",m:"Każdy grosz ktoś musiał zarobić.",h:`<ul><li><b>Lichwiarz:</b> konto, przelewy i opłaty za cały dobytek.</li><li><b>Dom aukcyjny</b> wspólny dla wszystkich miast i szybka sprzedaż od ręki.</li><li><b>Kramarze i lada miejska:</b> ceny idą za zapasami miasta.</li><li><b>Mistrzowie konwojów:</b> pakunki kupieckie i zlecenia przewozu między miastami.</li><li><b>Tablica zleceń</b> i zamówienia u rzemieślników przez pisarza.</li></ul><p class="wiecej"><a href="#r-handel">Więcej o handlu</a></p>`},
-  frakcje:{t:"Frakcje i urzędy",m:"Kto rządzi miastem, ten pisze jego prawa.",h:`<p>Gracze zakładają <b>rody</b>: siedem rang, żołd, skarbiec i dzwon zbiórki. Rody zajmują niczyje miasta, prowadzą wojny i zawierają sojusze. Nowe rody ogłaszamy na Discordzie.</p><ul><li><b>Pan</b> wyznacza rządcę, wójta, sędziego, kapitana straży i architekta.</li><li><b>Kapitan</b> mianuje strażników.</li><li><b>Sędzia</b> rozstrzyga spory i wydaje wyroki.</li><li><b>Straż</b> pilnuje porządku na ulicach i drogach.</li></ul><p class="wiecej"><a href="#r-miasto">Więcej o mieście i rodach</a></p>`},
+  frakcje:{t:"Frakcje i urzędy",m:"Kto rządzi miastem, ten pisze jego prawa.",h:`<p>Gracze zakładają <b>rody</b>: do 12 rang z prawami, żołd, skarbiec i dzwon zbiórki. Rody zajmują niczyje miasta, prowadzą wojny i zawierają sojusze. Nowe rody ogłaszamy na Discordzie.</p><ul><li><b>Pan</b> wyznacza rządcę, sędziego, kapitana straży i architekta.</li><li><b>Wójta</b> od stycznia 2027 wybierają mieszczanie.</li><li><b>Kapitan</b> mianuje strażników.</li><li><b>Sędzia</b> rozstrzyga spory i wydaje wyroki.</li><li><b>Straż</b> pilnuje porządku na ulicach i drogach.</li></ul><p class="wiecej"><a href="#r-miasto">Więcej o mieście i rodach</a></p>`},
   prawo:{t:"Prawo",m:"Przed prawem są równi, przed strażą niekoniecznie.",h:`<ul><li>Straż może <b>związać</b> podejrzanego, przeszukać go i zakuć w <b>dyby</b>.</li><li>Za wykroczenia urzędnicy nakładają <b>grzywny</b>, które trafiają do skarbca miasta.</li><li><b>Kłusownictwo</b> kosztuje 1000 groszy kary. Zezwolenie na polowanie kupisz u kramarza, jeśli jesteś zameldowany w mieście.</li><li>Ranny nie umiera od razu. Ma 10 minut, żeby ktoś zaniósł go do <b>cyrulika</b>, na plecach, koniem albo wozem.</li></ul><p class="wiecej"><a href="#r-prawo">Więcej o prawie i walce</a></p>`},
   nieruchomosci:{t:"Nieruchomości",m:"Własny dach nad głową to pierwszy krok do znaczenia.",h:`<ul><li><b>Domy na sprzedaż</b> w miastach. Przed zakupem widzisz wszystko, co stoi na działce.</li><li>Klucze dorobisz i dasz zaufanym, a domownika dopiszesz w <b>Księdze posesji</b>.</li><li>Dom można <b>sprzedać innemu graczowi</b> albo miastu.</li><li><b>Izby w karczmie</b> wynajmiesz na krótko, zanim stać cię będzie na własny kąt.</li><li><b>Konie u woźnicy</b> i <b>wozy u mistrza konwojów</b> to dobytek, który też trzeba utrzymać.</li></ul><p class="wiecej"><a href="#r-dom">Więcej o domach, koniach i wozach</a></p>`},
   mapa:{t:"Mapa Świata",m:"Od Miskovic po Suchodol.",h:`<p>Na mapie znajdziesz miasta z ich urzędami, kopalnie, łowiska, pola uprawne i tereny łowieckie. Nieodkryte miejsca zakrywają chmury, dopóki do nich nie dojdziesz.</p><p>Pełną mapę z opisami miejsc opublikujemy tutaj wkrótce.</p>`},
   kroniki:{t:"Kroniki Serwera",m:"Co się wydarzyło w królestwie.",h:`<p>Tu będziemy spisywać najważniejsze wydarzenia: wybory urzędników, najazdy, wojny rodów i wielkie transakcje.</p><p>Do czasu pierwszych wpisów ogłoszenia i zmiany na serwerze znajdziesz na Discordzie w kategorii <b>Obwieszczenia</b> i <b>Kronika</b>.</p>`},
-  regulamin:{t:"Regulamin",m:"Najważniejsze zasady w skrócie.",h:`<ul><li>Grasz swoją postacią przez cały czas. Sprawy spoza gry załatwiasz na Discordzie.</li><li>Nie wykorzystujesz w grze wiedzy, której twoja postać nie może mieć.</li><li>Nie zabijasz bez powodu fabularnego i dajesz innym szansę na reakcję.</li><li>Szanujesz innych graczy, także poza grą.</li><li>Błędy gry zgłaszasz ekipie, a nie wykorzystujesz.</li></ul><p>Pełny regulamin z karami jest na naszym Discordzie.</p>`},
+  regulamin:{t:"Regulamin",m:"Najważniejsze zasady w skrócie.",h:`<ul><li>Grasz swoją postacią przez cały czas. Sprawy spoza gry załatwiasz na Discordzie.</li><li>Nie wykorzystujesz w grze wiedzy, której twoja postać nie może mieć.</li><li>Nie zabijasz bez powodu fabularnego i dajesz innym szansę na reakcję.</li><li>Szanujesz innych graczy, także poza grą.</li><li>Błędy gry zgłaszasz ekipie, a nie wykorzystujesz.</li></ul><p class="wiecej"><a href="regulamin.html">Cały regulamin, zasady gry i prywatność</a></p>`},
   poradnik:{t:"Poradnik Nowego Gracza",m:"Pierwsze kroki w 1403 roku.",h:`<ul><li>Stwórz postać z imieniem i nazwiskiem z epoki.</li><li>Idź za przewodnikiem w rogu ekranu. Pokaże ci drogę do pisarza.</li><li>Zamelduj się w mieście u pisarza i wybierz fach. Bez meldunku nie kupisz zezwoleń.</li><li>Zarabiaj, sprzedając urobek w magazynie albo na aukcji.</li><li>Pod <b>Z</b> masz menu postaci, pod <b>F2</b> menu czynności, a pod <b>F6</b> gesty.</li><li>Pytaj na Discordzie w kategorii <b>Centrum pomocy</b>.</li></ul><p class="wiecej"><a href="#poradnik">Cały poradnik przybysza</a> · <a href="#r-kroki">Wszystkie klawisze</a></p>`}
 };
 const okno = document.getElementById("okno"), tresc = document.getElementById("okno-tresc");

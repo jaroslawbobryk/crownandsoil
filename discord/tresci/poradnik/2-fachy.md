@@ -7,7 +7,7 @@ Fach wybierasz u pisarza; pierwszy wpis jest za darmo. Masz **fach główny i do
 **🌿 Zielarz** – zbierasz zioła do worka przy pasie, w lasach grzyby. Daleko od miast trafiają się zakazane ziela – straż patrzy na nie krzywo. Bandażem opatrzysz rannego.
 **🎣 Rybak** – łowisz na wędkę i holujesz rybę w krótkiej minigrze. Ryby psują się po pół godzinie: wędź je albo sprzedaj. Od 20. poziomu więcierz na raki, od 40. sieć. Czasem wyłowisz butelkę z listem, perłę, a raz na cały serwer Złotą rybę. Zezwolenie na połów działa w wodach miasta, które je wydało.
 **🌾 Rolnik** – orzesz motyką, siejesz, podlewasz i zbierasz sierpem: zboża, len, chmiel, warzywa i koniczynę na siano. Wyrywasz zielsko, zbierasz owoce i orzechy w sadzie.
-**⚙️ Młynarz** – snopy wsypujesz do młyna, mąka trafia do worków. Na żarnach mielesz paszę dla koni, drobiu i świń. Prasa tłoczy olej, gdy Ty robisz co innego.
+**⚙️ Młynarz** – snopy wsypujesz do młyna: mąka trafia do worków, a pasza dla koni, drobiu i świń czeka w młynie. Paszę zmielisz też na żarnach. Prasa tłoczy olej, gdy Ty robisz co innego.
 **🐓 Hodowca** – prowadzisz kurniki, zagrody krów i świń oraz ule. Karmisz zwierzęta, zbierasz jajka i pióra, doisz krowy, strzyżesz owce na wełnę. Ubijasz zwierzęta w zagrodzie i ćwiartujesz mięso na stole rzeźnika. Jako pszczelarz zbierasz miód i wosk.
 **📨 Goniec** – doręczasz zapieczętowane listy do pisarzy innych miast, listy urzędowe i przesyłki graczy.
 **🐴 Woźnica** – wozisz kosze drewna, rudy i ryb z magazynów do miasta. Płacą za każdy kosz, za dalszą drogę więcej.

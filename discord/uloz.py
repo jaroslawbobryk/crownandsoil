@@ -7,7 +7,8 @@ Użycie (z katalogu repo):
   python3 -I discord/uloz.py wykonaj    – zmiany: role, kategorie, kanały, teksty, poradnik, powitanie, weryfikacja
   python3 -I discord/uloz.py pomoc      – wiadomość z przyciskami zgłoszeń na kanale „pomoc” (po wdrożeniu funkcji bota)
   python3 -I discord/uloz.py konfig     – wpisuje numery kanałów i ról do discord/bot/index.ts
-  python3 -I discord/uloz.py kronika PLIK.md – wpis „Kronika zmian” na kanale zmiany-na-serwerze
+  python3 -I discord/uloz.py kronika PLIK.md [everyone|powiadomienia] – wpis „Kronika zmian” na kanale zmiany-na-serwerze,
+                                       z powiadomieniem @everyone albo roli 🔔 Powiadomienia (bez – cicho)
 
 Token: w chmurze Claude dokleja go brama sieci (Network secret dla discord.com, nagłówek Authorization „Bot …”).
 Na własnym komputerze: zmienna DISCORD_TOKEN. Skrypt nie usuwa cudzych wiadomości; teksty bota podmienia.
@@ -71,7 +72,8 @@ def baza(nazwa):
 # ow: 'kategoria' (jak kategoria), 'czytaj' (tylko odczyt), 'licznik', 'ekipa', 'ekipa+dyzur', 'zgloszenia'
 PLAN = [
     {"k": "liczniki_kat", "nazwa": "👑 CROWN & SOIL", "stare": ["crown & soil"], "ow": "licznik", "kanaly": [
-        {"k": "licznik_gracze", "typ": 2, "nazwa": "🟢 Gracze: –", "ow": "licznik", "stale": False},
+        {"k": "licznik_gracze", "typ": 2, "nazwa": "🟢 Gracze: –", "ow": "licznik", "stale": False,
+         "prefiksy": ["gracze:", "serwer działa"]},  # nazwę zmienia bot co 10 min (bot/index.ts) – szukam po początku
         {"k": "licznik_adres", "typ": 2, "nazwa": "📌 Adres: dismissed-biography.tun.ply.gg:26823", "ow": "licznik"},
     ]},
     {"k": "brama", "nazwa": "🏰 BRAMA GRODU", "stare": ["brama grodu"], "kanaly": [
@@ -128,7 +130,7 @@ PLAN = [
 
 FACHY = [("Rolnik", "🌾"), ("Drwal", "🌲"), ("Górnik", "⛏️"), ("Rybak", "🎣"), ("Zielarz", "🌿"), ("Myśliwy", "🏹"),
          ("Młynarz", "⚙️"), ("Hodowca", "🐓"), ("Goniec", "📨"), ("Woźnica", "🐴"), ("Kupiec", "💰"), ("Karczmarz", "🍺")]
-RZEMIOSLA = [("Kowal", "⚒️"), ("Płatnerz", "🛡️"), ("Łuczarz", "🏹"), ("Stolarz", "🪚"), ("Krawiec", "🧵"), ("Piwowar", "🍻"), ("Alchemik", "⚗️")]
+RZEMIOSLA = [("Kowal", "⚒️"), ("Płatnerz", "🛡️"), ("Złotnik", "💍"), ("Łuczarz", "🏹"), ("Stolarz", "🪚"), ("Krawiec", "🧵"), ("Piwowar", "🍻"), ("Alchemik", "⚗️")]
 ROLA_DYZUR = "🛎️ Dyżur"
 EKIPA = ["⚔️ Administrator", "🛡️ Strażnik", "📜 Pisarz", "Członek Administracji"]  # Członek Administracji – rola ekipy dodana ręcznie po 30.11
 KATEGORIE_OBCE_ZA = "kancelaria"  # kategorie spoza planu (np. STREFA ADMINISTRACJI) – zaraz za tą, w swojej kolejności
@@ -170,7 +172,8 @@ class Stan:
         for k in s.kanaly:
             if k["type"] == 4:
                 continue
-            if (wszedzie or k.get("parent_id") == kat_id) and baza(k["name"]) in imiona:
+            if (wszedzie or k.get("parent_id") == kat_id) and (baza(k["name"]) in imiona or
+                                                                any(baza(k["name"]).startswith(x) for x in wpis.get("prefiksy", []))):
                 return k
         return None
 
@@ -239,12 +242,23 @@ def podstaw(obj, mapa):
     return json.loads(s)
 
 
+def ten_sam(m, osadzenia):
+    """Czy wiadomość bota ma już te same osadzenia (tytuł i treść) – wtedy jej nie ruszam (bez „edytowano”)."""
+    e = m.get("embeds") or []
+    return len(e) == len(osadzenia) and all((a.get("title") or None) == (b.get("title") or None) and
+                                            (a.get("description") or "") == (b.get("description") or "") for a, b in zip(e, osadzenia))
+
+
 def wklej_teksty(kanal_id, osadzenia, bot_id, komponenty=None):
     stare = [m for m in reversed(wiadomosci(kanal_id, 50)) if m["author"]["id"] == bot_id]
     if len(stare) == len(osadzenia) and not komponenty:
+        ile = 0
         for m, e in zip(stare, osadzenia):
+            if ten_sam(m, [e]):
+                continue
             api("PATCH", f"/channels/{kanal_id}/messages/{m['id']}", {"content": "", "embeds": [e]})
-        print(f"    poprawione {len(stare)} wiadomości bota")
+            ile += 1
+        print(f"    poprawione {ile} z {len(stare)} wiadomości bota")
         return
     for m in stare:
         api("DELETE", f"/channels/{kanal_id}/messages/{m['id']}")
@@ -407,6 +421,13 @@ def spolecznosc(st, ids):
     if ev and int(ev["permissions"]) & MENTION_EVERYONE:
         print("OCHRONA: @everyone nie może już pingować wszystkich (@everyone/@here)")
         api("PATCH", f"/guilds/{st.gid}/roles/{st.gid}", {"permissions": str(int(ev["permissions"]) & ~MENTION_EVERYONE)})
+    if st.gildia.get("preferred_locale") != "pl":
+        print("JĘZYK SERWERA: polski (był " + str(st.gildia.get("preferred_locale")) + ")")
+        api("PATCH", f"/guilds/{st.gid}", {"preferred_locale": "pl"})
+    rola_bota = next((r for r in st.role if r["name"] == "nowa rola" and int(r["permissions"]) & 8), None)
+    if rola_bota:  # rola z uprawnieniami administratora, którą właściciel dał Kronikarzowi 30.11 – tylko nazwa
+        print("ROLA BOTA: „nowa rola” → „🤖 Kronikarz”")
+        api("PATCH", f"/guilds/{st.gid}/roles/{rola_bota['id']}", {"name": "🤖 Kronikarz"})
     if "COMMUNITY" in (st.gildia.get("features") or []):
         return
     print("SPOŁECZNOŚĆ (Community) – potrzebna do pytań powitalnych")
@@ -448,6 +469,10 @@ def teksty(st, ids):
         osadzenia[0]["title"] = osadzenia[0]["title"] or tytul
         w = next((w for w in watki if w["name"] == tytul), None)
         if w and w.get("owner_id") == st.ja["id"]:
+            pierwsza = api("GET", f"/channels/{w['id']}/messages/{w['id']}")
+            if pierwsza and ten_sam(pierwsza, osadzenia):
+                print(f"    bez zmian: {tytul}")
+                continue
             if w.get("thread_metadata", {}).get("archived"):
                 api("PATCH", f"/channels/{w['id']}", {"archived": False})
             api("PATCH", f"/channels/{w['id']}/messages/{w['id']}", {"embeds": osadzenia})
@@ -543,7 +568,7 @@ def konfig(st):
     print(json.dumps(k, ensure_ascii=False, indent=2))
 
 
-def kronika(st, plik):
+def kronika(st, plik, ping=None):
     ids = zbierz_ids(st)
     tekst = pathlib.Path(plik).read_text(encoding="utf-8").strip()
     linie = tekst.split("\n")
@@ -558,7 +583,18 @@ def kronika(st, plik):
     if biezacy:
         kawalki.append(biezacy)
     for i, k in enumerate(kawalki):
-        api("POST", f"/channels/{ids['zmiany']}/messages", {"embeds": [{"title": tytul if i == 0 else None, "description": podstaw(k, ids), "color": ZLOTY}]})
+        cialo = {"embeds": [{"title": tytul if i == 0 else None, "description": podstaw(k, ids), "color": ZLOTY}]}
+        if i == 0 and ping == "everyone":
+            cialo["content"] = "@everyone"
+            cialo["allowed_mentions"] = {"parse": ["everyone"]}
+        elif i == 0 and ping == "powiadomienia":
+            rola = next((r["id"] for r in st.role if r["name"] == "🔔 Powiadomienia"), None)
+            if rola:
+                cialo["content"] = f"<@&{rola}>"
+                cialo["allowed_mentions"] = {"roles": [rola]}
+        else:
+            cialo["allowed_mentions"] = {"parse": []}
+        api("POST", f"/channels/{ids['zmiany']}/messages", cialo)
     print(f"wpis „{tytul}” – {len(kawalki)} wiadomości")
 
 
@@ -595,7 +631,7 @@ def main():
     elif cmd == "konfig":
         konfig(st)
     elif cmd == "kronika":
-        kronika(st, sys.argv[2])
+        kronika(st, sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else None)
     else:
         print(__doc__)
 

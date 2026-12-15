@@ -305,7 +305,7 @@ footer p{margin:0;max-width:560px}
 .glejt .krok-adres button,.glejt .krok-adres a{font-family:var(--f-tytul);font-weight:400;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:5px 10px;border-radius:3px;border:1px solid #8a6a40;background:rgba(255,248,225,.5);color:var(--atrament);cursor:pointer;line-height:1.2}
 .glejt .krok-adres a{background:linear-gradient(180deg,#9c2020,#6a1010);color:var(--zloto-jasne);border-color:#6a1010}
 
-/* ---------- Kalendarz królestwa (15.12): stałe wydarzenia tygodnia, czas polski. Dane: KALENDARZ w skrypcie na dole strony. ---------- */
+/* ---------- Kalendarz królestwa (15.12): wydarzenia tygodnia, czas polski. Dane: kalendarz z gry (stan_serwera), zapasowo KALENDARZ na dole strony. ---------- */
 .kalendarz{padding-block:58px 64px;background:
   repeating-linear-gradient(90deg,rgba(0,0,0,.07) 0 2px,transparent 2px 11px),
   radial-gradient(ellipse at 50% 0%,rgba(120,30,20,.32),transparent 65%),
@@ -335,6 +335,12 @@ footer p{margin:0;max-width:560px}
 .kal-dzien.dzis{box-shadow:0 0 0 3px #f0c564,0 0 24px rgba(240,197,100,.45),0 8px 18px rgba(0,0,0,.45),inset 0 0 26px rgba(120,80,30,.28)}
 .kal-dzis{position:absolute;top:-11px;right:10px;padding:2px 9px;border-radius:3px;font-family:var(--f-tytul);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#3a1a08;background:linear-gradient(180deg,#f4dfa6,#c99b3c);box-shadow:0 2px 4px rgba(0,0,0,.5)}
 .kal-uwaga{text-align:center;margin:24px auto 0;font-size:16px;font-style:italic;color:#a98a55;max-width:760px}
+.kal-data{margin:-8px 0 10px;font-size:13.5px;font-style:italic;color:var(--atrament-jasny)}
+.kal-data:empty{display:none}
+.kal-dalej{display:flex;flex-direction:column;align-items:center;gap:4px;max-width:860px;margin:22px auto 0;padding:12px 18px;border:1px dashed #8c6a33;border-radius:6px;text-align:center;font-size:17px;color:#e8d5ad}
+.kal-dalej[hidden]{display:none}
+.kal-dalej small{font-family:var(--f-tytul);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#c9a96a}
+.kal-dalej b{color:var(--zloto-jasne)}
 @media (max-width:1100px){
   .kal-tydzien{grid-template-columns:minmax(0,1fr);gap:12px;max-width:660px;margin-inline:auto}
   .kal-dzien{display:grid;grid-template-columns:136px minmax(0,1fr);column-gap:16px;align-items:center;text-align:left;padding:16px 16px 16px 14px}
@@ -964,15 +970,17 @@ footer p{margin:0;max-width:560px}
     </div>
   </section>
 
-  <!-- Kalendarz królestwa (15.12, właściciel: „przygotuj taki kalendarz na stronę”): skrypt rysuje tydzień z KALENDARZ (na dole strony),
-       zaznacza dziś i najbliższe wydarzenie w czasie polskim. -->
+  <!-- Kalendarz królestwa (15.12, właściciel: „przygotuj taki kalendarz na stronę”, „jak mamy uzupełniać taki kalendarz w grze” – z panelu w grze):
+       skrypt rysuje tydzień z kalendarza gry (stan_serwera → kalendarz; zapasowo KALENDARZ na dole strony), zaznacza dziś i najbliższe wydarzenie
+       w czasie polskim; jednorazowe wydarzenia z dalszych tygodni – w wierszu „Dalej w kalendarzu”. -->
   <section class="kalendarz" id="kalendarz">
     <div class="wew">
       <div class="naglowek"><h2>Kalendarz królestwa</h2></div>
-      <p class="kal-podtytul">Stałe wydarzenia tygodnia. Godziny podajemy w czasie polskim.</p>
+      <p class="kal-podtytul">Wydarzenia tego tygodnia. Godziny podajemy w czasie polskim.</p>
       <p class="kal-najblizsze" id="kal-najblizsze" aria-live="polite" hidden></p>
       <ol class="kal-tydzien" id="kal-tydzien"></ol>
-      <p class="kal-uwaga">Zmiany i dodatkowe wydarzenia ogłaszamy na Discordzie.</p>
+      <p class="kal-dalej" id="kal-dalej" hidden></p>
+      <p class="kal-uwaga">Ten sam kalendarz jest w grze: u pisarza miejskiego w rozdziale „Obwieszczenia” i pod komendą /kalendarz. Herold ogłasza każde wydarzenie na czacie przed startem.</p>
     </div>
   </section>
 
@@ -1283,6 +1291,8 @@ okno.addEventListener("click", e => { const a = e.target.closest('a[href^="#"]')
   const pasek = document.getElementById("tlum");
   const miejsca = (n) => n + (n === 1 ? " miejsce" : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? " miejsca" : " miejsc");
   function pokaz(d) {
+    // 15.12: kalendarz z gry (Panel → Kalendarz) – dla skryptu kalendarza niżej, także gdy pasek graczy zostaje schowany
+    if (d && d.kalendarz) { window.KAL_Z_SERWERA = d.kalendarz; document.dispatchEvent(new CustomEvent("kalendarz-z-serwera")); }
     const rekord = Number(d && d.rekord) || 0;
     if (rekord < 1) return;                       // serwer jeszcze nie liczy – pasek zostaje schowany
     const maks = Math.max(Number(d.maks) || 32, rekord);
@@ -1314,8 +1324,9 @@ document.querySelectorAll(".js-kopiuj-adres").forEach(b => b.addEventListener("c
   setTimeout(() => b.textContent = napis, 2000);
 }));
 
-// ---------- Kalendarz królestwa: stały tydzień (d: 0 = niedziela … 6 = sobota, g: godzina w czasie polskim, k: ile minut trwa) ----------
-// Na razie dane wpisane tutaj; gdy powstanie zakładka „Kalendarz” w panelu gry, przyjdą z serwera tą samą drogą co licznik graczy.
+// ---------- Kalendarz królestwa: tydzień (d: 0 = niedziela … 6 = sobota albo data: "RRRR-MM-DD" – jednorazowe, g: godzina w czasie polskim,
+// k: ile minut trwa). Dane z gry: Panel → Kalendarz → serwer → Supabase stan_serwera() → kalendarz.w (te same co u pisarza i pod /kalendarz).
+// KALENDARZ niżej to zapasowy tydzień – strona pokazuje go tylko, gdy serwer jeszcze nie podał kalendarza (pusta lista z gry = pusty tydzień).
 const KALENDARZ = [
   { d: 3, g: "20:00", k: 60,  i: "miecz",  t: "Turniej przy kukle",    m: "Miskovice",               o: "Kto zada najwięcej ciosów w 30 sekund. Nagrody ogłasza ekipa." },
   { d: 6, g: "18:00", k: 180, i: "waga",   t: "Jarmark",               m: "Targ w Miskovicach",      o: "Stragany graczy, dom aukcyjny i handel z wozów. Przywieź towar z innych miast." },
@@ -1330,55 +1341,92 @@ const KALENDARZ = [
     miecz: '<path d="M26 4l-1 5L12 22l-3-3L22 6z"/><path d="M7 16l9 9"/><path d="M10 22l-5 5"/><circle cx="4.5" cy="27.5" r="1.6"/>',
     kufel: '<path d="M8 11h12v15a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2z"/><path d="M20 14h3a3 3 0 0 1 3 3v3a3 3 0 0 1-3 3h-3"/><path d="M7 11c-1-4 3-6 5-4 1-3 6-3 7 0 3-1 4 2 2 4"/><path d="M12 15v9M16 15v9"/>',
     waga: '<path d="M16 5v21M10 27h12M6 9h20"/><path d="M6 9l-4 8h8zM26 9l-4 8h8z"/><path d="M2 17a4 2 0 0 0 8 0M22 17a4 2 0 0 0 8 0"/>',
-    tarcza: '<path d="M16 3l11 4v8c0 7.5-4.8 11.6-11 14-6.2-2.4-11-6.5-11-14V7z"/><path d="M16 8v16M10 14h12"/>'
+    tarcza: '<path d="M16 3l11 4v8c0 7.5-4.8 11.6-11 14-6.2-2.4-11-6.5-11-14V7z"/><path d="M16 8v16M10 14h12"/>',
+    korona: '<path d="M5 24 3 10l7 6 6-10 6 10 7-6-2 14z"/><path d="M5 28h22"/><circle cx="16" cy="4.5" r="1.5"/>',
+    krzyz: '<path d="M16 3v23M9 10h14"/><path d="M11 29h10"/>',
+    luk: '<path d="M9 3c9 4 13 9 13 13s-4 9-13 13"/><path d="M9 3v26"/><path d="M4 16h24M24 13l4 3-4 3"/>'
   };
   const svg = i => '<svg viewBox="0 0 32 32" fill="none" stroke="#f4dfa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (IKONY[i] || IKONY.tarcza) + "</svg>";
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const minuty = g => { const [h, m] = g.split(":").map(Number); return h * 60 + (m || 0); };
   const doGodz = n => { n = ((n % 1440) + 1440) % 1440; return Math.floor(n / 60) + ":" + String(n % 60).padStart(2, "0"); };
-  // teraz w czasie polskim (Europe/Warsaw); podgląd może podać window.KAL_TERAZ = { d, g }
+  const MIES = ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września", "października", "listopada", "grudnia"];
+  // daty bez strefy: "RRRR-MM-DD" ↔ dni od 1970 (UTC – tylko kalendarz)
+  const dzienNr = t => { const x = /^(\d{4})-(\d{2})-(\d{2})$/.exec(t || ""); return x ? Math.round(Date.UTC(+x[1], +x[2] - 1, +x[3]) / 86400000) : null; };
+  const zNr = n => new Date(n * 86400000).toISOString().slice(0, 10);
+  const dataSlownie = n => { const d = new Date(n * 86400000); return d.getUTCDate() + " " + MIES[d.getUTCMonth()]; };
+  // teraz w czasie polskim (Europe/Warsaw): dzień tygodnia, minuta dnia, data; podgląd może podać window.KAL_TERAZ = { d, g, data }
   function teraz() {
-    if (window.KAL_TERAZ) return { d: window.KAL_TERAZ.d, min: minuty(window.KAL_TERAZ.g) };
-    const c = {}; new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Warsaw", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+    if (window.KAL_TERAZ) return { d: window.KAL_TERAZ.d, min: minuty(window.KAL_TERAZ.g), dz: dzienNr(window.KAL_TERAZ.data) };
+    const c = {}; new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Warsaw", weekday: "short", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
       .formatToParts(new Date()).forEach(p => c[p.type] = p.value);
-    return { d: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(c.weekday), min: Number(c.hour) % 24 * 60 + Number(c.minute) };
+    return { d: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(c.weekday), min: Number(c.hour) % 24 * 60 + Number(c.minute), dz: dzienNr(c.year + "-" + c.month + "-" + c.day) };
   }
+  // wydarzenia: z gry (gdy serwer podał kalendarz), inaczej zapasowy tydzień; złe wpisy pomijane
+  const GODZ = /^([01]?\d|2[0-3]):[0-5]\d$/;
+  function wydarzenia() {
+    const k = window.KAL_Z_SERWERA;
+    const z = k && k.w ? (Array.isArray(k.w) ? k.w : Object.values(k.w)) : null;
+    return (z || KALENDARZ).filter(e => e && e.t && GODZ.test(e.g || "") && (dzienNr(e.data) !== null || (Number.isInteger(e.d) && e.d >= 0 && e.d <= 6)))
+      .map(e => ({ t: String(e.t), d: dzienNr(e.data) !== null ? null : e.d, dz: dzienNr(e.data), g: e.g, k: Math.max(1, Number(e.k) || 60), i: e.i, m: e.m || "", o: e.o || "" }));
+  }
+  const kafelek = (e, d, dzis, znak, data) => '<li class="kal-dzien' + dzis + '">' + znak + '<div class="kal-lewa"><h3>' + DNI[d] + '</h3><span class="kal-data">' + data + '</span><span class="kal-ikona">' + svg(e.i) + '</span><span class="kal-godz">' + esc(e.g) + '</span></div>' +
+    '<div class="kal-prawa"><p class="kal-tyt">' + esc(e.t) + '</p><p class="kal-miejsce">' + esc(e.m) + (e.dz !== null ? (e.m ? " · " : "") + "tylko tego dnia" : "") + '</p>' + (e.o ? '<p class="kal-opis">' + esc(e.o) + '</p>' : "") + '</div></li>';
   function rysuj() {
-    const n = teraz(), tyg = n.d * 1440 + n.min;
+    const n = teraz(), tyg = n.d * 1440 + n.min, W = wydarzenia();
+    const pon = n.dz === null ? null : n.dz - (n.d + 6) % 7;
     const html = [];
-    for (const d of [1, 2, 3, 4, 5, 6, 0]) {
-      const w = KALENDARZ.filter(e => e.d === d).sort((a, b) => minuty(a.g) - minuty(b.g));
+    [1, 2, 3, 4, 5, 6, 0].forEach((d, ix) => {
+      const dz = pon === null ? null : pon + ix;
+      const w = W.filter(e => e.d === d || (e.dz !== null && e.dz === dz)).sort((a, b) => minuty(a.g) - minuty(b.g));
       const dzis = d === n.d ? ' dzis' : '';
       const znak = dzis ? '<span class="kal-dzis">Dziś</span>' : '';
+      const data = dz === null ? "" : dataSlownie(dz);
       if (!w.length) {
-        html.push('<li class="kal-dzien wolny' + dzis + '">' + znak + '<div class="kal-lewa"><h3>' + DNI[d] + '</h3></div><div class="kal-prawa"><p class="kal-tyt">Dzień pracy</p><p class="kal-opis">Handel, rzemiosło i sprawy u pisarza.</p></div></li>');
+        html.push('<li class="kal-dzien wolny' + dzis + '">' + znak + '<div class="kal-lewa"><h3>' + DNI[d] + '</h3><span class="kal-data">' + data + '</span></div><div class="kal-prawa"><p class="kal-tyt">Dzień pracy</p><p class="kal-opis">Handel, rzemiosło i sprawy u pisarza.</p></div></li>');
+        return;
+      }
+      for (const e of w) html.push(kafelek(e, d, dzis, znak, data));
+    });
+    lista.innerHTML = html.join("");
+    // najbliższe: trwające albo pierwsze w przód (stałe – tydzień w kółko, jednorazowe – po dacie)
+    let best = null;
+    for (const e of W) {
+      let za, trwa;
+      if (e.dz !== null) {
+        if (n.dz === null) continue;
+        const start = (e.dz - n.dz) * 1440 + minuty(e.g) - n.min;
+        if (start + e.k <= 0) continue;
+        trwa = start <= 0; za = trwa ? -1 : start;
+        if (!best || za < best.za) best = { e, za, trwa, koniec: minuty(e.g) + e.k };
         continue;
       }
-      for (const e of w) html.push('<li class="kal-dzien' + dzis + '">' + znak + '<div class="kal-lewa"><h3>' + DNI[d] + '</h3><span class="kal-ikona">' + svg(e.i) + '</span><span class="kal-godz">' + esc(e.g) + '</span></div>' +
-        '<div class="kal-prawa"><p class="kal-tyt">' + esc(e.t) + '</p><p class="kal-miejsce">' + esc(e.m) + '</p><p class="kal-opis">' + esc(e.o) + '</p></div></li>');
-    }
-    lista.innerHTML = html.join("");
-    // najbliższe: trwające albo pierwsze w przód (tydzień w kółko)
-    let best = null;
-    for (const e of KALENDARZ) {
-      const start = e.d * 1440 + minuty(e.g), koniec = start + (e.k || 60);
-      const trwa = (tyg >= start && tyg < koniec) || (tyg + 10080 >= start && tyg + 10080 < koniec);
-      const za = trwa ? -1 : ((start - tyg) % 10080 + 10080) % 10080;
+      const start = e.d * 1440 + minuty(e.g), koniec = start + e.k;
+      trwa = (tyg >= start && tyg < koniec) || (tyg + 10080 >= start && tyg + 10080 < koniec);
+      za = trwa ? -1 : ((start - tyg) % 10080 + 10080) % 10080;
       if (!best || za < best.za) best = { e, za, trwa, koniec };
     }
     const nb = document.getElementById("kal-najblizsze");
-    if (!best) { nb.hidden = true; return; }
-    const e = best.e;
-    let kiedy;
-    if (best.trwa) kiedy = "trwa do " + doGodz(best.koniec);
-    else if (best.za < 60) kiedy = "za " + best.za + " min";
-    else {
-      const dni = Math.floor((n.min + best.za) / 1440);
-      kiedy = dni === 0 ? "dziś o " + e.g : dni === 1 ? "jutro o " + e.g : DNI_KIEDY[e.d] + " o " + e.g;
+    if (!best) { nb.hidden = true; } else {
+      const e = best.e;
+      let kiedy;
+      if (best.trwa) kiedy = "trwa do " + doGodz(best.koniec);
+      else if (best.za < 60) kiedy = "za " + best.za + " min";
+      else {
+        const dni = Math.floor((n.min + best.za) / 1440);
+        const dd = e.dz !== null ? e.dz : (n.dz === null ? null : n.dz + dni);
+        kiedy = dni === 0 ? "dziś o " + e.g : dni === 1 ? "jutro o " + e.g : (e.dz !== null ? DNI_KIEDY[new Date(e.dz * 86400000).getUTCDay()] : DNI_KIEDY[e.d]) + (dd !== null && e.dz !== null ? " " + dataSlownie(dd) : "") + " o " + e.g;
+      }
+      nb.innerHTML = '<small>' + (best.trwa ? "Trwa teraz" : "Najbliższe") + '</small><b>' + esc(e.t) + '</b><span>' + esc(e.m) + (e.m ? ' · ' : '') + '<em>' + kiedy + '</em></span>';
+      nb.hidden = false;
     }
-    nb.innerHTML = '<small>' + (best.trwa ? "Trwa teraz" : "Najbliższe") + '</small><b>' + esc(e.t) + '</b><span>' + esc(e.m) + ' · <em>' + kiedy + '</em></span>';
-    nb.hidden = false;
+    // jednorazowe poza tym tygodniem (do 4, w najbliższym miesiącu)
+    const dalej = document.getElementById("kal-dalej");
+    const poza = pon === null ? [] : W.filter(e => e.dz !== null && e.dz > pon + 6 && e.dz <= n.dz + 31).sort((a, b) => a.dz - b.dz || minuty(a.g) - minuty(b.g)).slice(0, 4);
+    dalej.innerHTML = poza.length ? '<small>Dalej w kalendarzu</small>' + poza.map(e => '<span><b>' + esc(e.t) + '</b> – ' + DNI_KIEDY[new Date(e.dz * 86400000).getUTCDay()] + " " + dataSlownie(e.dz) + " o " + esc(e.g) + (e.m ? ", " + esc(e.m) : "") + '</span>').join("") : "";
+    dalej.hidden = !poza.length;
   }
+  document.addEventListener("kalendarz-z-serwera", rysuj);
   rysuj();
   setInterval(rysuj, 60000);
 })();

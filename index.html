@@ -352,6 +352,52 @@ footer p{margin:0;max-width:560px}
   .kal-najblizsze{padding-inline:12px}
 }
 
+/* ---------- Rozdział VII: miasto na obrazku (15.12) – stopnie jako schody, uznanie, urzędy z prawami.
+   Dane z rp.lua: MIA.STOPNIE (progi), DOMA.wymog (dom/duży dom/karczma), TAB.mozeUsuwac, MIA.oplata, uznanie (+1 co 6 min w mieście,
+   +1 za 10 gr u kupców, +1 za 5 PD, +25 za zlecenie z tablicy), URZ.PRAWA (kto co może). ---------- */
+.mst{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:18px 26px;align-items:start;margin-bottom:6px}
+.mst-schody{list-style:none;margin:0;padding:0;display:flex;flex-direction:column-reverse;gap:7px}
+.mst-schody li{display:grid;grid-template-columns:38px minmax(0,1fr);column-gap:10px;align-items:center}
+.mst-nr{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;font-family:var(--f-tytul);font-weight:700;font-size:12.5px;color:#3a1a08;background:radial-gradient(circle at 35% 30%,#f6dc95,#b98a35);box-shadow:0 0 0 2px #6b4a1e,0 2px 4px rgba(0,0,0,.3)}
+.mst-pas{width:calc(40% + var(--n) * 60% / 7);min-width:0;display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;padding:6px 12px 7px;border-radius:3px 14px 14px 3px;
+  border:1px solid #c99b4e;background:linear-gradient(90deg,#4a0d0b,#8a1d1a);box-shadow:0 2px 6px rgba(60,20,5,.35),inset 0 1px 0 rgba(255,220,160,.25)}
+.mst-schody li:nth-child(n+5) .mst-pas{background:linear-gradient(90deg,#5a120e,#9c2a1c 70%,#a8702a)}
+.mst-schody li:last-child .mst-pas{background:linear-gradient(90deg,#6a1610,#a8461f 55%,#d2a24a);border-color:#f0c564}
+.mst-pas b{font-family:var(--f-tytul);font-size:15px;letter-spacing:.03em;color:var(--zloto-jasne);white-space:nowrap}
+.mst-pas small{font-size:14.5px;font-style:italic;color:#ecd9b1;white-space:nowrap}
+.mst-co{grid-column:2;margin:2px 0 0 4px;font-size:15.5px;line-height:1.3;color:#3d2817}
+.mst-uznanie{padding:14px 16px;border:1px solid rgba(90,63,40,.4);border-radius:6px;background:rgba(255,248,225,.5)}
+.mst-uznanie h5{font-family:var(--f-tytul);font-size:15px;margin:0 0 8px;color:var(--krew);text-align:center}
+.mst-uznanie ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.mst-uznanie li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;align-items:baseline;font-size:15.5px;line-height:1.3;color:#3d2817}
+.mst-uznanie li b{font-family:var(--f-tytul);font-size:19px;color:var(--krew);text-align:right}
+.mst-uznanie p{margin:10px 0 0;padding-top:8px;border-top:1px dashed rgba(90,63,40,.4);font-size:15px;font-style:italic;line-height:1.35;color:var(--atrament-jasny)}
+.urz{display:grid;justify-items:center;gap:0;margin-bottom:6px}
+.urz-karta{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:12px;align-items:center;padding:10px 14px;border:1px solid rgba(90,63,40,.42);border-radius:6px;background:rgba(255,248,225,.55);min-width:0;text-align:left}
+.urz-karta b{font-family:var(--f-tytul);font-size:15.5px;color:var(--atrament)}
+.urz-karta p{margin:2px 0 0;font-size:15.5px;line-height:1.35;color:#3d2817}
+.urz-ikona{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,#9c2020,#4a0d0b);box-shadow:0 0 0 2px #c99b4e,0 2px 5px rgba(0,0,0,.3)}
+.urz-ikona svg{width:25px;height:25px}
+.urz-pan{width:min(420px,100%);border:2px solid #b58b43;background:linear-gradient(180deg,#f6e8c6,#e2c891);box-shadow:0 6px 14px rgba(90,50,15,.25)}
+.urz-pan .urz-ikona{width:52px;height:52px;box-shadow:0 0 0 3px #f0c564,0 2px 6px rgba(0,0,0,.35)}
+.urz-pan{grid-template-columns:52px minmax(0,1fr)}
+.urz-wyznacza{display:flex;flex-direction:column;align-items:center;margin:2px 0 6px;font-size:14.5px;font-style:italic;color:var(--atrament-jasny)}
+.urz-wyznacza::before{content:"";width:2px;height:16px;background:#b58b43;margin-bottom:2px}
+.urz-wyznacza::after{content:"";width:0;height:0;border:6px solid transparent;border-top-color:#b58b43;margin-top:2px}
+.urz-lista{list-style:none;margin:0;padding:0;width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.urz-wojt-uwaga{display:block;margin-top:3px;font-size:14px;font-style:italic;color:#6b3f8a}
+.urz-dol{margin:14px 0 0;text-align:center;font-size:16px;font-style:italic;color:var(--atrament-jasny)}
+@media (max-width:1180px){
+  .mst{grid-template-columns:minmax(0,1fr)}
+  .urz-lista{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .urz-lista{grid-template-columns:minmax(0,1fr)}
+  .mst-pas{width:100%}
+  .mst-schody li{grid-template-columns:34px minmax(0,1fr);column-gap:8px}
+  .mst-nr{width:32px;height:32px;font-size:11.5px}
+}
+
 /* ---------- stany przy wpisach „Co jest na serwerze” (13.12) ---------- */
 .stany{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin:-16px auto 26px;color:#d9c094;font-size:17px}
 .stany span{display:inline-flex;align-items:center;gap:7px}
@@ -829,10 +875,31 @@ footer p{margin:0;max-width:560px}
 
           <article class="rozdzial" role="tabpanel" id="r-miasto" aria-labelledby="t-miasto">
             <header><p class="nr">Rozdział VII</p><h3>Miasto, urzędy i rody</h3><p class="lead">Kto rządzi miastem, ten pisze jego prawa. A kto ma ród, ten nie jest sam.</p></header>
+            <!-- Miasto na obrazku (15.12, propozycja 3): stopnie i urzędy – dane z rp.lua (opis przy CSS .mst) -->
+            <h4>Stopnie w mieście</h4>
+            <div class="mst">
+              <ol class="mst-schody" aria-label="Stopnie w mieście, od najniższego"><li style="--n:1"><span class="mst-nr">I</span><div class="mst-pas"><b>Mieszkaniec</b><small>0 uznania</small></div><p class="mst-co">Meldunek u pisarza. Po śmierci wracasz do swojego miasta.</p></li><li style="--n:2"><span class="mst-nr">II</span><div class="mst-pas"><b>Obywatel</b><small>300 uznania</small></div><p class="mst-co">Dom mały i zwykły. Wystawiasz zlecenia na tablicy swojego miasta bez opłaty.</p></li><li style="--n:3"><span class="mst-nr">III</span><div class="mst-pas"><b>Mieszczanin</b><small>1200 uznania</small></div><p class="mst-co">Duży dom.</p></li><li style="--n:4"><span class="mst-nr">IV</span><div class="mst-pas"><b>Patrycjusz</b><small>3000 uznania</small></div><p class="mst-co">Karczma. Zdejmujesz zlecenia z tablicy swojego miasta.</p></li><li style="--n:5"><span class="mst-nr">V</span><div class="mst-pas"><b>Ławnik</b><small>6000 uznania</small></div><p class="mst-co">Szacunek miasta.</p></li><li style="--n:6"><span class="mst-nr">VI</span><div class="mst-pas"><b>Rajca</b><small>10 000 uznania</small></div><p class="mst-co">Szacunek miasta.</p></li><li style="--n:7"><span class="mst-nr">VII</span><div class="mst-pas"><b>Ojciec miasta</b><small>16 000 uznania</small></div><p class="mst-co">Najwyższy stopień w mieście.</p></li></ol>
+              <div class="mst-uznanie">
+                <h5>Skąd uznanie</h5>
+                <ul>
+                  <li><b>+10</b><span>za każdą godzinę w swoim mieście</span></li>
+                  <li><b>+25</b><span>za zlecenie z tablicy swojego miasta</span></li>
+                  <li><b>+1</b><span>za każde 10 groszy u kupców</span></li>
+                  <li><b>+1</b><span>za każde 5 PD pracy w mieście</span></li>
+                </ul>
+                <p>Uznanie liczy się tylko w mieście, w którym jesteś zameldowany. Po przeprowadzce w starym mieście spada o połowę.</p>
+              </div>
+            </div>
+            <h4>Urzędy miasta</h4>
+            <div class="urz">
+              <div class="urz-karta urz-pan"><span class="urz-ikona"><svg viewBox="0 0 32 32" fill="none" stroke="#f4dfa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 23h22l2-13-7 5-6-9-6 9-7-5z"/><path d="M5 27h22"/></svg></span><div><b>Pan miasta</b><p>Głowa miasta. Ma wszystkie prawa urzędu i wyznacza urzędników.</p></div></div>
+              <div class="urz-wyznacza">wyznacza</div>
+              <ul class="urz-lista"><li class="urz-karta"><span class="urz-ikona"><svg viewBox="0 0 32 32" fill="none" stroke="#f4dfa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="16" r="5"/><path d="M15 16h13M24 16v5M28 16v4"/></svg></span><div><b>Rządca</b><p>Wypłaty ze skarbca, prośby do urzędu i listy zbrojne (pozwolenie na broń).</p></div></li><li class="urz-karta"><span class="urz-ikona"><svg viewBox="0 0 32 32" fill="none" stroke="#f4dfa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h13a3 3 0 0 1 3 3v15"/><path d="M9 5a3 3 0 0 0-3 3v2h4"/><path d="M10 7v18a3 3 0 0 0 3 3h11"/><path d="M14 12h7M14 16h7M14 20h4"/><circle cx="23" cy="24" r="3"/></svg></span><div><b>Wójt</b><p>Wypłaty ze skarbca, prośby, cennik wykroczeń, listy gończe i zbrojne. Mianuje strażników.<span class="urz-wojt-uwaga">Od stycznia 2027 z wyborów, do tego czasu z wyboru pana.</span></p></div></li><li class="urz-karta"><span class="urz-ikona"><svg viewBox="0 0 32 32" fill="none" stroke="#f4dfa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 5v21M10 27h12M6 9h20"/><path d="M6 9l-4 8h8zM26 9l-4 8h8z"/><path d="M2 17a4 2 0 0 0 8 0M22 17a4 2 0 0 0 8 0"/></svg></span><div><b>Sędzia</b><p>Prośby, cennik wykroczeń, listy gończe i zawieszenie obywatelstwa.</p></div></li><li class="urz-karta"><span class="urz-ikona"><svg viewBox="0 0 32 32" fill="none" stroke="#f4dfa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21c0-8 4.5-14 10-14s10 6 10 14v4H6z"/><path d="M16 7v18M6 19h20"/><path d="M16 3v4"/></svg></span><div><b>Kapitan straży</b><p>Listy gończe i zbrojne. Mianuje strażników.</p></div></li><li class="urz-karta"><span class="urz-ikona"><svg viewBox="0 0 32 32" fill="none" stroke="#f4dfa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3v4"/><circle cx="16" cy="9.5" r="2.5"/><path d="M14.8 12L8 28M17.2 12L24 28"/><path d="M10.5 22h11"/></svg></span><div><b>Architekt</b><p>Budowy w mieście i prośby o nie.</p></div></li><li class="urz-karta"><span class="urz-ikona"><svg viewBox="0 0 32 32" fill="none" stroke="#f4dfa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 2l3 7h-6z"/><path d="M16 9v21"/><path d="M11 13c2 1 8 1 10 0"/><path d="M19 11c3 1 5 3 5 6-2-1-4-1-5-1"/></svg></span><div><b>Strażnicy</b><p>Pilnują porządku i nakładają grzywny. Mianuje ich kapitan, wójt albo pan.</p></div></li></ul>
+              <p class="urz-dol">Grzywnę nakłada każdy urzędnik i strażnik. Prośby do urzędu składasz u pisarza.</p>
+            </div>
+            <h4>Miasto, rody i królestwo</h4>
             <div class="wpisy">
               <div class="wpis"><h5>Miasta</h5><p>Miskovice, Suchodol, Przytoki, Grunt, Ratboř, Buchlovice, Stará Kutná, Bylany i Vysoká mają osobnych pisarzy, tablice zleceń, skarbce i mapy łanów. Kolejne miasta i wsie dojdą wraz z rozwojem serwera.</p></div>
-              <div class="wpis"><h5>Meldunek i stopnie</h5><p>Meldujesz się u pisarza w jednym mieście. Uznanie rośnie za czas, pracę, handel i zlecenia: Mieszkaniec, Obywatel, Mieszczanin, Patrycjusz, Ławnik, Rajca i Ojciec miasta. Wyższy stopień pozwala kupić dom.</p></div>
-              <div class="wpis"><h5>Urzędy</h5><p>Pan miasta wyznacza rządcę, sędziego, kapitana straży i architekta, a kapitan mianuje strażników. Wójta od stycznia 2027 wybierają mieszczanie, a do tego czasu wyznacza go pan. Urzędnicy przyjmują prośby, nakładają grzywny, wystawiają listy gończe i pozwolenia na broń.</p></div>
               <div class="wpis" data-stan="wkrotce"><h5>Wybory wójta</h5><p>Co miesiąc u pisarza: do 3. dnia zgłaszają się kandydaci, od 4. do 6. głosują mieszczanie. Głos ma konto zameldowane w mieście od tygodnia, ze stopniem Obywatela i co najmniej 10 godzinami gry, a kto gra dłużej, ma mocniejszy głos. Pan nie odwoła wybranego wójta. Pierwsze wybory: 1–6 stycznia 2027.</p></div>
               <div class="wpis" data-stan="wkrotce"><h5>Podatki miasta</h5><p>Każde miasto ma własne podatki: szos od domu, targowe od straganów, czopowe od karczmy, opłatę za meldunek i pogłówne. Wójt zmienia je u pisarza, ale tylko w widełkach ustalonych przez ekipę, raz na tydzień i o jeden krok. Ze skarbca w każdą niedzielę idzie żołd dla urzędników i strażników.</p></div>
               <div class="wpis"><h5>Skarbiec miasta</h5><p>Wpływają do niego opłaty za meldunek i u pisarza, część prowizji z aukcji i grzywny. Pan, rządca i wójt widzą księgę wpływów.</p></div>

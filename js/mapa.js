@@ -4,14 +4,15 @@
 // 14.12 22:26 (Jarosław: „nazwy miast… legendę tej mapy… osoby z naszej frakcji, żebyśmy widzieli”): podpisy miejscowości z gry,
 // legenda po lewej (Ty, ród, miejscowości, lista ludzi z rodu w grze) i znaczniki członków rodu – serwer gry dokłada je do wiersza
 // oglądającego (kolumna rod, blok SLM: tylko ten sam ród, obaj w grze), pełny ekran na drugi monitor.
-// Mapa: region Kuttenberg z gry (img/mapa/mapa_g0..8.jpg = 6144 × 5120 px, połowa regionu 12288 × 10240; mapa_male.jpg – podgląd
+// Mapa: region Kuttenberg z gry (img/mapa/mapa2_g0..8.jpg = 6144 × 5120 px, połowa regionu 12288 × 10240; mapa2_male.jpg – podgląd
 // 1536 × 1280), przelicznik świat → region jak w oknie mapy w grze (ui/mapa, transform kutnohorsko).
+// 15.12: kafle bez chmur gry wokół regionu (chmury zastąpione pergaminem, właściciel: „nie podobają mi się te chmury dookoła mapy”).
 "use strict";
 (() => {
   const TR = [1.5, -1.5, 6144, -1.5, -1.5, 10240];
   const W = 6144, H = 5120;
   const KAFLE = [];
-  for (let i = 0; i < 9; i++) { const r = Math.floor(i / 3), c = i % 3; KAFLE.push({ src: "img/mapa/mapa_g" + i + ".jpg", x: c * 2048, y: r * 1707, w: 2048, h: r === 2 ? 1706 : 1707 }); }
+  for (let i = 0; i < 9; i++) { const r = Math.floor(i / 3), c = i % 3; KAFLE.push({ src: "img/mapa/mapa2_g" + i + ".jpg", x: c * 2048, y: r * 1707, w: 2048, h: r === 2 ? 1706 : 1707 }); }
   const CO = 3000, OGLADAM = 20000, SWIEZE = 12;
   const MAKS = 2;           // najbliżej: 1 piksel mapy = 2 piksele ekranu
   const ZNAK = { kutnohorsko: "Kuttenberg", kuttenberg: "Kuttenberg", trosecko: "Trosky", trosky: "Trosky" };
@@ -81,7 +82,7 @@
     okno.setAttribute("role", "application");
     okno.setAttribute("aria-label", "Mapa Kuttenbergu z położeniem Twojej postaci. Przeciągnij, aby przesunąć; kółko myszy albo + i − przybliża.");
     const plotno = el("div", "mapa-plotno");
-    const tlo = el("img", "mapa-tlo"); tlo.alt = ""; tlo.src = "img/mapa/mapa_male.jpg"; tlo.decoding = "async"; tlo.draggable = false;
+    const tlo = el("img", "mapa-tlo"); tlo.alt = ""; tlo.src = "img/mapa/mapa2_male.jpg"; tlo.decoding = "async"; tlo.draggable = false;
     const kafle = el("div", "mapa-kafle");
     const miejsca = el("div", "mapa-miejsca"); miejsca.hidden = !s.u.miasta; miejsca.setAttribute("aria-hidden", "true");
     for (const [n, x, y, k] of MIEJSCA.slice().sort((a, b) => { const ia = WAGA.indexOf(a[3]), ib = WAGA.indexOf(b[3]); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib); })) {

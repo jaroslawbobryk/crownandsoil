@@ -445,7 +445,7 @@ input:focus-visible{outline:2px solid #9c2020;outline-offset:1px}
 /* =====================================================================================================================
    Mapa na żywo (14.12, js/mapa.js): region Kuttenbergu z gry, strzałka postaci, przeciąganie i przybliżanie.
    ===================================================================================================================== */
-.mapa-ramka{position:relative;border:2px solid #9b7536;border-radius:6px;box-shadow:0 0 0 2px #3a1a08,0 10px 26px rgba(0,0,0,.45);background:#1b241b;overflow:hidden}
+.mapa-ramka{position:relative;border:2px solid #9b7536;border-radius:6px;box-shadow:0 0 0 2px #3a1a08,0 10px 26px rgba(0,0,0,.45);background:#b49b6c;overflow:hidden}
 .mapa-okno{position:relative;width:100%;aspect-ratio:6/5;max-height:calc(100vh - 120px);min-height:280px;overflow:hidden;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;outline:none}
 .mapa-okno:focus-visible{box-shadow:inset 0 0 0 3px #d6ad5c}
 .mapa-okno.ciagnie{cursor:grabbing}

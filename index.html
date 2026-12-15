@@ -72,6 +72,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .social a{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;border:1px solid #b38a45;color:var(--zloto-jasne);background:rgba(0,0,0,.2);transition:background .2s,box-shadow .2s}
 .social a:hover,.social a:focus-visible{background:rgba(214,173,92,.18);box-shadow:0 0 12px rgba(240,200,110,.4);outline:none}
 .social svg{width:20px;height:20px}
+/* 15.12: menu z „Kalendarzem” – między burgerem (1260 px) a 1400 px ikony Discord/TikTok w pasku chowają się (są w hero, „Jak dołączyć” i stopce), żeby nic nie wychodziło w bok */
+@media (min-width:1261px) and (max-width:1400px){.social{display:none}}
 .obserwuj{margin-top:22px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
 .obserwuj a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--zloto-jasne);font-family:var(--f-tytul);font-size:15px;letter-spacing:.05em;padding:8px 16px;border:1px solid #b38a45;border-radius:999px}
 .obserwuj a:hover,.obserwuj a:focus-visible{background:rgba(214,173,92,.15);outline:none}
@@ -286,6 +288,70 @@ footer p{margin:0;max-width:560px}
 .tlum-rekord a{display:inline-block;margin-top:6px;font-family:var(--f-tytul);font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--zloto-jasne);border:1px solid #b38a45;border-radius:3px;padding:5px 10px}
 .tlum-rekord a:hover,.tlum-rekord a:focus-visible{background:rgba(214,173,92,.15);outline:none}
 
+/* ---------- Adres serwera (15.12): adres z „Kopiuj” i „Połącz” (kcdmp://connect). Właściciel: „może być publiczne”.
+   Zmiana tunelu = zamień adres w całym index.html (pasek #adres i krok „Połącz się z serwerem”); skrypt bierze go z tekstu. ---------- */
+.adres{background:#140906;border-bottom:1px solid #5a3a1a;padding-block:14px 16px}
+.adres .wew{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 18px}
+.adres-tyt{margin:0;font-family:var(--f-tytul);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#a98a55}
+.adres-kod{font-family:var(--f-tekst);font-weight:700;font-size:clamp(17px,2.2vw,22px);color:var(--zloto-jasne);user-select:all;overflow-wrap:anywhere;min-width:0;text-align:center}
+.adres-przyciski{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.adres-kopiuj,.adres-polacz{font-family:var(--f-tytul);font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:7px 14px;border-radius:3px;border:1px solid #b38a45;cursor:pointer;line-height:1.2;background:transparent;color:var(--zloto-jasne)}
+.adres-polacz{background:linear-gradient(180deg,#9c2020,#6a1010);border-color:#c99b4e}
+.adres-kopiuj:hover,.adres-kopiuj:focus-visible{background:rgba(214,173,92,.15);outline:none}
+.adres-polacz:hover,.adres-polacz:focus-visible{filter:brightness(1.18);outline:none}
+.adres-uwaga{flex-basis:100%;margin:0;text-align:center;font-size:15.5px;font-style:italic;color:#a98a55}
+.glejt .krok-adres{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:6px 0}
+.glejt .krok-adres code{font-family:var(--f-tekst);font-weight:700;font-size:18px;color:var(--krew);overflow-wrap:anywhere;user-select:all;min-width:0}
+.glejt .krok-adres button,.glejt .krok-adres a{font-family:var(--f-tytul);font-weight:400;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:5px 10px;border-radius:3px;border:1px solid #8a6a40;background:rgba(255,248,225,.5);color:var(--atrament);cursor:pointer;line-height:1.2}
+.glejt .krok-adres a{background:linear-gradient(180deg,#9c2020,#6a1010);color:var(--zloto-jasne);border-color:#6a1010}
+
+/* ---------- Kalendarz królestwa (15.12): stałe wydarzenia tygodnia, czas polski. Dane: KALENDARZ w skrypcie na dole strony. ---------- */
+.kalendarz{padding-block:58px 64px;background:
+  repeating-linear-gradient(90deg,rgba(0,0,0,.07) 0 2px,transparent 2px 11px),
+  radial-gradient(ellipse at 50% 0%,rgba(120,30,20,.32),transparent 65%),
+  linear-gradient(180deg,#2a180f,#1b100b)}
+.kalendarz .naglowek{color:var(--zloto-jasne)}
+.kal-podtytul{text-align:center;font-style:italic;margin:-14px auto 22px;font-size:20px;max-width:760px;color:#d9c094}
+.kal-najblizsze{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:4px 14px;max-width:860px;margin:0 auto 34px;padding:12px 20px;border:1px solid #8c6a33;border-radius:6px;background:linear-gradient(180deg,rgba(122,23,23,.42),rgba(40,12,10,.62));text-align:center}
+.kal-najblizsze[hidden]{display:none}
+.kal-najblizsze small{font-family:var(--f-tytul);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#c9a96a}
+.kal-najblizsze b{font-family:var(--f-tytul);font-size:19px;color:var(--zloto-jasne);letter-spacing:.03em}
+.kal-najblizsze span{font-size:18px;color:#e8d5ad}
+.kal-najblizsze em{font-style:normal;font-weight:700;color:#f0c564}
+.kal-tydzien{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:16px 14px}
+.kal-dzien{position:relative;display:flex;flex-direction:column;min-width:0;padding:26px 12px 16px;border-radius:4px;color:var(--atrament);text-align:center;
+  background:linear-gradient(180deg,#f3e4c1,#dcc292);box-shadow:0 8px 18px rgba(0,0,0,.45),inset 0 0 26px rgba(120,80,30,.28)}
+.kal-dzien::before{content:"";position:absolute;top:8px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f0d08a,#7a5520 70%);box-shadow:0 1px 2px rgba(0,0,0,.6)}
+.kal-dzien h3{margin:0 0 10px;font-family:var(--f-tytul);font-size:14.5px;letter-spacing:.06em;color:var(--krew)}
+.kal-lewa{display:flex;flex-direction:column;align-items:center}
+.kal-ikona{width:50px;height:50px;margin:0 auto 8px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 40% 35%,#9c2020,#4a0d0b);box-shadow:0 0 0 2px #c99b4e,0 3px 8px rgba(0,0,0,.4)}
+.kal-ikona svg{width:28px;height:28px}
+.kal-godz{font-family:var(--f-tytul);font-weight:700;font-size:21px;line-height:1.1;color:var(--atrament)}
+.kal-tyt{margin:6px 0 2px;font-weight:700;font-size:18.5px;line-height:1.15}
+.kal-miejsce{margin:0;font-size:15px;font-style:italic;color:var(--atrament-jasny);line-height:1.25}
+.kal-opis{margin:8px 0 0;font-size:15.5px;line-height:1.35;color:#3d2817}
+.kal-dzien.wolny{background:linear-gradient(180deg,#e3cfa5,#c9ae7e)}
+.kal-dzien.wolny .kal-tyt{color:#6b5236;font-weight:600}
+.kal-dzien.dzis{box-shadow:0 0 0 3px #f0c564,0 0 24px rgba(240,197,100,.45),0 8px 18px rgba(0,0,0,.45),inset 0 0 26px rgba(120,80,30,.28)}
+.kal-dzis{position:absolute;top:-11px;right:10px;padding:2px 9px;border-radius:3px;font-family:var(--f-tytul);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#3a1a08;background:linear-gradient(180deg,#f4dfa6,#c99b3c);box-shadow:0 2px 4px rgba(0,0,0,.5)}
+.kal-uwaga{text-align:center;margin:24px auto 0;font-size:16px;font-style:italic;color:#a98a55;max-width:760px}
+@media (max-width:1100px){
+  .kal-tydzien{grid-template-columns:minmax(0,1fr);gap:12px;max-width:660px;margin-inline:auto}
+  .kal-dzien{display:grid;grid-template-columns:136px minmax(0,1fr);column-gap:16px;align-items:center;text-align:left;padding:16px 16px 16px 14px}
+  .kal-dzien::before{left:10px;top:10px;margin:0}
+  .kal-dzien h3{margin-bottom:8px}
+  .kal-ikona{width:44px;height:44px;margin-bottom:6px}
+  .kal-ikona svg{width:24px;height:24px}
+  .kal-godz{font-size:19px}
+  .kal-tyt{margin-top:0}
+  .kal-opis{margin-top:4px}
+}
+@media (max-width:420px){
+  .kal-dzien{grid-template-columns:104px minmax(0,1fr);column-gap:12px;padding-inline:8px 12px}
+  .kal-dzien h3{font-size:12px;letter-spacing:0}
+  .kal-najblizsze{padding-inline:12px}
+}
+
 /* ---------- stany przy wpisach „Co jest na serwerze” (13.12) ---------- */
 .stany{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin:-16px auto 26px;color:#d9c094;font-size:17px}
 .stany span{display:inline-flex;align-items:center;gap:7px}
@@ -479,6 +545,7 @@ footer p{margin:0;max-width:560px}
       <li><a href="#rozgrywka">Rozgrywka</a></li>
       <li><a href="#na-serwerze">Na serwerze</a></li>
       <li><a href="#swiat">Świat</a></li>
+      <li><a href="#kalendarz">Kalendarz</a></li>
       <li><a href="#jak-dolaczyc">Jak dołączyć</a></li>
     </ul>
     <a class="konto-btn" id="konto-btn" href="konto.html" title="Logowanie loginem i hasłem z gry"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5z"/></svg><span>Zaloguj się</span></a>
@@ -517,6 +584,16 @@ footer p{margin:0;max-width:560px}
     </div>
   </section>
 
+  <!-- Adres serwera (15.12, właściciel: „może być publiczne”): Kopiuj + Połącz (kcdmp://connect – link nakładki KCD:MP). -->
+  <section class="adres" id="adres" aria-label="Adres serwera">
+    <div class="wew">
+      <p class="adres-tyt">Adres serwera</p>
+      <code class="adres-kod js-adres">dismissed-biography.tun.ply.gg:26823</code>
+      <div class="adres-przyciski"><button type="button" class="adres-kopiuj js-kopiuj-adres">Kopiuj</button><a class="adres-polacz js-polacz" href="kcdmp://connect/dismissed-biography.tun.ply.gg:26823">Połącz w KCD:MP</a></div>
+      <p class="adres-uwaga">Na liście serwerów KCD:MP szukaj „Crown &amp; Soil”. Serwer ma hasło – podajemy je na Discordzie.</p>
+    </div>
+  </section>
+
   <section class="pergamin o-serwerze" id="o-serwerze">
     <div class="wew">
       <div class="naglowek"><h2>O serwerze</h2></div>
@@ -529,7 +606,7 @@ footer p{margin:0;max-width:560px}
           <ul class="fakty">
             <li><b>1403</b><span>Królestwo Czeskie</span></li>
             <li><b>Do 100</b><span>poziomów w każdym fachu</span></li>
-            <li><b>2 miasta</b><span>Miskovice i Suchodol</span></li>
+            <li><b>9 miast i wsi</b><span>każde z własnym pisarzem</span></li>
           </ul>
         </div>
       </div>
@@ -753,7 +830,7 @@ footer p{margin:0;max-width:560px}
           <article class="rozdzial" role="tabpanel" id="r-miasto" aria-labelledby="t-miasto">
             <header><p class="nr">Rozdział VII</p><h3>Miasto, urzędy i rody</h3><p class="lead">Kto rządzi miastem, ten pisze jego prawa. A kto ma ród, ten nie jest sam.</p></header>
             <div class="wpisy">
-              <div class="wpis"><h5>Miasta</h5><p>Miskovice i Suchodol mają osobnych pisarzy, tablice zleceń, skarbce i mapy łanów. Kolejne miasta i wsie dojdą wraz z rozwojem serwera.</p></div>
+              <div class="wpis"><h5>Miasta</h5><p>Miskovice, Suchodol, Przytoki, Grunt, Ratboř, Buchlovice, Stará Kutná, Bylany i Vysoká mają osobnych pisarzy, tablice zleceń, skarbce i mapy łanów. Kolejne miasta i wsie dojdą wraz z rozwojem serwera.</p></div>
               <div class="wpis"><h5>Meldunek i stopnie</h5><p>Meldujesz się u pisarza w jednym mieście. Uznanie rośnie za czas, pracę, handel i zlecenia: Mieszkaniec, Obywatel, Mieszczanin, Patrycjusz, Ławnik, Rajca i Ojciec miasta. Wyższy stopień pozwala kupić dom.</p></div>
               <div class="wpis"><h5>Urzędy</h5><p>Pan miasta wyznacza rządcę, sędziego, kapitana straży i architekta, a kapitan mianuje strażników. Wójta od stycznia 2027 wybierają mieszczanie, a do tego czasu wyznacza go pan. Urzędnicy przyjmują prośby, nakładają grzywny, wystawiają listy gończe i pozwolenia na broń.</p></div>
               <div class="wpis" data-stan="wkrotce"><h5>Wybory wójta</h5><p>Co miesiąc u pisarza: do 3. dnia zgłaszają się kandydaci, od 4. do 6. głosują mieszczanie. Głos ma konto zameldowane w mieście od tygodnia, ze stopniem Obywatela i co najmniej 10 godzinami gry, a kto gra dłużej, ma mocniejszy głos. Pan nie odwoła wybranego wójta. Pierwsze wybory: 1–6 stycznia 2027.</p></div>
@@ -812,11 +889,23 @@ footer p{margin:0;max-width:560px}
     <div class="wew">
       <div class="naglowek"><h2>Świat Crown &amp; Soil</h2></div>
       <div class="sceny">
-        <figure class="scena"><img src="img/scena0.jpg" alt="Targ w mieście pod bramą" loading="lazy"><figcaption><b>Miasta i targi</b><span>Miskovice i Suchodol: pisarz, lichwiarz, dom aukcyjny, magazyn miejski i stragany graczy.</span></figcaption></figure>
+        <figure class="scena"><img src="img/scena0.jpg" alt="Targ w mieście pod bramą" loading="lazy"><figcaption><b>Miasta i targi</b><span>Dziewięć miast i wsi z własnym pisarzem, a w Miskovicach i Suchodole także lichwiarz, dom aukcyjny, magazyn miejski i stragany graczy.</span></figcaption></figure>
         <figure class="scena"><img src="img/scena1.jpg" alt="Wędrowiec z koniem na wiejskiej drodze" loading="lazy"><figcaption><b>Szlaki i konwoje</b><span>Mistrzowie konwojów dają zlecenia przewozu. Wóz za plecami, kaucja w sakiewce, droga przed tobą.</span></figcaption></figure>
         <figure class="scena"><img src="img/scena2.jpg" alt="Zamek na wzgórzu nad lasem" loading="lazy"><figcaption><b>Zamki i władza</b><span>Urzędy, skarbiec miasta, rody i ich ambicje. Czasem także najazd pod bramy.</span></figcaption></figure>
         <figure class="scena"><img src="img/scena3.jpg" alt="Karczma pełna ludzi przy świecach" loading="lazy"><figcaption><b>Karczmy i izby</b><span>Jadło, kości, muzyka grajka i izby do wynajęcia na noc albo na dłużej.</span></figcaption></figure>
       </div>
+    </div>
+  </section>
+
+  <!-- Kalendarz królestwa (15.12, właściciel: „przygotuj taki kalendarz na stronę”): skrypt rysuje tydzień z KALENDARZ (na dole strony),
+       zaznacza dziś i najbliższe wydarzenie w czasie polskim. -->
+  <section class="kalendarz" id="kalendarz">
+    <div class="wew">
+      <div class="naglowek"><h2>Kalendarz królestwa</h2></div>
+      <p class="kal-podtytul">Stałe wydarzenia tygodnia. Godziny podajemy w czasie polskim.</p>
+      <p class="kal-najblizsze" id="kal-najblizsze" aria-live="polite" hidden></p>
+      <ol class="kal-tydzien" id="kal-tydzien"></ol>
+      <p class="kal-uwaga">Zmiany i dodatkowe wydarzenia ogłaszamy na Discordzie.</p>
     </div>
   </section>
 
@@ -834,7 +923,7 @@ footer p{margin:0;max-width:560px}
           <li data-krok="gra"><div><h4>Kup grę</h4><p>Potrzebujesz Kingdom Come: Deliverance II na Steam.</p></div></li>
           <li data-krok="discord"><div><h4>Dołącz do Discorda</h4><p>Tam są ogłoszenia, regulamin, adres serwera i pomoc dla nowych. <a class="js-discord" href="#jak-dolaczyc" rel="noopener">Wejdź na Discord</a></p></div></li>
           <li data-krok="kcdmp"><div><h4>Zainstaluj KCD:MP</h4><p>To nakładka do gry wieloosobowej. Instrukcję krok po kroku znajdziesz na Discordzie.</p></div></li>
-          <li data-krok="polacz"><div><h4>Połącz się z serwerem</h4><p>Adres serwera podajemy na Discordzie. Mod serwera „Crown and Soil” pobierze się przy łączeniu.</p></div></li>
+          <li data-krok="polacz"><div><h4>Połącz się z serwerem</h4><p>Kliknij „Połącz” albo wpisz adres w KCD:MP:</p><p class="krok-adres"><code class="js-adres">dismissed-biography.tun.ply.gg:26823</code><button type="button" class="js-kopiuj-adres">Kopiuj</button><a class="js-polacz" href="kcdmp://connect/dismissed-biography.tun.ply.gg:26823">Połącz</a></p><p>Hasło serwera podajemy na Discordzie. Mod serwera „Crown and Soil” pobierze się przy łączeniu.</p></div></li>
           <li data-krok="postac"><div><h4>Stwórz postać</h4><p>Poznasz zasady serwera, wybierzesz wygląd oraz imię i nazwisko z epoki. Wygląd zapisuje się na stałe.</p></div></li>
           <li data-krok="fach"><div><h4>Zamelduj się i wybierz fach</h4><p>Przewodnik w rogu ekranu zaprowadzi cię do pisarza miejskiego. Pierwszy wpis fachu jest za darmo. <a href="#poradnik">Poradnik na pierwszą godzinę</a></p></div></li>
         </ol>
@@ -978,7 +1067,7 @@ const R = {
   frakcje:{t:"Frakcje i urzędy",m:"Kto rządzi miastem, ten pisze jego prawa.",h:`<p>Gracze zakładają <b>rody</b>: do 12 rang z prawami, żołd, skarbiec i dzwon zbiórki. Rody zajmują niczyje miasta, prowadzą wojny i zawierają sojusze. Nowe rody ogłaszamy na Discordzie.</p><ul><li><b>Pan</b> wyznacza rządcę, sędziego, kapitana straży i architekta.</li><li><b>Wójta</b> od stycznia 2027 wybierają mieszczanie.</li><li><b>Kapitan</b> mianuje strażników.</li><li><b>Sędzia</b> rozstrzyga spory i wydaje wyroki.</li><li><b>Straż</b> pilnuje porządku na ulicach i drogach.</li></ul><p class="wiecej"><a href="#r-miasto">Więcej o mieście i rodach</a></p>`},
   prawo:{t:"Prawo",m:"Przed prawem są równi, przed strażą niekoniecznie.",h:`<ul><li>Straż może <b>związać</b> podejrzanego, przeszukać go i zakuć w <b>dyby</b>.</li><li>Za wykroczenia urzędnicy nakładają <b>grzywny</b>, które trafiają do skarbca miasta.</li><li><b>Kłusownictwo</b> kosztuje 1000 groszy kary. Zezwolenie na polowanie kupisz u kramarza, jeśli jesteś zameldowany w mieście.</li><li>Ranny nie umiera od razu. Ma 10 minut, żeby ktoś zaniósł go do <b>cyrulika</b>, na plecach, koniem albo wozem.</li></ul><p class="wiecej"><a href="#r-prawo">Więcej o prawie i walce</a></p>`},
   nieruchomosci:{t:"Nieruchomości",m:"Własny dach nad głową to pierwszy krok do znaczenia.",h:`<ul><li><b>Domy na sprzedaż</b> w miastach. Przed zakupem widzisz wszystko, co stoi na działce.</li><li>Klucze dorobisz i dasz zaufanym, a domownika dopiszesz w <b>Księdze posesji</b>.</li><li>Dom można <b>sprzedać innemu graczowi</b> albo miastu.</li><li><b>Izby w karczmie</b> wynajmiesz na krótko, zanim stać cię będzie na własny kąt.</li><li><b>Konie u woźnicy</b> i <b>wozy u mistrza konwojów</b> to dobytek, który też trzeba utrzymać.</li></ul><p class="wiecej"><a href="#r-dom">Więcej o domach, koniach i wozach</a></p>`},
-  mapa:{t:"Mapa Świata",m:"Od Miskovic po Suchodol.",h:`<p>Na mapie znajdziesz miasta z ich urzędami, kopalnie, łowiska, pola uprawne i tereny łowieckie. Nieodkryte miejsca zakrywają chmury, dopóki do nich nie dojdziesz.</p><p>Pełną mapę z opisami miejsc opublikujemy tutaj wkrótce.</p>`},
+  mapa:{t:"Mapa Świata",m:"Dziewięć miast i wsi, kopalnie i łowiska.",h:`<p>Na mapie znajdziesz miasta z ich urzędami, kopalnie, łowiska, pola uprawne i tereny łowieckie. Nieodkryte miejsca zakrywają chmury, dopóki do nich nie dojdziesz.</p><p>Pełną mapę z opisami miejsc opublikujemy tutaj wkrótce.</p>`},
   kroniki:{t:"Kroniki Serwera",m:"Co się wydarzyło w królestwie.",h:`<p>Tu będziemy spisywać najważniejsze wydarzenia: wybory urzędników, najazdy, wojny rodów i wielkie transakcje.</p><p>Do czasu pierwszych wpisów ogłoszenia i zmiany na serwerze znajdziesz na Discordzie w kategorii <b>Obwieszczenia</b> i <b>Kronika</b>.</p>`},
   regulamin:{t:"Regulamin",m:"Najważniejsze zasady w skrócie.",h:`<ul><li>Grasz swoją postacią przez cały czas. Sprawy spoza gry załatwiasz na Discordzie.</li><li>Nie wykorzystujesz w grze wiedzy, której twoja postać nie może mieć.</li><li>Nie zabijasz bez powodu fabularnego i dajesz innym szansę na reakcję.</li><li>Szanujesz innych graczy, także poza grą.</li><li>Błędy gry zgłaszasz ekipie, a nie wykorzystujesz.</li></ul><p class="wiecej"><a href="regulamin.html">Cały regulamin, zasady gry i prywatność</a></p>`},
   poradnik:{t:"Poradnik Nowego Gracza",m:"Pierwsze kroki w 1403 roku.",h:`<ul><li>Stwórz postać z imieniem i nazwiskiem z epoki.</li><li>Idź za przewodnikiem w rogu ekranu. Pokaże ci drogę do pisarza.</li><li>Zamelduj się w mieście u pisarza i wybierz fach. Bez meldunku nie kupisz zezwoleń.</li><li>Zarabiaj, sprzedając urobek w magazynie albo na aukcji.</li><li>Pod <b>Z</b> masz menu postaci, pod <b>F2</b> menu czynności, a pod <b>F6</b> gesty.</li><li>Pytaj na Discordzie w kategorii <b>Centrum pomocy</b>.</li></ul><p class="wiecej"><a href="#poradnik">Cały poradnik przybysza</a> · <a href="#r-kroki">Wszystkie klawisze</a></p>`}
@@ -1148,6 +1237,85 @@ okno.addEventListener("click", e => { const a = e.target.closest('a[href^="#"]')
   if (window.STAN_PROBKA) return pokaz(window.STAN_PROBKA);   // podgląd bez serwera
   fetch(SB_URL + "/rest/v1/rpc/stan_serwera", { method: "POST", headers: { apikey: SB_KEY, "Content-Type": "application/json" }, body: "{}" })
     .then(r => r.ok ? r.json() : null).then(pokaz).catch(() => {});
+})();
+
+// ---------- Adres serwera: Kopiuj (adres z tekstu obok) ----------
+document.querySelectorAll(".js-kopiuj-adres").forEach(b => b.addEventListener("click", async () => {
+  const kod = b.closest(".krok-adres, .adres").querySelector(".js-adres"), adres = kod.textContent.trim(), napis = b.textContent;
+  try { await navigator.clipboard.writeText(adres); b.textContent = "Skopiowano"; }
+  catch { const r = document.createRange(); r.selectNodeContents(kod); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Zaznaczono"; }
+  setTimeout(() => b.textContent = napis, 2000);
+}));
+
+// ---------- Kalendarz królestwa: stały tydzień (d: 0 = niedziela … 6 = sobota, g: godzina w czasie polskim, k: ile minut trwa) ----------
+// Na razie dane wpisane tutaj; gdy powstanie zakładka „Kalendarz” w panelu gry, przyjdą z serwera tą samą drogą co licznik graczy.
+const KALENDARZ = [
+  { d: 2, g: "19:00", k: 120, i: "woz",    t: "Wielki konwój",         m: "Spichlerz w Miskovicach", o: "Woźnice i kupcy ruszają razem do Suchodołu. Kto ma miecz, pilnuje drogi." },
+  { d: 3, g: "20:00", k: 60,  i: "miecz",  t: "Turniej przy kukle",    m: "Miskovice",               o: "Kto zada najwięcej ciosów w 30 sekund. Nagrody ogłasza ekipa." },
+  { d: 5, g: "20:00", k: 180, i: "kufel",  t: "Wieczór w karczmie",    m: "Karczma w Miskovicach",   o: "Grajkowie, trunki i opowieści. Dobra pora na nowe znajomości i umowy." },
+  { d: 6, g: "18:00", k: 180, i: "waga",   t: "Jarmark",               m: "Targ w Miskovicach",      o: "Stragany graczy, dom aukcyjny i handel z wozów. Przywieź towar z innych miast." },
+  { d: 0, g: "20:00", k: 60,  i: "tarcza", t: "Obrona przed najazdem", m: "Miasto podajemy w grze",  o: "Zbójcy ruszają na jedno z miast. Ostrzeżenie przyjdzie 10, 5 i 1 minutę przed atakiem." }
+];
+(() => {
+  const lista = document.getElementById("kal-tydzien"); if (!lista) return;
+  const DNI = ["Niedziela", "Poniedziałek", "Wtorek", "Środa", "Czwartek", "Piątek", "Sobota"];
+  const DNI_KIEDY = ["w niedzielę", "w poniedziałek", "we wtorek", "w środę", "w czwartek", "w piątek", "w sobotę"];
+  const IKONY = {
+    woz: '<path d="M3 11h17v7H3z"/><path d="M20 14l8-4"/><circle cx="8" cy="22" r="4"/><circle cx="17" cy="22" r="4"/><path d="M8 20v4M6 22h4M17 20v4M15 22h4"/>',
+    miecz: '<path d="M26 4l-1 5L12 22l-3-3L22 6z"/><path d="M7 16l9 9"/><path d="M10 22l-5 5"/><circle cx="4.5" cy="27.5" r="1.6"/>',
+    kufel: '<path d="M8 11h12v15a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2z"/><path d="M20 14h3a3 3 0 0 1 3 3v3a3 3 0 0 1-3 3h-3"/><path d="M7 11c-1-4 3-6 5-4 1-3 6-3 7 0 3-1 4 2 2 4"/><path d="M12 15v9M16 15v9"/>',
+    waga: '<path d="M16 5v21M10 27h12M6 9h20"/><path d="M6 9l-4 8h8zM26 9l-4 8h8z"/><path d="M2 17a4 2 0 0 0 8 0M22 17a4 2 0 0 0 8 0"/>',
+    tarcza: '<path d="M16 3l11 4v8c0 7.5-4.8 11.6-11 14-6.2-2.4-11-6.5-11-14V7z"/><path d="M16 8v16M10 14h12"/>'
+  };
+  const svg = i => '<svg viewBox="0 0 32 32" fill="none" stroke="#f4dfa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (IKONY[i] || IKONY.tarcza) + "</svg>";
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const minuty = g => { const [h, m] = g.split(":").map(Number); return h * 60 + (m || 0); };
+  const doGodz = n => { n = ((n % 1440) + 1440) % 1440; return Math.floor(n / 60) + ":" + String(n % 60).padStart(2, "0"); };
+  // teraz w czasie polskim (Europe/Warsaw); podgląd może podać window.KAL_TERAZ = { d, g }
+  function teraz() {
+    if (window.KAL_TERAZ) return { d: window.KAL_TERAZ.d, min: minuty(window.KAL_TERAZ.g) };
+    const c = {}; new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Warsaw", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+      .formatToParts(new Date()).forEach(p => c[p.type] = p.value);
+    return { d: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(c.weekday), min: Number(c.hour) % 24 * 60 + Number(c.minute) };
+  }
+  function rysuj() {
+    const n = teraz(), tyg = n.d * 1440 + n.min;
+    const html = [];
+    for (const d of [1, 2, 3, 4, 5, 6, 0]) {
+      const w = KALENDARZ.filter(e => e.d === d).sort((a, b) => minuty(a.g) - minuty(b.g));
+      const dzis = d === n.d ? ' dzis' : '';
+      const znak = dzis ? '<span class="kal-dzis">Dziś</span>' : '';
+      if (!w.length) {
+        html.push('<li class="kal-dzien wolny' + dzis + '">' + znak + '<div class="kal-lewa"><h3>' + DNI[d] + '</h3></div><div class="kal-prawa"><p class="kal-tyt">Dzień pracy</p><p class="kal-opis">Handel, rzemiosło i sprawy u pisarza.</p></div></li>');
+        continue;
+      }
+      for (const e of w) html.push('<li class="kal-dzien' + dzis + '">' + znak + '<div class="kal-lewa"><h3>' + DNI[d] + '</h3><span class="kal-ikona">' + svg(e.i) + '</span><span class="kal-godz">' + esc(e.g) + '</span></div>' +
+        '<div class="kal-prawa"><p class="kal-tyt">' + esc(e.t) + '</p><p class="kal-miejsce">' + esc(e.m) + '</p><p class="kal-opis">' + esc(e.o) + '</p></div></li>');
+    }
+    lista.innerHTML = html.join("");
+    // najbliższe: trwające albo pierwsze w przód (tydzień w kółko)
+    let best = null;
+    for (const e of KALENDARZ) {
+      const start = e.d * 1440 + minuty(e.g), koniec = start + (e.k || 60);
+      const trwa = (tyg >= start && tyg < koniec) || (tyg + 10080 >= start && tyg + 10080 < koniec);
+      const za = trwa ? -1 : ((start - tyg) % 10080 + 10080) % 10080;
+      if (!best || za < best.za) best = { e, za, trwa, koniec };
+    }
+    const nb = document.getElementById("kal-najblizsze");
+    if (!best) { nb.hidden = true; return; }
+    const e = best.e;
+    let kiedy;
+    if (best.trwa) kiedy = "trwa do " + doGodz(best.koniec);
+    else if (best.za < 60) kiedy = "za " + best.za + " min";
+    else {
+      const dni = Math.floor((n.min + best.za) / 1440);
+      kiedy = dni === 0 ? "dziś o " + e.g : dni === 1 ? "jutro o " + e.g : DNI_KIEDY[e.d] + " o " + e.g;
+    }
+    nb.innerHTML = '<small>' + (best.trwa ? "Trwa teraz" : "Najbliższe") + '</small><b>' + esc(e.t) + '</b><span>' + esc(e.m) + ' · <em>' + kiedy + '</em></span>';
+    nb.hidden = false;
+  }
+  rysuj();
+  setInterval(rysuj, 60000);
 })();
 
 document.getElementById("kopiuj").addEventListener("click", async e => {

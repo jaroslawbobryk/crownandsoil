@@ -233,6 +233,25 @@ const SVG = {
   mapa: '<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" fill="none" stroke="currentColor" stroke-width="2"/>',
 };
 const svg = (n) => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"); s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true"); s.innerHTML = SVG[n] || ""; return s; };
+// znaki 32×32 (te same rysunki co na stronie głównej: urzędy w rozdz. VII, kalendarz) – kreska w kolorze tekstu
+const svg32 = (sciezki) => {
+  const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  s.setAttribute("viewBox", "0 0 32 32"); s.setAttribute("aria-hidden", "true"); s.setAttribute("fill", "none"); s.setAttribute("stroke", "currentColor");
+  s.setAttribute("stroke-width", "2"); s.setAttribute("stroke-linecap", "round"); s.setAttribute("stroke-linejoin", "round");
+  s.innerHTML = sciezki;
+  return s;
+};
+// urzędy miasta (URZ.NAZWY w rp.lua: Pan, Rządca, Wójt, Sędzia, Kapitan straży, Strażnik, Architekt miasta) – każdy swój znak jak w rozdz. VII
+const URZ_ZNAKI = [
+  [/^pan/i, '<path d="M5 23h22l2-13-7 5-6-9-6 9-7-5z"/><path d="M5 27h22"/>'],
+  [/^rz/i, '<circle cx="10" cy="16" r="5"/><path d="M15 16h13M24 16v5M28 16v4"/>'],
+  [/^w[oó]jt/i, '<path d="M9 5h13a3 3 0 0 1 3 3v15"/><path d="M9 5a3 3 0 0 0-3 3v2h4"/><path d="M10 7v18a3 3 0 0 0 3 3h11"/><path d="M14 12h7M14 16h7M14 20h4"/><circle cx="23" cy="24" r="3"/>'],
+  [/^s[eę]dzi/i, '<path d="M16 5v21M10 27h12M6 9h20"/><path d="M6 9l-4 8h8zM26 9l-4 8h8z"/><path d="M2 17a4 2 0 0 0 8 0M22 17a4 2 0 0 0 8 0"/>'],
+  [/^kapitan/i, '<path d="M6 21c0-8 4.5-14 10-14s10 6 10 14v4H6z"/><path d="M16 7v18M6 19h20"/><path d="M16 3v4"/>'],
+  [/^stra/i, '<path d="M16 2l3 7h-6z"/><path d="M16 9v21"/><path d="M11 13c2 1 8 1 10 0"/><path d="M19 11c3 1 5 3 5 6-2-1-4-1-5-1"/>'],
+  [/^architekt/i, '<path d="M16 3v4"/><circle cx="16" cy="9.5" r="2.5"/><path d="M14.8 12L8 28M17.2 12L24 28"/><path d="M10.5 22h11"/>'],
+];
+const urzZnak = (n) => { const z = URZ_ZNAKI.find(([r]) => r.test(String(n || "").trim())); return z ? svg32(z[1]) : svg("wieza"); };
 const liczba = (n) => (Number(n) || 0).toLocaleString("pl-PL");
 const DZIEN = 86400;
 const teraz = () => Date.now() / 1000;
@@ -454,13 +473,7 @@ const KAL = (() => {
     krzyz: '<path d="M16 3v23M9 10h14"/><path d="M11 29h10"/>',
     luk: '<path d="M9 3c9 4 13 9 13 13s-4 9-13 13"/><path d="M9 3v26"/><path d="M4 16h24M24 13l4 3-4 3"/>',
   };
-  const znak = (i) => {
-    const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    s.setAttribute("viewBox", "0 0 32 32"); s.setAttribute("aria-hidden", "true"); s.setAttribute("fill", "none"); s.setAttribute("stroke", "currentColor");
-    s.setAttribute("stroke-width", "2"); s.setAttribute("stroke-linecap", "round"); s.setAttribute("stroke-linejoin", "round");
-    s.innerHTML = ZNAKI[i] || ZNAKI.tarcza;
-    return s;
-  };
+  const znak = (i) => svg32(ZNAKI[i] || ZNAKI.tarcza);
   const GODZ = /^([01]?\d|2[0-3]):[0-5]\d$/;
   const minuty = (g) => { const [h, m] = String(g).split(":").map(Number); return h * 60 + (m || 0); };
   const doGodz = (n) => { n = ((n % 1440) + 1440) % 1440; return Math.floor(n / 60) + ":" + String(n % 60).padStart(2, "0"); };
@@ -702,7 +715,7 @@ const STRONY = {
       const wm = (sw.miasta || []).find((x) => x.m === mi.m) || {};
       t.append(liczby([[liczba(wm.obyw ?? "–"), "obywateli"], [liczba(wm.akt ?? 0), "w grze teraz"], [grosze(mi.skarb), "w skarbcu miasta"], [String((wm.wolne || []).length), "wolne domy"]]));
       const dwie = el("div", "dwie"), l = el("div"), r = el("div");
-      l.append(h2("Urzędy"), wiersze((mi.urz || []).map((u) => ({ i: "wieza", t: u.u, s: u.i.length ? u.i.join(", ") : "wolne" }))));
+      l.append(h2("Urzędy"), wiersze((mi.urz || []).map((u) => ({ znak: urzZnak(u.u), t: u.u, s: u.i.length ? u.i.join(", ") : "wolne" }))));
       if (mi.rod) l.append(h2("Władza"), wiersze([{ i: "tarcza", t: mi.rod, s: "trzyma miasto" + (mi.od_rodu ? " od " + dataPl(mi.od_rodu, false) : "") + (mi.wlosc ? " · " + mi.wlosc : "") }]));
       if ((mi.wplywy || []).length) l.append(h2("Wpływy rodów"), wiersze(mi.wplywy.map((w) => ({ i: "korona", t: w.n, s: "wśród zameldowanych", p: w.p + "%", pasek: w.p }))));
       const ty = el("p", "ks-ty");

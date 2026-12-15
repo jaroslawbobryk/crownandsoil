@@ -140,6 +140,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .drogi-grupa > h3::after{background:linear-gradient(270deg,transparent,rgba(90,63,40,.6))}
 .drogi-siatka{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 16px;list-style:none;margin:0;padding:0}
 .drogi-siatka li{flex:0 0 calc((100% - 7 * 16px) / 8);min-width:0}
+/* równe rzędy: fachy 6 + 6 (karta tej samej wielkości co przy 8 w rzędzie), rzemiosła 8 w jednym rzędzie */
+@media (min-width:1021px){
+  .drogi-siatka.po6{padding-inline:calc((100% - 7 * 16px) / 8 + 16px)}
+  .drogi-siatka.po6 li{flex-basis:calc((100% - 5 * 16px) / 6 - .1px)}
+}
 .kf{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent}
 .kf-obraz{position:relative;display:block;aspect-ratio:3/4;border-radius:8px;overflow:hidden;background:#2a120c;box-shadow:0 0 0 2px #b58b43,0 0 0 4px #3a1a08,0 8px 16px rgba(60,30,10,.38);transition:transform .22s,box-shadow .22s}
 .kf-obraz::after{content:"";position:absolute;inset:5px;border:1px solid rgba(240,210,140,.5);border-radius:5px;pointer-events:none}
@@ -537,6 +542,9 @@ footer p{margin:0;max-width:560px}
   .cechy li:last-child{grid-column:1/-1}
   .drogi-siatka{gap:16px 12px}
   .drogi-siatka li{flex-basis:calc((100% - 2 * 12px) / 3)}
+  /* telefon: fachy 3 w rzędzie (4 × 3), rzemiosła 2 w rzędzie (4 × 2) – ta sama wielkość karty */
+  .drogi-siatka.po2-tel{padding-inline:calc((100% - 2 * 12px) / 6 + 6px)}
+  .drogi-siatka.po2-tel li{flex-basis:calc((100% - 12px) / 2 - .1px)}
   .kf-nazwa{font-size:13px;margin-top:10px;padding:4px 3px 5px}
   .drogi-wstep{font-size:17px}
   .kf-okno{grid-template-columns:minmax(0,1fr);gap:16px}
@@ -564,6 +572,9 @@ footer p{margin:0;max-width:560px}
   .rada .tresc-rady{padding:0 16px 14px 18px}
   .faq .odp{padding-left:8px}
   .fakty b{font-size:17px}
+}
+@media (max-width:359px){
+  .kf-nazwa{font-size:12px;letter-spacing:0;margin-inline:2px}
 }
 .cta-mobile{display:none;justify-content:center;padding-block:16px 22px;background:#3a0b0b}
 </style>
@@ -683,7 +694,7 @@ footer p{margin:0;max-width:560px}
       <p class="drogi-wstep">12 fachów i 8 rzemiosł. Każda postać ma dwa fachy do 100. poziomu, jedno rzemiosło główne i jedno pomocnicze. Wybierasz je u pisarza w mieście. Kliknij kartę, żeby przeczytać, co robi.</p>
       <div class="drogi-grupa">
         <h3>Fachy</h3>
-        <ul class="drogi-siatka">
+        <ul class="drogi-siatka po6">
           <li><button class="kf" type="button" data-wpis="Drwal" data-grupa="Las i kopalnia" data-r="r-fachy"><span class="kf-obraz"><img src="img/drogi/drwal.jpg" alt="" loading="lazy"></span><span class="kf-nazwa">Drwal</span></button></li>
           <li><button class="kf" type="button" data-wpis="Górnik" data-grupa="Las i kopalnia" data-r="r-fachy"><span class="kf-obraz"><img src="img/drogi/gornik.jpg" alt="" loading="lazy"></span><span class="kf-nazwa">Górnik</span></button></li>
           <li><button class="kf" type="button" data-wpis="Myśliwy" data-grupa="Łowy i zbieractwo" data-r="r-fachy"><span class="kf-obraz"><img src="img/drogi/mysliwy.jpg" alt="" loading="lazy"></span><span class="kf-nazwa">Myśliwy</span></button></li>
@@ -700,7 +711,7 @@ footer p{margin:0;max-width:560px}
       </div>
       <div class="drogi-grupa">
         <h3>Rzemiosła</h3>
-        <ul class="drogi-siatka">
+        <ul class="drogi-siatka po2-tel">
           <li><button class="kf" type="button" data-wpis="Kowalstwo" data-grupa="Kuźnia i kruszec" data-r="r-rzemiosla"><span class="kf-obraz"><img src="img/drogi/kowal.jpg" alt="" loading="lazy"></span><span class="kf-nazwa">Kowal</span></button></li>
           <li><button class="kf" type="button" data-wpis="Płatnerstwo" data-grupa="Kuźnia i kruszec" data-r="r-rzemiosla"><span class="kf-obraz"><img src="img/drogi/platnerz.jpg" alt="" loading="lazy"></span><span class="kf-nazwa">Płatnerz</span></button></li>
           <li><button class="kf" type="button" data-wpis="Złotnictwo" data-grupa="Kuźnia i kruszec" data-r="r-rzemiosla"><span class="kf-obraz"><img src="img/drogi/zlotnik.jpg" alt="" loading="lazy"></span><span class="kf-nazwa">Złotnik</span></button></li>

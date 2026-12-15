@@ -192,13 +192,21 @@ const KAT = {
 };
 const KAT_KOL = ["Broń", "Łuki i kusze", "Amunicja", "Ubiór i pancerz", "Narzędzia", "Materiały", "Zioła", "Mikstury", "Jedzenie i picie", "Listy i dokumenty", "Klucze", "Różne", "Inne"];
 
-// ikony: ikony/mapa.json (nazwa przedmiotu albo GUID → plik), pliki ikony/<plik>.webp – tools/strona/ikony.py w repo serwera
+// ikony: ikony/mapa.json → plik ikony/<plik>.webp – tools/strona/ikony.py w repo serwera (te same ikony co okna w grze:
+// nasze ikony, rysunki, ubiory w barwie, meble stolarza, ikony moda i gry). Klucze małymi literami, szukane po kolei:
+// „k:<klasa>” (gdy serwer ją poda), „n:<nazwa>” (przedmioty serwera i moda), ik (nazwa przedmiotu gry albo moda), sama nazwa.
 let MAPA = {};
 let mapaObietnica = null;
-const wczytajMape = () => (mapaObietnica = mapaObietnica || fetch("ikony/mapa.json?v=1").then((r) => r.ok ? r.json() : {}).catch(() => ({})).then((m) => { MAPA = m || {}; }));
+const wczytajMape = () => (mapaObietnica = mapaObietnica || fetch("ikony/mapa.json?v=2").then((r) => r.ok ? r.json() : {}).catch(() => ({})).then((m) => { MAPA = m || {}; }));
+const malymi = (x) => String(x == null ? "" : x).trim().toLowerCase();
+function plikIkony(p) {
+  const k = malymi(p.k), n = malymi(p.n), ik = malymi(p.ik);
+  for (const klucz of [k && "k:" + k, n && "n:" + n, ik, n]) if (klucz && MAPA[klucz]) return MAPA[klucz];
+  return null;
+}
 function ikona(p) {
   const s = el("span", "ik");
-  const plik = p.ik && (MAPA[p.ik] || MAPA[String(p.ik).toLowerCase()]);
+  const plik = plikIkony(p);
   if (plik) {
     const img = el("img"); img.alt = ""; img.loading = "lazy"; img.decoding = "async";
     img.src = "ikony/" + encodeURIComponent(plik) + ".webp";

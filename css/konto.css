@@ -64,6 +64,7 @@ footer{background:#120a07;border-top:2px solid #6e5227;padding-block:28px 34px;c
 footer .wew{display:flex;align-items:center;gap:22px;flex-wrap:wrap;justify-content:space-between}
 footer .marka span{font-size:20px}
 footer p{margin:0;max-width:560px}
+.stopka-linki a{color:var(--zloto-jasne)}
 
 
 /* =====================================================================================================================
@@ -78,7 +79,8 @@ main.konto{flex:1;padding-block:40px 60px;background:
 .ukryj{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 [hidden]{display:none !important}
 .przewin{overflow-x:auto;-webkit-overflow-scrolling:touch}
-code{font-family:var(--f-tytul);font-size:.9em;padding:1px 6px;border-radius:3px;background:rgba(122,23,23,.12);border:1px solid rgba(122,23,23,.3);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+/* 15.12: komendy (np. /haslo stare nowe) zwykłymi literami – Cinzel ma same wielkie litery, a komendę wpisuje się małymi */
+code{font-family:var(--f-tekst);font-weight:700;font-size:1.02em;padding:1px 6px;border-radius:3px;background:rgba(122,23,23,.12);border:1px solid rgba(122,23,23,.3);-webkit-box-decoration-break:clone;box-decoration-break:clone}
 
 /* ---------- brama: logowanie, rejestracja, reset ---------- */
 .brama{display:flex;justify-content:center}

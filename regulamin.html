@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<!-- stary adres (GitHub Pages) → crownandsoil.pl, z zachowaniem podstrony i #… -->
+<script>if(location.hostname==="jaroslawbobryk.github.io")location.replace("https://crownandsoil.pl"+location.pathname.replace(/^\/crownandsoil/,"")+location.search+location.hash);</script>
+<link rel="canonical" href="https://crownandsoil.pl/regulamin.html">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="img/herb-maly.jpg">
+<title>Regulamin i prywatność – Crown & Soil</title>
+<meta name="description" content="Regulamin serwera Crown & Soil, zasady odgrywania postaci, prawa wojny i przestępstw oraz to, jakie dane trzyma strona i kto je widzi.">
+<link rel="stylesheet" href="css/fonty.css">
+<link rel="stylesheet" href="css/konto.css?v=7">
+<!-- Regulamin i prywatność (15.12): teksty regulaminu, praw krainy i praw wojny – te same co na Discordzie (discord/tresci/regulamin.md,
+     zasady.md, prawa-wojny.md); zmiana tam = zmiana tu. Prywatność – według tego, co naprawdę robią serwer gry (bloki WWW/WWX/SLM
+     w rp.lua repo BobileX/KCD2), baza strony (tools/strona/supabase.sql) i ta strona. -->
+<style>
+main.regulamin{flex:1;padding-block:40px 60px;background:radial-gradient(ellipse at 50% 0%,rgba(120,30,20,.4),transparent 60%),#1d110c}
+.reg{max-width:900px;margin:0 auto;padding:36px 44px 40px;border-radius:8px;border:2px solid #9b7536;box-shadow:inset 0 0 80px rgba(110,70,30,.35),0 18px 40px rgba(0,0,0,.55)}
+.reg h1{font-family:var(--f-tytul);font-size:32px;text-align:center;margin:0 0 6px;color:#5a1010}
+.reg .wstep{margin-bottom:18px}
+.reg-spis{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px;margin:0 0 8px;padding:0;list-style:none}
+.reg-spis a{display:inline-block;font-family:var(--f-tytul);font-size:13.5px;font-weight:600;letter-spacing:.05em;text-decoration:none;color:#5a1010;padding:6px 12px;border:1px solid rgba(122,23,23,.45);border-radius:999px;background:rgba(255,248,225,.45)}
+.reg-spis a:hover,.reg-spis a:focus-visible{background:rgba(122,23,23,.12);outline:none}
+.reg section{scroll-margin-top:90px;padding-top:8px}
+.reg h2{font-family:var(--f-tytul);font-size:24px;color:#5a1010;margin:30px 0 4px;padding-bottom:6px;border-bottom:1px solid rgba(90,63,40,.4)}
+.reg .pod{font-style:italic;color:var(--atrament-jasny);margin:6px 0 14px}
+.reg h3{font-family:var(--f-tytul);font-size:17px;letter-spacing:.03em;color:#3a1a08;margin:20px 0 6px}
+.reg p,.reg li{overflow-wrap:anywhere}
+.reg ol,.reg ul{margin:6px 0 10px;padding-left:1.4em}
+.reg li{margin:4px 0}
+.reg ol.prawa>li::marker{font-family:var(--f-tytul);font-weight:700;color:#7a1717}
+.reg .podpis{text-align:center;font-style:italic;color:var(--atrament-jasny);margin:14px 0 0}
+.reg .data{text-align:center;font-size:16px;color:var(--atrament-jasny);margin:30px 0 0}
+.reg a{color:#7a1717}
+@media (max-width:760px){.reg{padding:24px 18px 28px}.reg h1{font-size:26px}.reg h2{font-size:21px}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wew">
+    <a class="marka" href="index.html" aria-label="Crown & Soil – strona główna">
+      <img src="img/herb-maly.jpg" alt="">
+      <span>Crown &amp; Soil</span>
+    </a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+    <ul class="menu" id="menu">
+      <li><a href="index.html">Strona główna</a></li>
+      <li><a href="index.html#o-serwerze">O serwerze</a></li>
+      <li><a href="index.html#na-serwerze">Na serwerze</a></li>
+      <li><a href="index.html#jak-dolaczyc">Jak dołączyć</a></li>
+      <li><a href="konto.html">Moje konto</a></li>
+    </ul>
+  </div>
+</header>
+
+<main class="regulamin">
+  <div class="wew">
+    <article class="reg pergamin">
+      <h1>Regulamin i prywatność</h1>
+      <p class="wstep">Zasady, które obowiązują w grze i na naszym Discordzie, oraz to, jakie dane trzyma ta strona i kto je widzi.</p>
+      <ul class="reg-spis">
+        <li><a href="#regulamin">Regulamin</a></li>
+        <li><a href="#prawa-krainy">Prawa krainy</a></li>
+        <li><a href="#prawa-wojny">Prawa wojny</a></li>
+        <li><a href="#prywatnosc">Prywatność</a></li>
+      </ul>
+
+      <section id="regulamin" aria-labelledby="h-regulamin">
+        <h2 id="h-regulamin">Regulamin grodu Crown &amp; Soil</h2>
+        <p class="pod">Spisany w kancelarii roku Pańskiego 1403. Kto wchodzi za bramę, ten się mu poddaje.</p>
+
+        <h3>I. Szacunek</h3>
+        <ol>
+          <li>Szanuj każdego mieszkańca, gracza i ekipę. Obelgi, nienawiść (rasa, wyznanie, płeć, pochodzenie) i nękanie są zakazane.</li>
+          <li>Spory postaci rozgrywaj w grze. Spory ludzi zgłaszaj ekipie na Discordzie w dziale pomocy (#pomoc), nie na kanale ogólnym.</li>
+        </ol>
+
+        <h3>II. Mowa i pismo</h3>
+        <ol>
+          <li>Piszemy po polsku (wyjątki tylko tam, gdzie ekipa pozwoli).</li>
+          <li>Bez spamu, floodów, CAPS LOCKA i oznaczania ekipy bez powodu.</li>
+          <li>Treści +18, drastyczne i nielegalne są zakazane na każdym kanale.</li>
+          <li>Każdy kanał do swojej sprawy: memy w memach, handel na targu, pomoc w zgłoszeniach.</li>
+        </ol>
+
+        <h3>III. Reklama</h3>
+        <p>Zakaz reklamowania innych serwerów i sprzedawania czegokolwiek bez zgody Właściciela, także w prywatnych wiadomościach.</p>
+
+        <h3>IV. Uczciwa gra</h3>
+        <ol>
+          <li>Zakaz cheatów, makr dających przewagę i wykorzystywania błędów gry lub serwera. Znaleziony błąd zgłoś na Discordzie (#zgłoś-błąd) albo w zgłoszeniu – za to bywa nagroda.</li>
+          <li>Zakaz handlu groszami, przedmiotami i postaciami za prawdziwe pieniądze.</li>
+          <li>Jedna osoba = jedno konto w grze. Drugie konto tylko za zgodą ekipy.</li>
+          <li>Nie udostępniaj nikomu loginu ani hasła do postaci. Ekipa nigdy o nie nie prosi.</li>
+        </ol>
+
+        <h3>V. Ekipa</h3>
+        <ol>
+          <li>Decyzje ekipy wykonujesz od razu. Jeśli się z nimi nie zgadzasz, odwołaj się spokojnie w zgłoszeniu („Odwołanie od kary”).</li>
+          <li>Podszywanie się pod ekipę to ban.</li>
+        </ol>
+
+        <h3>VI. Kary</h3>
+        <p>Zależnie od przewinienia: upomnienie → wyciszenie → wyrzucenie → ban czasowy → ban stały. Za ciężkie przewinienia (cheaty, nękanie, wyłudzenia) ban od razu. Kary na Discordzie i w grze mogą się łączyć.</p>
+
+        <h3>VII. Postanowienia końcowe</h3>
+        <ol>
+          <li>Nieznajomość regulaminu nie zwalnia z jego przestrzegania.</li>
+          <li>Ekipa może zmienić regulamin. Zmiany ogłaszamy na Discordzie (#ogłoszenia).</li>
+          <li>W sprawach, których regulamin nie opisuje, rozstrzyga ekipa.</li>
+          <li>Na Discordzie obowiązują też Warunki korzystania z Discorda.</li>
+        </ol>
+        <p class="podpis">Na wiarę i pieczęć – Właściciele Crown &amp; Soil.</p>
+      </section>
+
+      <section id="prawa-krainy" aria-labelledby="h-prawa-krainy">
+        <h2 id="h-prawa-krainy">Prawa krainy</h2>
+        <p class="pod">Zasady odgrywania postaci.</p>
+        <ol class="prawa">
+          <li><b>Postać to nie Ty.</b> Grasz człowiekiem z 1403 roku. Mówi, myśli i postępuje jak on, a nie jak gracz z XXI wieku.</li>
+          <li><b>Bez metagamingu.</b> Postać wie tylko to, co sama widziała lub usłyszała w grze. Discord, streamy i rozmowy głosowe poza grą dla niej nie istnieją.</li>
+          <li><b>Imiona poznaje się w grze.</b> Nad obcym widzisz „Nieznajomy”, dopóki Ci się nie przedstawi. Nie zwracaj się do nikogo imieniem, którego Twoja postać nie usłyszała.</li>
+          <li><b>Bez powergamingu.</b> Nie narzucasz innym skutków swoich czynów i dajesz drugiej stronie szansę na odpowiedź.</li>
+          <li><b>Ceń życie.</b> Gdy grozi Ci miecz przy gardle, a jesteś sam przeciw trzem, odgrywasz strach. Nikt nie jest nieśmiertelny.</li>
+          <li><b>Napaść musi mieć powód.</b> Bez zabijania i bicia bez przyczyny fabularnej. Najpierw słowo, potem stal.</li>
+          <li><b>Ranny to ranny.</b> Po porażce postać jest ciężko ranna i musi trafić do cyrulika albo pod opiekę zielarza z bandażem. Nie wracasz od razu do walki i nie mścisz się z wiedzą, której postać nie ma.</li>
+          <li><b>Prawo i straż.</b> Związany idzie za strażnikiem i nie walczy. Polowanie i połów bez zezwolenia to kłusownictwo, a zakazane ziela to kontrabanda. Za kradzież i rozbój grożą grzywna, dyby albo gorsze kary. Straż gra uczciwie i nie nadużywa władzy.</li>
+          <li><b>Miasto pamięta.</b> Każde miasto ma własną opinię o Twojej postaci. Kradzieże i bójki ją psują, a uczciwa praca i handel poprawiają.</li>
+          <li><b>Imię jak z epoki.</b> Imię i nazwisko w stylu czeskim, niemieckim lub polskim z 1403 roku. Bez ksywek, żartów i znanych postaci.</li>
+          <li><b>OOC tylko z umiarem.</b> Sprawy spoza gry piszesz komendą <code>/b</code> i krótko. Kłótnie poza grą przenosisz do zgłoszeń.</li>
+          <li><b>Fach to Twój chleb.</b> Zarobek ma iść z pracy, handlu i umów między postaciami.</li>
+        </ol>
+        <p class="podpis">Kto łamie prawa krainy, ten odpowie przed kancelarią.</p>
+      </section>
+
+      <section id="prawa-wojny" aria-labelledby="h-prawa-wojny">
+        <h2 id="h-prawa-wojny">Prawa wojny i przestępstw</h2>
+        <p class="pod">Kto sięga po miecz albo cudzą sakwę, gra według tych praw. Ich złamanie rozstrzyga ekipa.</p>
+        <ol class="prawa">
+          <li><b>Napad.</b> Napastnik najpierw wyraźnie wzywa ofiarę (głosem albo <code>/k</code>), np. „Stój! Sakwa albo życie!”, i daje jej chwilę na odpowiedź. Ofiara może się poddać, uciekać albo walczyć – każda z tych dróg niesie skutki.</li>
+          <li><b>Poddany nie ginie bez powodu.</b> Kto się poddał i wykonuje polecenia, nie jest bity ani zabijany dla zabawy. Zabierasz to, co realnie zabrałby rabuś, a nie wszystko co do grosza „bo można”.</li>
+          <li><b>Bez napadów w kółko.</b> Tej samej postaci nie napadasz ponownie tego samego wieczoru. Nie czatujesz na graczy przy wejściu do gry ani przy pisarzu, u którego dopiero się meldują.</li>
+          <li><b>Porwanie i niewola.</b> Związany jeniec idzie za porywaczem i nie walczy. Scena niewoli ma sens fabularny i trwa rozsądnie – najwyżej 30 minut, chyba że obie strony chcą dłużej.</li>
+          <li><b>Ranni i odwet.</b> Powalony jest ciężko ranny (zob. <a href="#prawa-krainy">Prawa krainy</a>, punkt 7). Po wyleczeniu nie wracasz na miejsce walki, by się mścić z wiedzą, której postać nie ma.</li>
+          <li><b>Wojny rodów.</b> Ród walczy z rodem po wypowiedzeniu wojny w grze (<code>/krolestwo</code>). Walka dotyczy stron wojny; postronnych nie wciąga się bez powodu. Oblężenie zgłasza się w grze, zanim padnie pierwszy cios.</li>
+          <li><b>Najazdy.</b> Gdy miasto ostrzega przed najazdem (10, 5 i 1 minuta), każdy może stanąć do obrony albo się ukryć. Łupienie trupów obrońców w czasie najazdu nie jest RP.</li>
+          <li><b>Prawo miasta.</b> Straż ściga przestępców w granicach miasta: wiąże, przeszukuje, karze grzywną i dybami. Opór wobec straży to kolejne przestępstwo, ale strażnik też nie bije związanego.</li>
+          <li><b>Rozłączenie w walce.</b> Kto wyjdzie z gry w trakcie walki, napadu albo niewoli, żeby uniknąć skutków, odpowiada przed ekipą. Gdy wyrzuciło Cię przypadkiem, napisz na Discordzie (#wypadłem-z-gry).</li>
+          <li><b>Dowody.</b> Spór o przebieg walki rozstrzyga ekipa na podstawie nagrań i zrzutów. Zgłoszenie: Discord, #pomoc → „Skarga na gracza”.</li>
+        </ol>
+      </section>
+
+      <section id="prywatnosc" aria-labelledby="h-prywatnosc">
+        <h2 id="h-prywatnosc">Prywatność – jakie dane trzyma strona</h2>
+        <p class="pod">Krótko i po kolei: co strona zapisuje, skąd to ma, kto to widzi i jak długo to trzymamy.</p>
+
+        <h3>Kto prowadzi stronę</h3>
+        <p>Stronę crownandsoil.pl i serwer gry prowadzi ekipa serwera Crown &amp; Soil. W sprawie swoich danych pisz na <a href="mailto:crownandsoil.rp@gmail.com">crownandsoil.rp@gmail.com</a>.</p>
+
+        <h3>Strona główna</h3>
+        <ul>
+          <li>Nie wymaga logowania. Pobiera z bazy strony tylko liczbę graczy na serwerze i rekord.</li>
+          <li>Czcionki i obrazki są na naszym hostingu. Strona nie ma reklam, liczników odwiedzin ani narzędzi śledzących i sama nie zapisuje ciasteczek (cookies).</li>
+          <li>W Twojej przeglądarce (pamięć strony, „localStorage”) zostają tylko pieczęcie Glejtu przybysza, ustawienia mapy i, po zalogowaniu, sesja logowania. Usuniesz je, czyszcząc dane strony w przeglądarce.</li>
+        </ul>
+
+        <h3>Konto gracza</h3>
+        <ul>
+          <li>Logujesz się loginem i hasłem z gry. <b>Hasło nie wychodzi z Twojego komputera</b>: strona liczy z niego skrót i wysyła tylko skrót. W bazie leży tylko zabezpieczony skrót tego skrótu.</li>
+          <li>Konto na stronie powstaje samo, z adresem zastępczym zamiast e-maila (nikt na niego nie pisze). Dawne konta zakładane e-mailem mają w bazie ten adres – służy tylko do logowania.</li>
+          <li>Nieudane próby logowania (login i adres IP) zapisujemy, żeby blokować zgadywanie haseł. Starsze niż doba są usuwane przy kolejnym logowaniu.</li>
+        </ul>
+
+        <h3>Co serwer gry wysyła na stronę</h3>
+        <p>Serwer gry wysyła na stronę kopię kart postaci, także gdy gracz nie zaloguje się na stronie. Strona tylko pokazuje te dane i niczego w grze nie zmienia.</p>
+        <ul>
+          <li><b>Karta postaci:</b> imię i nazwisko, fachy i czyny, ekwipunek, sakiewka i 30 ostatnich ruchów na koncie u lichwiarza, majątek i opłaty, miasto i stopień, ród, urzędy, grzywny, listy gończe i zezwolenia.</li>
+          <li><b>Listy:</b> 60 ostatnich listów doręczonych postaci.</li>
+          <li><b>Położenie postaci</b> (mapa na żywo): tylko wtedy, gdy ktoś, komu wolno Cię widzieć, ma otwartą mapę.</li>
+          <li><b>Świat królestwa:</b> miasta, włości, rody, wojny i sojusze oraz ceny w domach aukcyjnych (bez spisu obywateli i urzędników), a do tego kronika królestwa – te same wpisy, co w grze.</li>
+        </ul>
+
+        <h3>Kto co widzi</h3>
+        <ul>
+          <li><b>Ty</b> – karty i listy postaci swojego konta gry oraz swoje położenie na mapie.</li>
+          <li><b>Członkowie Twojego rodu</b> – Twoje położenie na mapie, gdy oboje jesteście w grze, a ich ranga w rodzie ma prawo „Mapa na stronie”. Nic więcej z Twojej karty.</li>
+          <li><b>Ekipa</b> (Administratorzy i Właściciel) – karty wszystkich postaci, tylko do odczytu, żeby pomagać graczom. Ekipa nie widzi Twoich listów ani Twojego położenia.</li>
+          <li><b>Zalogowani gracze</b> – świat królestwa (miasta, rody, kronika, ceny aukcji).</li>
+          <li><b>Nikt obcy</b> – bez zalogowania widać tylko liczbę graczy na serwerze i rekord.</li>
+        </ul>
+
+        <h3>Gdzie leżą dane i jak długo</h3>
+        <ul>
+          <li>Baza strony działa w usłudze Supabase, na serwerach we Frankfurcie (Unia Europejska). Stronę trzyma hosting Seohost w Polsce, który może zapisywać w dziennikach serwera adresy IP odwiedzających.</li>
+          <li>Źródłem prawdy jest baza gry. Na stronie leży tylko kopia: karta postaci, dopóki postać jest w grze (kopię postaci usuniętej z gry serwer kasuje przy następnej wysyłce), 60 ostatnich listów i 30 ostatnich ruchów u lichwiarza.</li>
+          <li>Konto strony usuniesz sam: <a href="konto.html">Moje konto</a> → Ustawienia → „Usuń konto strony”. Żeby usunąć wszystko, także kopie postaci, napisz do nas na <a href="mailto:crownandsoil.rp@gmail.com">crownandsoil.rp@gmail.com</a>.</li>
+        </ul>
+
+        <h3>Twoje prawa</h3>
+        <p>Możesz zapytać, jakie Twoje dane mamy, poprosić o ich poprawienie albo usunięcie i sprzeciwić się ich używaniu – napisz na adres wyżej. Masz też prawo złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych.</p>
+        <p>Odnośniki do Discorda i TikToka prowadzą do serwisów, które mają własne zasady prywatności.</p>
+      </section>
+
+      <p class="data">Ostatnia zmiana: 15 grudnia 2026. Zmiany ogłaszamy na Discordzie.</p>
+    </article>
+  </div>
+</main>
+
+<footer>
+  <div class="wew">
+    <a class="marka" href="index.html"><img src="img/herb-maly.jpg" alt=""><span>Crown &amp; Soil</span></a>
+    <p>Serwer roleplay Kingdom Come: Deliverance II. Projekt fanowski, niezwiązany z Warhorse Studios ani Deep Silver.<br><span class="stopka-linki"><a href="regulamin.html">Regulamin</a> · <a href="regulamin.html#prywatnosc">Prywatność</a></span></p>
+  </div>
+</footer>
+
+<script>
+document.getElementById("burger").addEventListener("click", () => { const m = document.getElementById("menu"), o = m.classList.toggle("otwarte"); document.getElementById("burger").setAttribute("aria-expanded", o); });
+</script>
+</body>
+</html>

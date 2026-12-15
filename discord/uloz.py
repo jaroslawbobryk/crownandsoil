@@ -427,7 +427,10 @@ def spolecznosc(st, ids):
     rola_bota = next((r for r in st.role if r["name"] == "nowa rola" and int(r["permissions"]) & 8), None)
     if rola_bota:  # rola z uprawnieniami administratora, którą właściciel dał Kronikarzowi 30.11 – tylko nazwa
         print("ROLA BOTA: „nowa rola” → „🤖 Kronikarz”")
-        api("PATCH", f"/guilds/{st.gid}/roles/{rola_bota['id']}", {"name": "🤖 Kronikarz"})
+        try:  # bot nie może zmienić swojej najwyższej roli (403) – wtedy nazwę zmienia właściciel w Ustawieniach serwera → Role
+            api("PATCH", f"/guilds/{st.gid}/roles/{rola_bota['id']}", {"name": "🤖 Kronikarz"})
+        except SystemExit:
+            print("  nie da się z bota (to jego najwyższa rola) – nazwę zmienia właściciel ręcznie")
     if "COMMUNITY" in (st.gildia.get("features") or []):
         return
     print("SPOŁECZNOŚĆ (Community) – potrzebna do pytań powitalnych")

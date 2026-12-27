@@ -72,8 +72,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .social a{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;border:1px solid #b38a45;color:var(--zloto-jasne);background:rgba(0,0,0,.2);transition:background .2s,box-shadow .2s}
 .social a:hover,.social a:focus-visible{background:rgba(214,173,92,.18);box-shadow:0 0 12px rgba(240,200,110,.4);outline:none}
 .social svg{width:20px;height:20px}
-/* 15.12: menu z „Kalendarzem” – między burgerem (1260 px) a 1400 px ikony Discord/TikTok w pasku chowają się (są w hero, „Jak dołączyć” i stopce), żeby nic nie wychodziło w bok */
-@media (min-width:1261px) and (max-width:1400px){.social{display:none}}
+/* 15.12: menu z „Kalendarzem” – między burgerem (1260 px) a 1640 px ikony Discord/TikTok w pasku chowają się (są w hero, „Jak dołączyć” i stopce), żeby nic nie wychodziło w bok */
+@media (min-width:1261px) and (max-width:1640px){.nav .social{display:none}}
+@media (min-width:1261px) and (max-width:1440px){.menu a{font-size:12.5px;letter-spacing:.03em;padding:9px 6px}}
+@media (min-width:1261px) and (max-width:1340px){.menu a{font-size:12px;letter-spacing:.01em;padding:9px 5px}.nav .marka span{font-size:21px}}
 .obserwuj{margin-top:22px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
 .obserwuj a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--zloto-jasne);font-family:var(--f-tytul);font-size:15px;letter-spacing:.05em;padding:8px 16px;border:1px solid #b38a45;border-radius:999px}
 .obserwuj a:hover,.obserwuj a:focus-visible{background:rgba(214,173,92,.15);outline:none}
@@ -491,6 +493,26 @@ footer p{margin:0;max-width:560px}
 .faq-dalej{text-align:center;margin:22px 0 0;color:#d9c094;font-size:18px}
 .faq-dalej a{color:var(--zloto-jasne)}
 
+/* ---------- Co nowego (27.12): ostatni devlog na karcie, starsze zwinięte pod nią ---------- */
+.nowosci{padding-block:56px 60px;background:radial-gradient(ellipse at 50% 0%,rgba(120,30,20,.35),transparent 65%),#1a0f0b}
+.nowosci .naglowek{color:var(--zloto-jasne)}
+.nowosci .podtytul{text-align:center;font-style:italic;color:#d9c094;margin:-14px auto 28px;font-size:20px;max-width:780px}
+.now-karta{position:relative;border:3px solid #b58b43;outline:2px solid #4a2a0f;border-radius:10px;padding:30px clamp(18px,3vw,40px) 34px}
+.now-karta::before{content:"";position:absolute;inset:8px;border:1px solid rgba(110,70,30,.35);border-radius:6px;pointer-events:none}
+.now-karta>h3{text-align:center;font-family:var(--f-tytul);font-size:clamp(22px,2.6vw,28px);margin:0 0 20px;color:var(--atrament)}
+.now-siatka{columns:3;column-gap:34px}
+.now-dzial{break-inside:avoid;margin:0 0 22px}
+@media (min-width:1021px){.now-karta .now-dzial:nth-child(3){break-after:column}}   /* trzy kolumny: krótkie działy | fachy | miasto i Kuttenberg */
+.now-dzial h4{font-family:var(--f-tytul);font-size:17px;letter-spacing:.04em;color:var(--krew);margin:0 0 8px;padding-bottom:5px;border-bottom:1px solid rgba(122,23,23,.35)}
+.now-dzial ul{margin:0;padding:0;list-style:none}
+.now-dzial li{position:relative;padding-left:18px;margin-bottom:7px;font-size:17.5px;line-height:1.42;color:#3d2817}
+.now-dzial li::before{content:"";position:absolute;left:3px;top:.52em;width:7px;height:7px;background:var(--krew);transform:rotate(45deg)}
+.now-starsze{margin-top:26px}
+.now-starsze .now-siatka{columns:2;padding:4px 8px 6px}
+.now-starsze .now-dzial h4{color:var(--zloto-jasne);border-color:#6e5227}
+.now-starsze .now-dzial li{color:#e8d5ad}
+.now-starsze .now-dzial li::before{background:#b38a45}
+
 /* ---------- responsywność ---------- */
 /* menu w jednej linii z przyciskiem „Zaloguj się” potrzebuje ok. 1250 px – węższy ekran: przycisk Menu */
 @media (max-width:1260px){
@@ -506,6 +528,7 @@ footer p{margin:0;max-width:560px}
   .sceny{grid-template-columns:repeat(2,minmax(0,1fr))}
   .kroki{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}
   .rady{grid-template-columns:minmax(0,1fr)}
+  .now-siatka{columns:2}
   .tlum .wew{grid-template-columns:auto minmax(0,1fr)}
   .tlum-rekord{grid-column:1/-1;text-align:left;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
   .tlum-rekord a{margin-top:0}
@@ -522,6 +545,7 @@ footer p{margin:0;max-width:560px}
   .o-siatka{grid-template-columns:1fr;gap:20px}
   .fakty{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
   .kafle{grid-template-columns:1fr}
+  .now-siatka,.now-starsze .now-siatka{columns:1}
   .wpisy,.klawisze{grid-template-columns:minmax(0,1fr)}
   .cta-obraz{aspect-ratio:auto}
   .cta-obraz img{aspect-ratio:1024/196;height:auto}
@@ -605,6 +629,7 @@ footer p{margin:0;max-width:560px}
       <li class="konto-waski"><a href="konto.html" class="js-konto">Zaloguj się</a></li>
       <li><a href="#start" class="aktywny">Strona główna</a></li>
       <li><a href="#o-serwerze">O serwerze</a></li>
+      <li><a href="#co-nowego">Co nowego</a></li>
       <li><a href="#rozgrywka">Rozgrywka</a></li>
       <li><a href="#na-serwerze">Na serwerze</a></li>
       <li><a href="#swiat">Świat</a></li>
@@ -688,6 +713,87 @@ footer p{margin:0;max-width:560px}
     </div>
   </section>
 
+  <!-- Co nowego (27.12, Jarosław: „wprowadzić jakieś aktualizacje na stronę internetową i na Discorda”): ten sam wpis co devlog na Discordzie.
+       Następny devlog: nowa treść na karcie, a dotychczasowa skrócona do „Starsze wpisy”. -->
+  <section class="nowosci" id="co-nowego">
+    <div class="wew">
+      <div class="naglowek"><h2>Co nowego</h2></div>
+      <p class="podtytul">Najważniejsze zmiany na serwerze, prosto z devlogu.</p>
+      <div class="now-karta pergamin">
+        <h3>27 grudnia</h3>
+        <div class="now-siatka">
+          <div class="now-dzial"><h4>Nowi gracze</h4><ul>
+            <li>Kreator postaci w stylu księgi, a postać wybierasz nad jeziorem. Kto ma dwie, zawsze wybiera, którą gra.</li>
+            <li>Na początek trzy miasta: Miskovice, Suchodol i Przytoki. Meldujesz się u pisarza.</li>
+            <li>Start z 500 groszami i w szatach żebraka. Narzędzia daje pisarz po wpisie do fachu.</li>
+            <li>Przez pierwsze 3 dni fach i rzemiosło zmieniasz bez czekania.</li>
+            <li>Stały pasek na dole ekranu: broń 1–4, życie, wytrzymałość i kratki 5–8.</li>
+          </ul></div>
+          <div class="now-dzial"><h4>Walka i prawo</h4><ul>
+            <li>Pojedynek treningowy albo na śmierć i życie. Pokonanego możesz oszczędzić.</li>
+            <li>Siła ciosu zależy od broni, umiejętności i zbroi. Jeden cios nie kładzie już zdrowego gracza.</li>
+            <li>Strażnik bierze u pisarza płatną wartę na posterunkach, a listy gończe przegląda w oknie straży.</li>
+          </ul></div>
+          <div class="now-dzial"><h4>Zabawa</h4><ul>
+            <li>Szachy na prawdziwej szachownicy i kości z gry przy stole.</li>
+            <li>Taniec w parze, lutnia i flet pod F6.</li>
+          </ul></div>
+          <div class="now-dzial"><h4>Fachy i rzemiosła</h4><ul>
+            <li>Nowe minigry: celny kilof daje więcej rudy, celna siekiera szybciej ścina drzewo, a ryba walczy na żyłce.</li>
+            <li>Zielarz od nowa: kosz na plecach, minigra przy zbiorze i suszarnia. Zioła kupują od niego gracze.</li>
+            <li>Łuczarz pracuje myszką przy nowym stole: struga, gnie i zakłada cięciwę.</li>
+            <li>Piwowar robi słód, warzy w kotle i odstawia piwo do beczki. Do tego wino, miód pitny, cydr i trunki z alembiku.</li>
+            <li>Karczmarz ma 26 nowych potraw. Dobra potrawa przyspiesza naukę fachu, a kufel w karczmie po pracy daje premię górnikowi, drwalowi i alchemikowi.</li>
+            <li>Sztabka żelaza albo miedzi to teraz 10 rud i 3 węgle.</li>
+            <li>Stroje do pracy dla kobiet w każdym fachu i pierwsze kobiece zbroje.</li>
+            <li>Księga Fachów i Rzemiosł pod F2: wszystkie wyroby i majstersztyki w jednym oknie.</li>
+          </ul></div>
+          <div class="now-dzial"><h4>Miasto i zaszczyty</h4><ul>
+            <li>Prośby sędziego: codziennie zadanie dla twojego fachu, zapłata i zasługi dla miasta.</li>
+            <li>Droga do szlachcica i rycerza: zasługi, poręczenie, próba i przysięga.</li>
+            <li>32 nowe czyny i rozdział „Służba miastu”.</li>
+            <li>Część straganu oddasz w dzierżawę innemu graczowi, na umowę z dwiema pieczęciami.</li>
+            <li>Wędrowni igrcy chodzą od karczmy do karczmy. Zamówisz ich u woźnego na ślub albo jarmark.</li>
+          </ul></div>
+          <div class="now-dzial"><h4>Kuttenberg</h4><ul>
+            <li>Msze w kościele św. Jakuba o 7:00 i 18:00 czasu gry.</li>
+            <li>Zakon dla graczy. Duchowni po ślubach leczą rannych w kościele i w domu zakonników.</li>
+            <li>Kraty, wrota i mosty zwodzone w murach miasta.</li>
+            <li>Osada górnicza pod miastem, a w mennicy skup sztabek.</li>
+            <li>Karczmy do kupienia, z prawdziwymi izbami, oraz praca w karczmie i w piekarni.</li>
+          </ul></div>
+        </div>
+      </div>
+      <div class="now-starsze faq">
+        <details><summary>21 grudnia: kucie jak w oryginale, bandaże, szybki pasek</summary><div class="now-siatka">
+          <div class="now-dzial"><h4>Rzemiosło i fachy</h4><ul>
+            <li>Kowal i płatnerz kują w oryginalnej minigrze kucia z gry.</li>
+            <li>Naprawa przy brusie: postać siada przy kole, a koło sypie iskry.</li>
+            <li>Wędzarnia przyjmuje cały kosz ryb, a magazynier kosz węgla drzewnego z mielerza.</li>
+            <li>Ćwiartowanie mięsa przy stole rzeźnika.</li>
+          </ul></div>
+          <div class="now-dzial"><h4>Walka i rany</h4><ul>
+            <li>Każdy może zabandażować rannego: 2 minuty życia więcej, do 3 bandaży.</li>
+            <li>Koń trafiony strzałą staje dęba, a druga strzała zrzuca jeźdźca.</li>
+            <li>Ekwipunek zużywa się tylko po ataku.</li>
+          </ul></div>
+          <div class="now-dzial"><h4>Codzienne życie</h4><ul>
+            <li>Szybki pasek 5–8 na mikstury i jedzenie.</li>
+            <li>Meble w domu ustawiasz myszą.</li>
+            <li>Brudne ubranie obniża charyzmę.</li>
+          </ul></div>
+          <div class="now-dzial"><h4>Rody i miasta</h4><ul>
+            <li>Herb rodu jest niepowtarzalny, do wyboru 32 nowe godła.</li>
+            <li>Kalendarz miasta u woźnego: pan i wójt wpisują wydarzenia.</li>
+            <li>Wyprawy: po zapisaniu u pisarza obóz pojawia się na mapie.</li>
+            <li>Codzienny restart o 6:00 rano, z zapowiedzią na czacie.</li>
+          </ul></div>
+        </div></details>
+      </div>
+      <p class="faq-dalej">Każdy devlog trafia też na nasz <a class="js-discord" href="#jak-dolaczyc" rel="noopener">Discord</a>. Dokładny opis znajdziesz niżej, w <a href="#na-serwerze">„Co jest na serwerze”</a>.</p>
+    </div>
+  </section>
+
   <section class="pergamin droga" id="rozgrywka">
     <div class="wew">
       <div class="naglowek"><h2>Wybierz swoją drogę</h2></div>
@@ -750,10 +856,12 @@ footer p{margin:0;max-width:560px}
             <header><p class="nr">Rozdział I</p><h3>Pierwsze kroki</h3><p class="lead">Od stworzenia postaci do pierwszych groszy. Przewodnik prowadzi cię za rękę.</p></header>
             <h4>Początek</h4>
             <div class="wpisy">
-              <div class="wpis"><h5>Kreator postaci</h5><p>Przy pierwszym wejściu poznajesz zasady serwera, wybierasz płeć, wygląd oraz imię i nazwisko z epoki. Wygląd zapisuje się na stałe, więc twarz nie zmienia się przy kolejnym wejściu.</p></div>
+              <div class="wpis"><h5>Kreator postaci</h5><p>Przy pierwszym wejściu poznajesz zasady serwera, wybierasz płeć, wygląd, ubiór, miasto startowe oraz imię i nazwisko z epoki. Wygląd zapisuje się na stałe, więc twarz nie zmienia się przy kolejnym wejściu. Kto ma dwie postacie, przy wejściu wybiera, którą gra.</p></div>
+              <div class="wpis"><h5>Pierwszy dzień</h5><p>Zaczynasz w Miskovicach, Suchodole albo Przytokach, z 500 groszami i w szatach żebraka. Po wpisie do fachu pisarz daje ci narzędzia. Przez pierwsze 3 dni zmieniasz fach i rzemiosło bez czekania.</p></div>
               <div class="wpis"><h5>Przewodnik</h5><p>Karta w rogu ekranu prowadzi krok po kroku: sakwa, przedstawienie się, pisarz, meldunek, wybór fachu, narzędzie i pierwsza zapłata. Cel widać na mapie razem z odległością. Na koniec dostajesz drobną nagrodę na start.</p></div>
               <div class="wpis"><h5>Pisarz miejski</h5><p>Najważniejszy urzędnik dla nowego gracza. U niego meldujesz się w mieście, wybierasz fach i rzemiosło, bierzesz pracę i zlecenia oraz oglądasz domy na sprzedaż.</p></div>
               <div class="wpis"><h5>Ekwipunek i rozwój</h5><p>Ekwipunek pokazuje postać na podium, jak w oryginale. Okno rozwoju zbiera umiejętności, atuty, parametry i twoją reputację w każdym mieście.</p></div>
+              <div class="wpis"><h5>Pasek na dole ekranu</h5><p>Kratki 1–4 to broń, obok widzisz życie i wytrzymałość, a kratki 5–8 napełniasz w ekwipunku miksturami i jedzeniem. Im lepszy pas, tym więcej kratek na broń.</p></div>
               <div class="wpis"><h5>Mapa do odkrycia</h5><p>Mapa pochodzi z oryginału, ale nieodkryte miejsca zakrywają chmury, dopóki do nich nie dojdziesz. Każda postać odkrywa świat od zera.</p></div>
               <div class="wpis"><h5>Moja postać i czyny</h5><p>Każdy fach ma drzewko z tytułami co 10 poziomów, a awans ogłaszamy w świecie. W „Moich czynach” zbierasz odznaki brązowe, srebrne, złote i purpurowe za pracę, handel i życie w mieście.</p></div>
               <div class="wpis"><h5>Czas, głód i sen</h5><p>Świat ma wspólny kalendarz, który ruszył 10 maja 1403 roku. Doba gry trwa 96 minut. Głód i zmęczenie obniżają wytrzymałość, więc trzeba jeść i spać. W łóżku sam wybierasz, ile godzin przespać.</p></div>
@@ -767,12 +875,14 @@ footer p{margin:0;max-width:560px}
               <div><dt><kbd>E</kbd> długo</dt><dd>przytrzymaj, a zrobisz drugą czynność: podnieś kosz, podlej zagon, załaduj na wóz</dd></div>
               <div><dt><kbd>F</kbd></dt><dd>czynność pomocnicza: zakończ łowienie, odstaw taczkę; trzymane – oprawianie zwierzyny</dd></div>
               <div><dt><kbd>B</kbd></dt><dd>na działce domu: Księga posesji</dd></div>
+              <div><dt><kbd>1</kbd> – <kbd>4</kbd></dt><dd>broń z paska na dole ekranu</dd></div>
+              <div><dt><kbd>5</kbd> – <kbd>8</kbd></dt><dd>przytrzymaj: mikstura albo jedzenie z paska</dd></div>
               <div><dt><kbd>I</kbd></dt><dd>ekwipunek</dd></div>
               <div><dt><kbd>P</kbd></dt><dd>rozwój postaci, atuty i reputacja</dd></div>
               <div><dt><kbd>M</kbd></dt><dd>mapa</dd></div>
               <div><dt><kbd>Z</kbd></dt><dd>menu postaci: przedstaw się, majątek, ród, mój dom</dd></div>
-              <div><dt><kbd>F2</kbd></dt><dd>menu czynności: czyny, królestwo, okna fachów</dd></div>
-              <div><dt><kbd>F6</kbd> <kbd>G</kbd></dt><dd>gesty i ulubiony gest</dd></div>
+              <div><dt><kbd>F2</kbd></dt><dd>menu czynności: czyny, królestwo, Księga Fachów i Rzemiosł</dd></div>
+              <div><dt><kbd>F6</kbd> <kbd>G</kbd></dt><dd>gesty, taniec i granie, ulubiony gest</dd></div>
               <div><dt><kbd>Ctrl</kbd></dt><dd>zasięg głosu: 3, 10 albo 30 m</dd></div>
               <div><dt><kbd>F5</kbd></dt><dd>tryb filmowy bez interfejsu, do nagrań</dd></div>
               <div><dt><kbd>End</kbd></dt><dd>pokaż albo schowaj przewodnik</dd></div>
@@ -792,14 +902,14 @@ footer p{margin:0;max-width:560px}
             <p class="uwaga">Wszystkiego innego spróbujesz do 3. poziomu. Doświadczenie nigdy nie przepada: kto wróci do porzuconego fachu, odzyskuje pełny poziom. Po wpisie u pisarza dostajesz list „Droga…” z radami, od czego zacząć, komu sprzedawać i skąd brać materiały. Stopnie: Uczeń, Czeladnik (20), Rzemieślnik (40), Mistrz (50) i Arcymistrz (80).</p>
             <h4>Las i kopalnia</h4>
             <div class="wpisy">
-              <div class="wpis"><h5>Drwal</h5><p>Ścinasz drzewa siekierą. Z pnia powstaje kosz drewna, a przy pieńku rąbiesz polana. Kosz oddajesz w magazynie przy lesie, który płaci od ręki, albo wieziesz do miasta.</p></div>
-              <div class="wpis"><h5>Górnik</h5><p>Kujesz skały kilofem: węgiel kamienny, rudę żelaza i miedzi, rzadko srebro, złoto i kamień meteorytowy. Urobek zbiera się w koszu za plecami i jedzie do miasta wozem albo taczką.</p></div>
+              <div class="wpis"><h5>Drwal</h5><p>Ścinasz drzewa siekierą, a celne zamachy w karb szybciej kładą pień. Powstaje z niego kosz drewna, a przy pieńku rąbiesz polana. Kosz oddajesz w magazynie przy lesie, który płaci od ręki, albo wieziesz do miasta. W mielerzu wypalasz nocą węgiel drzewny.</p></div>
+              <div class="wpis"><h5>Górnik</h5><p>Kujesz skały kilofem: węgiel kamienny, rudę żelaza i miedzi, rzadko srebro, złoto i kamień meteorytowy. Trafiasz w żyłę w krótkiej minigrze, a celność daje więcej rudy. Urobek zbiera się w koszu za plecami i jedzie do miasta wozem albo taczką.</p></div>
             </div>
             <h4>Łowy i zbieractwo</h4>
             <div class="wpisy">
               <div class="wpis"><h5>Myśliwy</h5><p>Polujesz z łuku na jelenie, sarny, dziki i zające, a nocą także na wilki. Zwierzę oprawiasz kordelasem, a skóry wyprawiasz na ramie garbarskiej. Czasem w lesie pojawia się biały jeleń.</p></div>
-              <div class="wpis"><h5>Zielarz</h5><p>Zbierasz zioła do worka przy pasie, a w lasach borowiki, czubajki i muchomory. Z dala od miast trafiają się rzadkie, zakazane ziela na mocne wywary, ale straż patrzy na nie krzywo.</p></div>
-              <div class="wpis"><h5>Rybak</h5><p>Łowisz na wędkę i holujesz rybę w krótkiej minigrze. Ryby psują się po pół godzinie, więc je wędzisz albo szybko sprzedajesz. Od 20. poziomu stawiasz więcierz na raki, od 40. sieć. Czasem wyłowisz butelkę z listem, perłę, a raz na cały serwer Złotą rybę.</p></div>
+              <div class="wpis"><h5>Zielarz</h5><p>Zbierasz zioła i grzyby do kosza na plecach. Co kilkanaście roślin trafia się minigra z sierpem: celne cięcia dają dodatkowe sztuki, a czasem rzadkie znalezisko. Zioła suszysz w suszarni i sprzedajesz innym graczom. Z dala od miast rosną zakazane ziela, na które straż patrzy krzywo. Bandażem opatrzysz rannego.</p></div>
+              <div class="wpis"><h5>Rybak</h5><p>Łowisz na wędkę i holujesz rybę w minigrze, w której pilnujesz napięcia żyłki. Ryby psują się po pół godzinie, więc je wędzisz albo szybko sprzedajesz. Od 20. poziomu stawiasz więcierz na raki, od 40. sieć. Czasem wyłowisz butelkę z listem, perłę, a raz na cały serwer Złotą rybę.</p></div>
             </div>
             <h4>Wieś</h4>
             <div class="wpisy">
@@ -815,7 +925,7 @@ footer p{margin:0;max-width:560px}
             </div>
             <h4>Karczma</h4>
             <div class="wpisy">
-              <div class="wpis"><h5>Karczmarz</h5><p>Prowadzisz karczmę i gotujesz: chleb, bułki, placki i precle z mąki, dziczyznę, ryby i kapustę. Wystawiasz jadło i trunki na szynkwas, wynajmujesz izby i grasz muzykę. Karczmę może kupić tylko karczmarz.</p></div>
+              <div class="wpis"><h5>Karczmarz</h5><p>Prowadzisz karczmę i gotujesz blisko 50 potraw: od chleba i placków po pieczone prosię. Dobra potrawa przyspiesza gościowi naukę jego fachu. Wystawiasz jadło i trunki na szynkwas, wynajmujesz izby i wzywasz igrców. Karczmę może kupić tylko karczmarz.</p></div>
             </div>
           </article>
 
@@ -824,20 +934,20 @@ footer p{margin:0;max-width:560px}
             <h4>Jak pracuje rzemieślnik</h4>
             <div class="wpisy">
               <div class="wpis"><h5>Warsztat</h5><p>Przy kowadle, warsztacie, kołowrotku czy stole alchemicznym otwiera się okno z przepisami, materiałami i paskiem pracy. Otworzy je tylko rzemieślnik danego fachu, a postać pracuje z animacją.</p></div>
-              <div class="wpis"><h5>Jakość od I do IV</h5><p>Jakość wybierasz sam: II od 25. poziomu, III od 50., IV od 75. Lepsza jakość wymaga więcej materiałów i czasu, a czwarta także srebra albo złota. Lepsze narzędzie daje fachowcom większy urobek.</p></div>
+              <div class="wpis"><h5>Jakość od I do IV</h5><p>Jakość wybierasz sam: II od 25. poziomu, III od 50., IV od 75., a u łuczarza od 30., 50. i 80. Lepsza jakość wymaga więcej materiałów i czasu, a czwarta także srebra albo złota. Lepsze narzędzie daje fachowcom większy urobek.</p></div>
               <div class="wpis"><h5>Majstersztyk</h5><p>Od 50. poziomu cech może przyjąć twój majstersztyk. Dopiero wtedy rzemiosło rośnie dalej, aż do 100. Majstersztyk zawsze wychodzi w najwyższej jakości.</p></div>
-              <div class="wpis"><h5>Naprawa</h5><p>Kowal i płatnerz naprawiają przy brusie broń, narzędzia i zbroje, a łuczarz łuki i kusze. Ubrania i buty naprawiasz sam zestawem krawieckim albo szewskim. Każde powalenie w walce zużywa to, co masz na sobie.</p></div>
+              <div class="wpis"><h5>Naprawa</h5><p>Kowal i płatnerz naprawiają przy brusie broń, narzędzia i zbroje, a łuczarz łuki, kusze i broń palną. Ubrania i buty naprawiasz sam zestawem krawieckim albo szewskim. Każde powalenie w walce zużywa to, co masz na sobie.</p></div>
               <div class="wpis"><h5>Zamówienia</h5><p>Gracze zamawiają u ciebie wyroby przez tablicę u pisarza, a pisarz pilnuje zapłaty. Za zamówienie odebrane przez klienta i za pierwszą zrobioną rzecz dostajesz pięć razy więcej doświadczenia.</p></div>
             </div>
             <h4>Osiem rzemiosł</h4>
             <div class="wpisy">
               <div class="wpis"><h5>Kowalstwo</h5><p>Przy kowadle, z młotem w ręku, kujesz broń, narzędzia, podkowy i okucia. W zakładce Elementy powstają jelce, głowice, stal z żelaza i miedź z rudy.</p></div>
-              <div class="wpis"><h5>Płatnerstwo</h5><p>Zbroje, hełmy i nałokcice, a w Elementach blacha stalowa, sprzączki i guziki. Dom z kuźnią kupi tylko kowal albo płatnerz.</p></div>
+              <div class="wpis"><h5>Płatnerstwo</h5><p>Zbroje, hełmy i nałokcice, także zbroje skrojone dla kobiet, a w Elementach blacha stalowa, sprzączki i guziki. Dom z kuźnią kupi tylko kowal albo płatnerz.</p></div>
               <div class="wpis" data-stan="test"><h5>Złotnictwo</h5><p>Przy stole złotniczym robisz ze złota i srebra pierścienie, naszyjniki i ozdoby, oprawiasz w nie kamienie, także rubiny od górnika, i przetapiasz stare wyroby. Założona biżuteria pomaga w targach u kramarzy, a z kamieniem bardziej. Biżuteria się nie zużywa.</p></div>
-              <div class="wpis"><h5>Łuczarstwo</h5><p>Łuki i strzały z polan, skór i okuć przy warsztacie łuczarskim. Łuczarz naprawia też łuki i kusze.</p></div>
+              <div class="wpis" data-stan="test"><h5>Łuczarstwo</h5><p>Przy stole łuczarskim pracujesz myszką: strugasz drewno, gniesz je i zakładasz cięciwę. Powstają łuki, kusze, strzały i broń palna. Tak samo, tylko krócej, wygląda naprawa.</p></div>
               <div class="wpis"><h5>Stolarstwo</h5><p>Z polan robisz deski, z desek meble i ustawiasz je na działkach domów, także cudzych, za pozwoleniem. Stawiasz innym warsztaty: kołowrotek, krosienko, brus i kowadło. Od 10. poziomu możesz zostać architektem miasta.</p></div>
-              <div class="wpis"><h5>Krawiectwo</h5><p>Przy kołowrotku przędziesz len, wełnę i pokrzywę, przy krosienku tkasz płótno, sukno i filc, barwisz je i szyjesz odzież oraz przeszywanice. Wyższe przepisy wymagają skór od myśliwego i guzików od płatnerza.</p></div>
-              <div class="wpis"><h5>Piwowarstwo</h5><p>Przy kadzi warzysz piwo ze snopów jęczmienia, pszenicy i żyta oraz z chmielu od rolnika.</p></div>
+              <div class="wpis"><h5>Krawiectwo</h5><p>Przy kołowrotku przędziesz len, wełnę i pokrzywę, przy krosienku tkasz płótno, sukno i filc, barwisz je i szyjesz odzież, buty oraz przeszywanice. Dla każdego fachu są stroje do pracy, męskie i kobiece. Wyższe przepisy wymagają skór od myśliwego i guzików od płatnerza.</p></div>
+              <div class="wpis" data-stan="test"><h5>Piwowarstwo</h5><p>W kadzi robisz słód, w kotle warzysz piwo z chmielem i odstawiasz je do beczki, gdzie dojrzewa od 2 do 20 godzin. Z winogron powstaje wino, z miodu miód pitny, z jabłek i gruszek cydr, a w alembiku śliwowica i inne mocne trunki. Gotowa beczka ma 30 litrów i jedzie wozem do karczmy.</p></div>
               <div class="wpis"><h5>Alchemia</h5><p>Ponad sto receptur z gry w czterech stopniach mocy, od słabego wywaru po wywar Henryka, i osiem wywarów ekstra od 60. poziomu. Majstersztykiem jest Woda życia Henryka.</p></div>
             </div>
             <p class="uwaga">Kuchnię prowadzi karczmarz. Gotowanie jest częścią jego fachu (rozdział II).</p>
@@ -846,12 +956,12 @@ footer p{margin:0;max-width:560px}
           <article class="rozdzial" role="tabpanel" id="r-lancuchy" aria-labelledby="t-lancuchy">
             <header><p class="nr">Rozdział IV</p><h3>Od surowca do wyrobu</h3><p class="lead">Nic nie bierze się znikąd. Towar przechodzi przez ręce kilku graczy, zanim trafi do sakwy klienta.</p></header>
             <ul class="lancuchy">
-              <li><h5>Metal</h5><p class="ogniwa"><span>Górnik</span><i>→</i><span>Woźnica</span><i>→</i><span>Piec hutniczy</span><i>→</i><span>Kowal i płatnerz</span><i>→</i><span>Straż i najemnicy</span></p><p>W Miskovicach stoją dwa piece i mistrz rudnik. Trzy rudy i węgiel kamienny dają dwie sztaby żelaza. Topisz sam, przy piecu, z premią za podsycanie ognia, albo zlecasz wytop mistrzowi i wracasz po odbiór.</p></li>
+              <li><h5>Metal</h5><p class="ogniwa"><span>Górnik</span><i>→</i><span>Woźnica</span><i>→</i><span>Piec hutniczy</span><i>→</i><span>Kowal i płatnerz</span><i>→</i><span>Straż i najemnicy</span></p><p>W Miskovicach stoją dwa piece i mistrz rudnik. Dziesięć rud i trzy węgle dają sztabkę żelaza albo miedzi, a zamiast kamiennego możesz dać sześć węgli drzewnych. Topisz sam, przy piecu, z premią za podsycanie ognia, albo zlecasz wytop mistrzowi i wracasz po odbiór.</p></li>
               <li><h5>Drewno</h5><p class="ogniwa"><span>Drwal</span><i>→</i><span>Kosze i polana</span><i>→</i><span>Stolarz i łuczarz</span><i>→</i><span>Meble, łuki, strzały</span></p><p>Polana idą też na opał do wędzarni, a woźnica wozi drewno do miasta.</p></li>
               <li><h5>Chleb i olej</h5><p class="ogniwa"><span>Rolnik</span><i>→</i><span>Młynarz</span><i>→</i><span>Karczmarz</span><i>→</i><span>Szynkwas</span></p><p>Z mąki karczmarz piecze chleb, bułki i precle. Olej z prasy służy alchemikowi za bazę wywarów.</p></li>
               <li><h5>Sukno i odzież</h5><p class="ogniwa"><span>Rolnik, hodowca, zielarz</span><i>→</i><span>Krawiec</span><i>→</i><span>Odzież i przeszywanice</span></p><p>Len, wełna i pokrzywa stają się przędzą, płótnem i suknem. Nagietek i inne zioła dają barwniki.</p></li>
               <li><h5>Skóry</h5><p class="ogniwa"><span>Myśliwy</span><i>→</i><span>Rama garbarska</span><i>→</i><span>Krawiec, płatnerz, łuczarz</span></p><p>Skóry, poroże i kły trafiają do rzemieślników. Im wyższy poziom myśliwego, tym więcej skór z jednego zwierzęcia.</p></li>
-              <li><h5>Mikstury</h5><p class="ogniwa"><span>Zielarz i rybak</span><i>→</i><span>Alchemik</span><i>→</i><span>Wojownicy, myśliwi, podróżni</span></p><p>Zioła, grzyby, perły i rzadkie znaleziska to składniki najmocniejszych wywarów.</p></li>
+              <li><h5>Mikstury</h5><p class="ogniwa"><span>Zielarz i rybak</span><i>→</i><span>Alchemik</span><i>→</i><span>Wojownicy, myśliwi, podróżni</span></p><p>Zioła, świeże i suszone, grzyby, perły i rzadkie znaleziska to składniki najmocniejszych wywarów.</p></li>
               <li><h5>Piwo i ryby</h5><p class="ogniwa"><span>Rolnik</span><i>→</i><span>Piwowar</span><i>→</i><span>Karczmarz</span></p><p class="ogniwa"><span>Rybak</span><i>→</i><span>Wędzarnia</span><i>→</i><span>Karczmarz</span></p></li>
             </ul>
           </article>
@@ -862,7 +972,7 @@ footer p{margin:0;max-width:560px}
               <div class="wpis"><h5>Lichwiarz</h5><p>Tu masz konto. Wpłacasz i wypłacasz u każdego lichwiarza, przelewasz grosze na ród i do skarbca miasta, a w jednym oknie płacisz za cały dobytek: dom, skład, wozy i konie.</p></div>
               <div class="wpis"><h5>Dom aukcyjny</h5><p>Wystawiasz towar na 48 godzin, a ofertę widać we wszystkich domach aukcyjnych. Pieniądze ze sprzedaży trafiają na konto u lichwiarza, a część prowizji do skarbca miasta. Można też sprzedać od ręki, taniej.</p></div>
               <div class="wpis"><h5>Kramarze i lada miejska</h5><p>Ceny idą za zapasami miasta: gdy półki są puste, miasto płaci więcej. Raz na dobę przychodzą dostawy z Kuttenbergu, czasem z rzadkim ubraniem. Ubranie przymierzysz przed zakupem, a wymowa i dobra reputacja dają lepszą cenę.</p></div>
-              <div class="wpis"><h5>Stragany graczy</h5><p>Kupujesz własnego sprzedawcę na targu, nadajesz mu nazwę, wykładasz towar i ustalasz ceny. Widzisz historię sprzedaży i odbierasz utarg. Stragan kupuje tylko mieszkaniec miasta, najwyżej dwa na postać, bez opłat tygodniowych. Możesz go sprzedać innemu graczowi albo odsprzedać miastu.</p></div>
+              <div class="wpis"><h5>Stragany graczy</h5><p>Kupujesz własnego sprzedawcę na targu, nadajesz mu nazwę, wykładasz towar i ustalasz ceny. Widzisz historię sprzedaży i odbierasz utarg. Stragan kupuje tylko mieszkaniec miasta, najwyżej dwa na postać, bez opłat tygodniowych. Możesz go sprzedać innemu graczowi albo odsprzedać miastu, a część miejsca oddać w dzierżawę: za stałą kwotę albo procent od sprzedaży, na umowę z dwiema pieczęciami.</p></div>
               <div class="wpis"><h5>Handel z graczem</h5><p>Patrzysz na drugą osobę i wybierasz „Handluj” w rozmowie. Wymiana rusza dopiero wtedy, gdy obie strony się zgodzą.</p></div>
               <div class="wpis"><h5>Magazyny i składy</h5><p>Magazyn miejski skupuje drewno, ryby, rudę, węgiel i skóry. Składy przy lesie, stawie i kopalni płacą od ręki. Zarządca składu przechowa twoje rzeczy w każdym mieście.</p></div>
               <div class="wpis"><h5>Konwoje i pakunki</h5><p>U mistrza konwojów składasz pakunek z towarów i sprzedajesz go w innym mieście. Cena rośnie z potrzebą miasta i długością drogi, a świeży towar jest wart więcej. Mistrzowie dają też zlecenia przewozu.</p></div>
@@ -881,7 +991,7 @@ footer p{margin:0;max-width:560px}
               <div class="wpis"><h5>Klucze i domownicy</h5><p>Dorabiasz klucze i dajesz je zaufanym ludziom. Możesz dopisać domownika, wynająć komuś komnatę albo oddać dom swojemu rodowi. Drzwi same się zamykają, gdy nikogo nie ma w pobliżu.</p></div>
               <div class="wpis"><h5>Ogródek i warsztaty</h5><p>W ogródku przy domu siejesz warzywa i zioła. Stolarz ustawi ci meble i warsztaty, z których korzystają tylko domownicy i osoby, którym na to pozwolisz.</p></div>
               <div class="wpis"><h5>Utrzymanie i sprzedaż</h5><p>Dom kosztuje co tydzień 2% swojej ceny, płatne z góry u lichwiarza. Sprzedasz go innemu graczowi albo miastu za połowę ceny zakupu.</p></div>
-              <div class="wpis"><h5>Izba w karczmie</h5><p>Zanim stać cię na dom, wynajmujesz izbę w karczmie na tydzień, z łóżkiem i skrzynią.</p></div>
+              <div class="wpis"><h5>Izba w karczmie</h5><p>Zanim stać cię na dom, wynajmujesz izbę w karczmie na tydzień, z łóżkiem i skrzynią. W Kuttenbergu izby są prawdziwe, z kluczem do drzwi, a najtaniej wychodzi samo łóżko na jedną noc.</p></div>
             </div>
             <h4>Konie i wozy</h4>
             <div class="wpisy">
@@ -917,31 +1027,39 @@ footer p{margin:0;max-width:560px}
             <h4>Miasto, rody i królestwo</h4>
             <div class="wpisy">
               <div class="wpis"><h5>Miasta</h5><p>Miskovice, Suchodol, Przytoki, Grunt, Ratboř, Buchlovice, Stará Kutná, Bylany i Vysoká mają osobnych pisarzy, tablice zleceń, skarbce i mapy łanów. Kolejne miasta i wsie dojdą wraz z rozwojem serwera.</p></div>
+              <div class="wpis" data-stan="test"><h5>Prośby sędziego i zasługi</h5><p>Codziennie rano sędzia prosi cię o coś, co umie twój fach. Oddajesz to po kawałku u pisarza albo magazyniera, za zapłatę, a po całości dostajesz doświadczenie i zasługi dla miasta. Zasługi dają list pochwalny, miejsce w Księdze zasłużonych i zwolnienie z pogłównego.</p></div>
               <div class="wpis" data-stan="wkrotce"><h5>Wybory wójta</h5><p>Co miesiąc u pisarza: do 3. dnia zgłaszają się kandydaci, od 4. do 6. głosują mieszczanie. Głos ma konto zameldowane w mieście od tygodnia, ze stopniem Obywatela i co najmniej 10 godzinami gry, a kto gra dłużej, ma mocniejszy głos. Pan nie odwoła wybranego wójta. Pierwsze wybory: 1–6 stycznia 2027.</p></div>
-              <div class="wpis" data-stan="wkrotce"><h5>Podatki miasta</h5><p>Każde miasto ma własne podatki: szos od domu, targowe od straganów, czopowe od karczmy, opłatę za meldunek i pogłówne. Wójt zmienia je u pisarza, ale tylko w widełkach ustalonych przez ekipę, raz na tydzień i o jeden krok. Ze skarbca w każdą niedzielę idzie żołd dla urzędników i strażników.</p></div>
+              <div class="wpis" data-stan="test"><h5>Podatki miasta</h5><p>Każde miasto ma własne podatki: szos od domu, targowe od straganów, czopowe od karczmy, opłatę za meldunek i pogłówne. Wójt zmienia je u pisarza, ale tylko w widełkach ustalonych przez ekipę, raz na tydzień i o jeden krok. Ze skarbca w każdą niedzielę idzie żołd dla urzędników i strażników.</p></div>
               <div class="wpis"><h5>Skarbiec miasta</h5><p>Wpływają do niego opłaty za meldunek i u pisarza, część prowizji z aukcji i grzywny. Pan, rządca i wójt widzą księgę wpływów.</p></div>
               <div class="wpis" data-stan="test"><h5>Rody</h5><p>Ród zakładasz za 1000 groszy. Ma do 12 rang z własnymi nazwami, żołdem i prawami, w tym z dziennym limitem pobrań ze skarbca. Do tego herb, księga skarbca, wiadomość dnia, dzwon zbiórki i czat. Do rodu prosisz o przyjęcie albo dostajesz zaproszenie. Nowe rody ogłaszamy na Discordzie.</p></div>
               <div class="wpis"><h5>Królestwo i włości</h5><p>Rody zajmują niczyje miasta i dostają dolę z ich skarbca. Wypowiadają wojny, zawierają pokój i sojusze, zgłaszają oblężenia, a wszystko trafia do kroniki królestwa.</p></div>
               <div class="wpis"><h5>Goniec i umowy</h5><p>List idzie tym dłużej, im dalej mieszka adresat. Pieczętujesz go zwykłą, kupiecką albo rodową pieczęcią. U gońca spiszesz umowę najmu, dzierżawy, pożyczki pod zastaw albo kupna, z podpisami obu stron.</p></div>
-              <div class="wpis" data-stan="wkrotce"><h5>Kuttenberg</h5><p>Szykujemy pierwsze miejsca w Kuttenbergu: magazyn przy rynku i łaźnię z baliami i bardem, którą będzie można kupić jak karczmę.</p></div>
-              <div class="wpis" data-stan="wkrotce"><h5>Stany i godności</h5><p>Chłop, mieszczanin, szlachcic, rycerz, duchowny. Godność nadaje ekipa, widać ją przy przedstawianiu się, a jej nadanie trafia do kroniki.</p></div>
+              <div class="wpis" data-stan="test"><h5>Stany i godności</h5><p>Chłop, mieszczanin, szlachcic, rycerz, duchowny. Na szlachectwo i pas rycerski pracujesz sam: zasługami dla miasta, sławą i czystym imieniem. Potem potrzebujesz poręczenia, przechodzisz próbę i składasz przysięgę przy dwóch świadkach. Zaczynasz od komendy <b>/godnosc</b>.</p></div>
               <div class="wpis"><h5>Reputacja</h5><p>Każde miasto pamięta, co robisz, w skali od −100 do 100. Dobra opinia obniża ceny u kramarzy, a kradzieże i bójki ją psują, tak jak w oryginale.</p></div>
+            </div>
+            <h4>Kuttenberg</h4>
+            <div class="wpisy">
+              <div class="wpis" data-stan="test"><h5>Mury i bramy</h5><p>Kraty, wrota i mosty zwodzone otwiera się i zamyka jak w prawdziwym mieście. Kratę podnosi kołowrót na wieży, a na rozkaz pana, rządcy, wójta albo kapitana straż zamyka wszystkie bramy.</p></div>
+              <div class="wpis" data-stan="test"><h5>Kościół i zakon</h5><p>W kościele św. Jakuba są msze o 7:00 i 18:00 czasu gry. Do zakonu przyjmuje opat albo ksieni: najpierw 3 dni nowicjatu i obowiązków w domu zakonników, potem śluby. Duchowni po ślubach stawiają rannych na nogi w kościele i w domu zakonników, a gdzie indziej modlitwą dają im więcej czasu.</p></div>
+              <div class="wpis" data-stan="test"><h5>Osada górnicza</h5><p>Pod miastem stoi osada z kuźnią, korytarzami i kołowrotami, które wyciągają kosze z szybu. Mennica skupuje sztabki.</p></div>
+              <div class="wpis" data-stan="test"><h5>Karczmy, piekarnie i łaźnia</h5><p>Karczmę kupisz na własność, a w cudzej zarobisz, podając piwo i polewkę. W piekarni upieczesz chleb na sprzedaż. W łaźni czekają balie, łaziebne i bard.</p></div>
             </div>
           </article>
 
           <article class="rozdzial" role="tabpanel" id="r-prawo" aria-labelledby="t-prawo">
             <header><p class="nr">Rozdział VIII</p><h3>Prawo, walka i życie</h3><p class="lead">Świat żyje także wtedy, gdy nie patrzysz. A za to, co zrobisz, ktoś może cię rozliczyć.</p></header>
             <div class="wpisy">
-              <div class="wpis"><h5>Straż</h5><p>Strażnik może związać podejrzanego, który idzie potem z rękami z tyłu, prowadzony na linie. Może go przeszukać, zakuć w dyby i nałożyć grzywnę, która trafia do skarbca miasta.</p></div>
+              <div class="wpis"><h5>Straż</h5><p>Strażnik może związać podejrzanego, który idzie potem z rękami z tyłu, prowadzony na linie. Może go przeszukać, zakuć w dyby i nałożyć grzywnę, która trafia do skarbca miasta. Listy gończe przegląda w oknie straży, a u pisarza bierze płatną wartę na posterunkach.</p></div>
               <div class="wpis"><h5>Kłusownictwo i kontrabanda</h5><p>Polowanie bez zezwolenia zostaje zapisane, a straż może ukarać kłusownika. Zezwolenie kupisz u kramarza, jeśli jesteś zameldowany. Zakazane ziela straż zabiera i karze grzywną.</p></div>
               <div class="wpis"><h5>Kradzież</h5><p>Kradzież, włamanie, wtargnięcie i kieszonkostwo działają jak w oryginale. Świadkowie zgłaszają je straży, a miasto zapamiętuje sprawcę.</p></div>
               <div class="wpis"><h5>Żywe Miskovice</h5><p>Mieszkańcy mają swój rozkład dnia: pracują, modlą się, siedzą w karczmie i śpią. Straż stoi na posterunkach i patroluje parami, nocą z pochodniami. Uderzysz kogoś, a straż zaraz się zbiegnie.</p></div>
-              <div class="wpis"><h5>Ranny, a nie martwy</h5><p>Cios, który by zabił, powala cię ciężko rannego. Masz 10 minut, żeby ktoś zaniósł cię do cyrulika na plecach, przewiesił przez konia albo położył na wozie. Cyrulik opatrzy ranę.</p></div>
+              <div class="wpis"><h5>Ranny, a nie martwy</h5><p>Cios, który by zabił, powala cię ciężko rannego. Masz 10 minut, żeby ktoś zaniósł cię do cyrulika na plecach, przewiesił przez konia albo położył na wozie. Każdy może założyć ci bandaż i dać 2 minuty więcej, a zielarz, alchemik i duchowny sami stawiają na nogi.</p></div>
               <div class="wpis"><h5>Walka</h5><p>Krew pojawia się w miejscu trafienia, a dobry cios mieczem może ściąć głowę, przed czym chroni hełm. Broń wymaga siły i zręczności, a atuty z gry działają według zasad serwera.</p></div>
+              <div class="wpis" data-stan="test"><h5>Pojedynki</h5><p>Patrzysz na drugą osobę i wyzywasz ją na pojedynek: treningowy albo na śmierć i życie. Po treningu oboje wracacie do zdrowia. Na śmierć i życie pokonany klęka, a zwycięzca decyduje, czy go oszczędzi.</p></div>
               <div class="wpis"><h5>Najazdy i dzikie zwierzęta</h5><p>Zbrojne oddziały napadają na miasta, a ostrzeżenie przychodzi 10, 5 i 1 minutę wcześniej. Po odparciu wszyscy wiedzą, kto walczył. Wilki wychodzą tylko nocą, a dzik zaatakuje, gdy podejdziesz za blisko.</p></div>
               <div class="wpis" data-stan="test"><h5>Błogosławieństwo</h5><p>Duchowny albo zakonnica raz na dobę błogosławi ludzi obok. Przez godzinę masz +2 do wymowy i +1 do witalności.</p></div>
               <div class="wpis" data-stan="test"><h5>Strzelnica i zawody</h5><p>Plac ćwiczeń z tarczami i kukłą. Strzelasz serie, a w zawodach staje do czterech łuczników i liczy się ranking.</p></div>
-              <div class="wpis"><h5>Karczma i zabawa</h5><p>W karczmie grasz w kości i rzucasz monetą, słuchasz grajków, jesz i pijesz. Do nagrań jest tryb filmowy, który chowa cały interfejs.</p></div>
+              <div class="wpis"><h5>Karczma i zabawa</h5><p>W karczmie siadasz do kości z gry, rzucasz monetą i grasz w szachy na prawdziwej szachownicy, a wędrowni igrcy zagrają ci pieśń. Zatańczysz w parze, a z własną lutnią albo fletem zagrasz sam. Do nagrań jest tryb filmowy, który chowa cały interfejs.</p></div>
             </div>
           </article>
 
@@ -976,7 +1094,7 @@ footer p{margin:0;max-width:560px}
         <figure class="scena"><img src="img/scena0.jpg" alt="Targ w mieście pod bramą" loading="lazy"><figcaption><b>Miasta i targi</b><span>Dziewięć miast i wsi z własnym pisarzem, a w Miskovicach i Suchodole także lichwiarz, dom aukcyjny, magazyn miejski i stragany graczy.</span></figcaption></figure>
         <figure class="scena"><img src="img/scena1.jpg" alt="Wędrowiec z koniem na wiejskiej drodze" loading="lazy"><figcaption><b>Szlaki i konwoje</b><span>Mistrzowie konwojów dają zlecenia przewozu. Wóz za plecami, kaucja w sakiewce, droga przed tobą.</span></figcaption></figure>
         <figure class="scena"><img src="img/scena2.jpg" alt="Zamek na wzgórzu nad lasem" loading="lazy"><figcaption><b>Zamki i władza</b><span>Urzędy, skarbiec miasta, rody i ich ambicje. Czasem także najazd pod bramy.</span></figcaption></figure>
-        <figure class="scena"><img src="img/scena3.jpg" alt="Karczma pełna ludzi przy świecach" loading="lazy"><figcaption><b>Karczmy i izby</b><span>Jadło, kości, muzyka grajka i izby do wynajęcia na noc albo na dłużej.</span></figcaption></figure>
+        <figure class="scena"><img src="img/scena3.jpg" alt="Karczma pełna ludzi przy świecach" loading="lazy"><figcaption><b>Karczmy i izby</b><span>Jadło, kości, muzyka igrców i izby do wynajęcia na noc albo na dłużej.</span></figcaption></figure>
       </div>
     </div>
   </section>
@@ -1037,7 +1155,8 @@ footer p{margin:0;max-width:560px}
           <summary><i>I</i><span><b>Pierwsza godzina</b><small>od kreatora do pierwszej zapłaty</small></span></summary>
           <div class="tresc-rady"><ul>
             <li>Idź za <b>przewodnikiem</b> w rogu ekranu. Pokaże ci po kolei sakwę, przedstawienie się, pisarza, meldunek, fach i narzędzie. Schowasz go i przywołasz klawiszem <kbd>End</kbd>.</li>
-            <li>U <b>pisarza miejskiego</b> zameldujesz się w mieście i wybierzesz fach. Pierwszy wpis jest za darmo.</li>
+            <li>U <b>pisarza miejskiego</b> zameldujesz się w mieście i wybierzesz fach. Pierwszy wpis jest za darmo, a narzędzia dostajesz od pisarza.</li>
+            <li>Fach ci nie leży? Przez <b>pierwsze 3 dni</b> zmienisz go bez czekania.</li>
             <li>Po wpisie dostajesz list „Droga…” z radami: od czego zacząć, komu sprzedawać, skąd brać materiały.</li>
             <li>Komenda <b>/praca</b> prowadzi cię do miejsca pracy twojego fachu.</li>
             <li>Obcych poznajesz w grze: nad nieznajomym widzisz „Nieznajomy”, dopóki ci się nie przedstawi.</li>
@@ -1047,7 +1166,7 @@ footer p{margin:0;max-width:560px}
           <summary><i>II</i><span><b>Pierwsze grosze</b><small>gdzie sprzedać i gdzie szukać pracy</small></span></summary>
           <div class="tresc-rady"><ul>
             <li>Urobek sprzedasz od ręki w <b>składzie przy lesie, stawie albo kopalni</b>. W mieście magazyn płaci według potrzeb miasta.</li>
-            <li>U pisarza czekają <b>codzienne zamówienia ratusza</b> i zapieczętowane listy do innych miast.</li>
+            <li>U pisarza czekają <b>codzienne zamówienia ratusza</b>, prośba sędziego dla twojego fachu i zapieczętowane listy do innych miast.</li>
             <li>Na <b>tablicy zleceń</b> gracze wystawiają prace z nagrodą. Pisarz trzyma pieniądze, dopóki zlecenie nie zostanie wykonane.</li>
             <li>W <b>domu aukcyjnym</b> wystawiasz towar na 48 godzin, a ofertę widać we wszystkich miastach.</li>
             <li>Pieniądze trzymaj u <b>lichwiarza</b>. Tam też płacisz za dom, skład, wozy i konie.</li>
@@ -1078,7 +1197,7 @@ footer p{margin:0;max-width:560px}
             <li><b>Kłusownictwo</b> kosztuje 1000 groszy kary. Zezwolenie na polowanie kupisz u kramarza, gdy jesteś zameldowany.</li>
             <li>Kradzież i włamanie widzą świadkowie, a miasto zapamiętuje sprawcę.</li>
             <li>Zakazane ziela straż zabiera i karze grzywną.</li>
-            <li>Cios, który by zabił, powala cię ciężko rannego. Masz 10 minut, żeby ktoś zaniósł cię do <b>cyrulika</b>.</li>
+            <li>Cios, który by zabił, powala cię ciężko rannego. Masz 10 minut, żeby ktoś zaniósł cię do <b>cyrulika</b>. Noś przy sobie bandaż: każdy może nim dać rannemu 2 minuty więcej.</li>
             <li>Nie zabijaj bez powodu fabularnego i dawaj innym szansę na reakcję.</li>
           </ul></div>
         </details>
@@ -1101,11 +1220,11 @@ footer p{margin:0;max-width:560px}
       <div class="faq">
         <details><summary>Co muszę mieć, żeby zagrać?</summary><div class="odp"><p>Własną kopię Kingdom Come: Deliverance II na Steam i nakładkę KCD:MP do gry wieloosobowej. Mod serwera „Crown and Soil” pobierze się przy łączeniu.</p></div></details>
         <details><summary>Ile kosztuje gra na serwerze?</summary><div class="odp"><p>Serwer nie pobiera opłat. Płacisz tylko za samą grę na Steam.</p></div></details>
-        <details><summary>Gdzie znajdę adres serwera?</summary><div class="odp"><p>Na naszym <a class="js-discord" href="#jak-dolaczyc" rel="noopener">Discordzie</a>, razem z instrukcją instalacji KCD:MP i regulaminem.</p></div></details>
+        <details><summary>Gdzie znajdę adres serwera?</summary><div class="odp"><p>Na tej stronie, <a href="#adres">pod głównym obrazkiem</a>. Hasło, instrukcję instalacji KCD:MP i regulamin znajdziesz na naszym <a class="js-discord" href="#jak-dolaczyc" rel="noopener">Discordzie</a>.</p></div></details>
         <details><summary>Czy muszę znać zasady roleplayu?</summary><div class="odp"><p>Wystarczy zdrowy rozsądek: grasz swoją postacią z 1403 roku przez cały czas i nie używasz wiedzy, której postać nie może mieć. Skrót regulaminu jest w Księdze królestwa, a pełny – z zasadami odgrywania postaci – na stronie <a href="regulamin.html">Regulamin</a> i na <a class="js-discord" href="#jak-dolaczyc" rel="noopener">Discordzie</a>.</p></div></details>
         <details><summary>Czy potrzebuję mikrofonu?</summary><div class="odp"><p>Bardzo się przydaje. Rozmowy w grze toczą się głosem, w zasięgu 3, 10 albo 30 metrów, jak w prawdziwym tłumie.</p></div></details>
         <details><summary>Co się dzieje, gdy zginę?</summary><div class="odp"><p>Cios, który by zabił, powala cię ciężko rannego. Masz 10 minut, żeby ktoś zaniósł cię do cyrulika – na plecach, przez konia albo wozem. Powalenie i śmierć zużywają to, co masz na sobie.</p></div></details>
-        <details><summary>Czy stracę postęp, gdy zmienię fach?</summary><div class="odp"><p>Nie. Doświadczenie nigdy nie przepada: kto wróci do porzuconego fachu, odzyskuje pełny poziom.</p></div></details>
+        <details><summary>Czy stracę postęp, gdy zmienię fach?</summary><div class="odp"><p>Nie. Doświadczenie nigdy nie przepada: kto wróci do porzuconego fachu, odzyskuje pełny poziom. Przez pierwsze 3 dni fach zmieniasz bez czekania, później trzeba odczekać 3 dni.</p></div></details>
         <details><summary>Jak długo trwa doba w grze?</summary><div class="odp"><p>96 minut. Świat ma wspólny kalendarz, który ruszył 10 maja 1403 roku.</p></div></details>
         <details><summary>Czy mogę grać z przyjaciółmi?</summary><div class="odp"><p>Tak. Możecie założyć ród za 1000 groszy: do 12 rang z żołdem i prawami, wspólny skarbiec i dzwon zbiórki. Nowe rody ogłaszamy na <a class="js-discord" href="#jak-dolaczyc" rel="noopener">Discordzie</a>.</p></div></details>
         <details><summary>Jak zgłosić błąd albo poprosić o pomoc?</summary><div class="odp"><p>W grze wpisz <b>/zgloszenie</b> z opisem – trafi prosto do ekipy. Poza grą pisz na <a class="js-discord" href="#jak-dolaczyc" rel="noopener">Discordzie</a> w dziale pomocy.</p></div></details>
@@ -1151,10 +1270,10 @@ const R = {
   profesje:{t:"Profesje",m:"Fach to chleb, imię i miejsce w mieście.",h:`<ul><li><b>12 fachów:</b> drwal, górnik, myśliwy, zielarz, rybak, rolnik, młynarz, hodowca, goniec, woźnica, kupiec i karczmarz.</li><li><b>8 rzemiosł:</b> kowalstwo, płatnerstwo, złotnictwo, łuczarstwo, stolarstwo, krawiectwo, piwowarstwo i alchemia.</li><li>Dwa fachy rosną do <b>100. poziomu</b>, rzemiosło główne do 50., a po majstersztyku do 100. Do tego jedno rzemiosło pomocnicze.</li><li><b>Jakość wyrobów</b> od I do IV zależy od poziomu rzemieślnika.</li></ul><p class="wiecej"><a href="#r-fachy">Opis każdego fachu</a></p>`},
   gospodarka:{t:"Gospodarka",m:"Każdy grosz ktoś musiał zarobić.",h:`<ul><li><b>Lichwiarz:</b> konto, przelewy i opłaty za cały dobytek.</li><li><b>Dom aukcyjny</b> wspólny dla wszystkich miast i szybka sprzedaż od ręki.</li><li><b>Kramarze i lada miejska:</b> ceny idą za zapasami miasta.</li><li><b>Mistrzowie konwojów:</b> pakunki kupieckie i zlecenia przewozu między miastami.</li><li><b>Tablica zleceń</b> i zamówienia u rzemieślników przez pisarza.</li></ul><p class="wiecej"><a href="#r-handel">Więcej o handlu</a></p>`},
   frakcje:{t:"Frakcje i urzędy",m:"Kto rządzi miastem, ten pisze jego prawa.",h:`<p>Gracze zakładają <b>rody</b>: do 12 rang z prawami, żołd, skarbiec i dzwon zbiórki. Rody zajmują niczyje miasta, prowadzą wojny i zawierają sojusze. Nowe rody ogłaszamy na Discordzie.</p><ul><li><b>Pan</b> wyznacza rządcę, sędziego, kapitana straży i architekta.</li><li><b>Wójta</b> od stycznia 2027 wybierają mieszczanie.</li><li><b>Kapitan</b> mianuje strażników.</li><li><b>Sędzia</b> rozstrzyga spory i wydaje wyroki.</li><li><b>Straż</b> pilnuje porządku na ulicach i drogach.</li></ul><p class="wiecej"><a href="#r-miasto">Więcej o mieście i rodach</a></p>`},
-  prawo:{t:"Prawo",m:"Przed prawem są równi, przed strażą niekoniecznie.",h:`<ul><li>Straż może <b>związać</b> podejrzanego, przeszukać go i zakuć w <b>dyby</b>.</li><li>Za wykroczenia urzędnicy nakładają <b>grzywny</b>, które trafiają do skarbca miasta.</li><li><b>Kłusownictwo</b> kosztuje 1000 groszy kary. Zezwolenie na polowanie kupisz u kramarza, jeśli jesteś zameldowany w mieście.</li><li>Ranny nie umiera od razu. Ma 10 minut, żeby ktoś zaniósł go do <b>cyrulika</b>, na plecach, koniem albo wozem.</li></ul><p class="wiecej"><a href="#r-prawo">Więcej o prawie i walce</a></p>`},
+  prawo:{t:"Prawo",m:"Przed prawem są równi, przed strażą niekoniecznie.",h:`<ul><li>Straż może <b>związać</b> podejrzanego, przeszukać go i zakuć w <b>dyby</b>.</li><li>Za wykroczenia urzędnicy nakładają <b>grzywny</b>, które trafiają do skarbca miasta.</li><li><b>Kłusownictwo</b> kosztuje 1000 groszy kary. Zezwolenie na polowanie kupisz u kramarza, jeśli jesteś zameldowany w mieście.</li><li>Ranny nie umiera od razu. Ma 10 minut, żeby ktoś zaniósł go do <b>cyrulika</b>, na plecach, koniem albo wozem. Bandaż daje mu 2 minuty więcej.</li></ul><p class="wiecej"><a href="#r-prawo">Więcej o prawie i walce</a></p>`},
   nieruchomosci:{t:"Nieruchomości",m:"Własny dach nad głową to pierwszy krok do znaczenia.",h:`<ul><li><b>Domy na sprzedaż</b> w miastach. Przed zakupem widzisz wszystko, co stoi na działce.</li><li>Klucze dorobisz i dasz zaufanym, a domownika dopiszesz w <b>Księdze posesji</b>.</li><li>Dom można <b>sprzedać innemu graczowi</b> albo miastu.</li><li><b>Izby w karczmie</b> wynajmiesz na krótko, zanim stać cię będzie na własny kąt.</li><li><b>Konie u woźnicy</b> i <b>wozy u mistrza konwojów</b> to dobytek, który też trzeba utrzymać.</li></ul><p class="wiecej"><a href="#r-dom">Więcej o domach, koniach i wozach</a></p>`},
   mapa:{t:"Mapa Świata",m:"Dziewięć miast i wsi, kopalnie i łowiska.",h:`<p>Na mapie znajdziesz miasta z ich urzędami, kopalnie, łowiska, pola uprawne i tereny łowieckie. Nieodkryte miejsca zakrywają chmury, dopóki do nich nie dojdziesz.</p><p>Pełną mapę z opisami miejsc opublikujemy tutaj wkrótce.</p>`},
-  kroniki:{t:"Kroniki Serwera",m:"Co się wydarzyło w królestwie.",h:`<p>Tu będziemy spisywać najważniejsze wydarzenia: wybory urzędników, najazdy, wojny rodów i wielkie transakcje.</p><p>Do czasu pierwszych wpisów ogłoszenia i zmiany na serwerze znajdziesz na Discordzie w kategorii <b>Obwieszczenia</b> i <b>Kronika</b>.</p>`},
+  kroniki:{t:"Kroniki Serwera",m:"Co się wydarzyło w królestwie.",h:`<p>Tu będziemy spisywać najważniejsze wydarzenia: wybory urzędników, najazdy, wojny rodów i wielkie transakcje.</p><p>Do czasu pierwszych wpisów ogłoszenia znajdziesz na Discordzie w kategorii <b>Obwieszczenia</b> i <b>Kronika</b>, a zmiany na serwerze także tutaj.</p><p class="wiecej"><a href="#co-nowego">Co nowego na serwerze</a></p>`},
   regulamin:{t:"Regulamin",m:"Najważniejsze zasady w skrócie.",h:`<ul><li>Grasz swoją postacią przez cały czas. Sprawy spoza gry załatwiasz na Discordzie.</li><li>Nie wykorzystujesz w grze wiedzy, której twoja postać nie może mieć.</li><li>Nie zabijasz bez powodu fabularnego i dajesz innym szansę na reakcję.</li><li>Szanujesz innych graczy, także poza grą.</li><li>Błędy gry zgłaszasz ekipie, a nie wykorzystujesz.</li></ul><p class="wiecej"><a href="regulamin.html">Cały regulamin, zasady gry i prywatność</a></p>`},
   poradnik:{t:"Poradnik Nowego Gracza",m:"Pierwsze kroki w 1403 roku.",h:`<ul><li>Stwórz postać z imieniem i nazwiskiem z epoki.</li><li>Idź za przewodnikiem w rogu ekranu. Pokaże ci drogę do pisarza.</li><li>Zamelduj się w mieście u pisarza i wybierz fach. Bez meldunku nie kupisz zezwoleń.</li><li>Zarabiaj, sprzedając urobek w magazynie albo na aukcji.</li><li>Pod <b>Z</b> masz menu postaci, pod <b>F2</b> menu czynności, a pod <b>F6</b> gesty.</li><li>Pytaj na Discordzie w kategorii <b>Centrum pomocy</b>.</li></ul><p class="wiecej"><a href="#poradnik">Cały poradnik przybysza</a> · <a href="#r-kroki">Wszystkie klawisze</a></p>`}
 };
@@ -1235,12 +1354,14 @@ document.addEventListener("click", e => {
   try { history.replaceState(null, "", "#" + id); } catch {}
 });
 const zAdresu = location.hash.slice(1);
+// Wejście z odnośnika (np. #co-nowego z Discorda): po wczytaniu obrazków i czcionek jeszcze raz na początek sekcji
+if (zAdresu && !zAdresu.startsWith("r-")) addEventListener("load", () => { const c = document.getElementById(zAdresu); if (c) c.scrollIntoView({behavior:"instant", block:"start"}); });
 if (!(zAdresu.startsWith("r-") && pokazRozdzial(zAdresu, true))) pokazRozdzial("r-kroki", false);
 addEventListener("hashchange", () => { const h = location.hash.slice(1); if (h.startsWith("r-")) pokazRozdzial(h, true); });
 
 // Podświetlenie aktywnej pozycji menu
-const sekcje = ["start","o-serwerze","rozgrywka","na-serwerze","swiat","jak-dolaczyc"].map(id => document.getElementById(id));
-const linki = [...menu.querySelectorAll("a:not(.js-konto)")];   // bez „Zaloguj się” (telefon) – kolejność jak sekcje
+const linki = [...menu.querySelectorAll("a:not(.js-konto)")];   // bez „Zaloguj się” (telefon)
+const sekcje = linki.map(a => document.getElementById(a.getAttribute("href").slice(1)));
 addEventListener("scroll", () => {
   let akt = 0; sekcje.forEach((s,i) => { if (s.getBoundingClientRect().top < 140) akt = i; });
   linki.forEach((l,i) => l.classList.toggle("aktywny", i === akt));

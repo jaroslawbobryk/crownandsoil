@@ -331,7 +331,7 @@ function filtry(opcje, naZmiane) {
 }
 
 // ---------- pieczęcie listów ----------
-const PIECZ = { czerwona: ["#8c1c16", "#5a0d0b", "zwykła"], zlota: ["#d6a53a", "#8a5f14", "kupiecka"], rodowa: ["#2f5a3a", "#183522", "rodowa"] };
+const PIECZ = { czerwona: ["#8c1c16", "#5a0d0b", "zwykła"], zlota: ["#d6a53a", "#8a5f14", "kupiecka"], rodowa: ["#2f5a3a", "#183522", "rodowa"], herbowa: ["#3f8a4c", "#12361a", "herbowa"] };   // herbowa: szlachcic i rycerz z własnym herbem (27.12)
 let pieczecNr = 0;
 function pieczec(rodz, litera, zlamana) {
   const [a, b] = PIECZ[rodz] || PIECZ.czerwona;

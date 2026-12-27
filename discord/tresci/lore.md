@@ -8,6 +8,8 @@
 
 **Suchodol.** Miasto pod twierdzą z broną i mostem zwodzonym. Własny pisarz, skarbiec, tablica zleceń i mapa łanów. Między Suchodolem a Miskovicami kursują gońcy i konwoje.
 
+**Inne miasta i wsie.** Przytoki, Grunt, Ratboř, Buchlovice, Stará Kutná, Bylany i Vysoká mają własnych pisarzy, tablice zleceń, skarbce i mapy łanów.
+
 **Władza.** Każde miasto ma pana, który wyznacza rządcę, wójta, sędziego, kapitana straży i architekta. Rody zajmują niczyje miasta, wypowiadają wojny i zawierają sojusze – wszystko trafia do kroniki królestwa (`/krolestwo`).
 
 **Ludzie.** Mieszkańcy mają swój rozkład dnia: pracują, modlą się, siedzą w karczmie i śpią. Straż stoi na posterunkach i patroluje parami, nocą z pochodniami.

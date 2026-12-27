@@ -11,6 +11,7 @@
 
 **⚒️ Kowalstwo** – broń, narzędzia, podkowy i okucia przy kowadle; w Elementach jelce, głowice, stal z żelaza.
 **🛡️ Płatnerstwo** – zbroje, hełmy, nałokcice; blacha, sprzączki, guziki. Dom z kuźnią kupi tylko kowal albo płatnerz.
+**💍 Złotnictwo** – przy stole złotniczym pierścienie, naszyjniki i ozdoby ze złota i srebra, z kamieniami (także rubiny od górnika); przetapiasz stare wyroby. Założona biżuteria pomaga w targach u kramarzy, z kamieniem bardziej, i się nie zużywa.
 **🏹 Łuczarstwo** – łuki i strzały z polan, skór i okuć; naprawa łuków i kusz.
 **🪚 Stolarstwo** – deski, meble ustawiane na działkach domów, warsztaty dla innych (kołowrotek, krosienko, brus, kowadło). Od 10. poziomu możesz zostać architektem miasta.
 **🧵 Krawiectwo** – przędziesz, tkasz, barwisz i szyjesz odzież oraz przeszywanice; ubranie przymierzysz przed uszyciem.

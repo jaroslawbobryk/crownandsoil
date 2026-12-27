@@ -101,8 +101,8 @@ tekst = json.dumps([z[2] for z in zapisy if z[2]], ensure_ascii=False)
 assert "<#kanal:" not in tekst and "<#0>" not in tekst, re.findall(r"<#(?:kanal:\w+|0)>", tekst)[:5]
 print("ok odnośniki do kanałów podstawione")
 onb = next(z for z in zapisy if z[1].endswith("/onboarding") and z[0] == "PUT")[2]
-assert len(onb["prompts"][0]["options"]) == 12 and len(onb["prompts"][1]["options"]) == 7 and len(onb["default_channel_ids"]) >= 7
-print("ok pytania powitalne 12 + 7")
+assert len(onb["prompts"][0]["options"]) == 12 and len(onb["prompts"][1]["options"]) == 8 and len(onb["default_channel_ids"]) >= 7
+print("ok pytania powitalne 12 + 8")
 # 3. drugie uruchomienie nie dubluje
 przed = len(kanaly), len(role), len(watki)
 st = uloz.Stan(); uloz.uloz(st); st = uloz.Stan(); uloz.teksty(st, uloz.zbierz_ids(st))

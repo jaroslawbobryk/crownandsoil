@@ -4,7 +4,7 @@ Roku Pańskiego **1403**. Królestwo Czeskie żyje niepokojem, a korona ledwie t
 
 **Crown & Soil** to polski serwer roleplay do *Kingdom Come: Deliverance II*. Nie ma tu bohatera, który ratuje królestwo. Są rolnicy, górnicy, kowale, kupcy, strażnicy i łotrzy – i Ty. Kim zostaniesz, zależy od Ciebie.
 
-**12 fachów i 7 rzemiosł** do 100. poziomu, dwa miasta (Miskovice i Suchodol), domy na własność, rody, urzędy, straż, konwoje i handel między graczami.
+**12 fachów i 8 rzemiosł**, 9 miast i wsi z własnymi pisarzami, domy na własność, rody, urzędy, straż, konwoje i handel między graczami.
 
 **Od czego zacząć**
 1. Przeczytaj <#kanal:regulamin> i <#kanal:zasady>.
@@ -14,7 +14,7 @@ Roku Pańskiego **1403**. Królestwo Czeskie żyje niepokojem, a korona ledwie t
 
 Potrzebujesz pomocy? Kliknij przycisk na <#kanal:pomoc> – ekipa dostanie powiadomienie.
 
-🌐 Strona: https://jaroslawbobryk.github.io/crownandsoil/
+🌐 Strona: https://crownandsoil.pl
 🎬 TikTok: https://www.tiktok.com/@crownsoilrp
 
 *Niech Ci ziemia rodzi, a korona nie ciąży.*

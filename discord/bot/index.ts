@@ -43,8 +43,8 @@ const KONFIG: Konfig = /*KONFIG*/ {
   },
   "licznik_gracze": "1581637252918804502",
   "licznik_adres": "1581637256278446080",
-  "adres": "dismissed-biography.tun.ply.gg:26823",
-  "status_url": "http://dismissed-biography.tun.ply.gg:26823/status"
+  "adres": "",
+  "status_url": ""
 } /*KONFIG*/;
 
 interface Konfig {

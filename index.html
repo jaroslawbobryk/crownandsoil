@@ -10,7 +10,7 @@
 <meta property="og:title" content="Crown & Soil – KCD2 Roleplay">
 <meta property="og:description" content="Serwer roleplay Kingdom Come: Deliverance II. Czechy, Anno Domini 1403.">
 <meta property="og:url" content="https://crownandsoil.pl/">
-<meta property="og:image" content="https://crownandsoil.pl/img/hero.jpg">
+<meta property="og:image" content="https://crownandsoil.pl/img/hero2.jpg">
 <style>body{margin:0}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
 <title>Crown & Soil</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -295,22 +295,14 @@ footer p{margin:0;max-width:560px}
 .tlum-rekord a{display:inline-block;margin-top:6px;font-family:var(--f-tytul);font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--zloto-jasne);border:1px solid #b38a45;border-radius:3px;padding:5px 10px}
 .tlum-rekord a:hover,.tlum-rekord a:focus-visible{background:rgba(214,173,92,.15);outline:none}
 
-/* ---------- Adres serwera (15.12): adres z „Kopiuj” i „Połącz” (kcdmp://connect). Właściciel: „może być publiczne”.
-   Zmiana tunelu = zamień adres w całym index.html (pasek #adres i krok „Połącz się z serwerem”); skrypt bierze go z tekstu. ---------- */
+/* ---------- Adres serwera: do otwarcia napis „podamy na Discordzie” (28.12) ---------- */
 .adres{background:#140906;border-bottom:1px solid #5a3a1a;padding-block:14px 16px}
 .adres .wew{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 18px}
 .adres-tyt{margin:0;font-family:var(--f-tytul);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#a98a55}
-.adres-kod{font-family:var(--f-tekst);font-weight:700;font-size:clamp(17px,2.2vw,22px);color:var(--zloto-jasne);user-select:all;overflow-wrap:anywhere;min-width:0;text-align:center}
+.adres-wkrotce{margin:0;font-family:var(--f-tekst);font-weight:700;font-size:clamp(17px,2.2vw,22px);line-height:1.25;color:var(--zloto-jasne);text-align:center}
 .adres-przyciski{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.adres-kopiuj,.adres-polacz{font-family:var(--f-tytul);font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:7px 14px;border-radius:3px;border:1px solid #b38a45;cursor:pointer;line-height:1.2;background:transparent;color:var(--zloto-jasne)}
-.adres-polacz{background:linear-gradient(180deg,#9c2020,#6a1010);border-color:#c99b4e}
-.adres-kopiuj:hover,.adres-kopiuj:focus-visible{background:rgba(214,173,92,.15);outline:none}
+.adres-polacz{font-family:var(--f-tytul);font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:7px 14px;border-radius:3px;border:1px solid #c99b4e;line-height:1.2;background:linear-gradient(180deg,#9c2020,#6a1010);color:var(--zloto-jasne)}
 .adres-polacz:hover,.adres-polacz:focus-visible{filter:brightness(1.18);outline:none}
-.adres-uwaga{flex-basis:100%;margin:0;text-align:center;font-size:15.5px;font-style:italic;color:#a98a55}
-.glejt .krok-adres{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:6px 0}
-.glejt .krok-adres code{font-family:var(--f-tekst);font-weight:700;font-size:18px;color:var(--krew);overflow-wrap:anywhere;user-select:all;min-width:0}
-.glejt .krok-adres button,.glejt .krok-adres a{font-family:var(--f-tytul);font-weight:400;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:5px 10px;border-radius:3px;border:1px solid #8a6a40;background:rgba(255,248,225,.5);color:var(--atrament);cursor:pointer;line-height:1.2}
-.glejt .krok-adres a{background:linear-gradient(180deg,#9c2020,#6a1010);color:var(--zloto-jasne);border-color:#6a1010}
 
 /* ---------- Kalendarz królestwa (15.12): wydarzenia tygodnia, czas polski. Dane: kalendarz z gry (stan_serwera), zapasowo KALENDARZ na dole strony. ---------- */
 .kalendarz{padding-block:58px 64px;background:
@@ -500,9 +492,10 @@ footer p{margin:0;max-width:560px}
 .now-karta{position:relative;border:3px solid #b58b43;outline:2px solid #4a2a0f;border-radius:10px;padding:30px clamp(18px,3vw,40px) 34px}
 .now-karta::before{content:"";position:absolute;inset:8px;border:1px solid rgba(110,70,30,.35);border-radius:6px;pointer-events:none}
 .now-karta>h3{text-align:center;font-family:var(--f-tytul);font-size:clamp(22px,2.6vw,28px);margin:0 0 20px;color:var(--atrament)}
+.now-uwaga{text-align:center;font-style:italic;font-size:17.5px;line-height:1.4;color:var(--atrament-jasny);margin:-10px auto 20px;max-width:640px}
 .now-siatka{columns:3;column-gap:34px}
 .now-dzial{break-inside:avoid;margin:0 0 22px}
-@media (min-width:1021px){.now-karta .now-dzial:nth-child(3){break-after:column}}   /* trzy kolumny: krótkie działy | fachy | miasto i Kuttenberg */
+@media (min-width:1021px){.now-karta .now-dzial:is(:nth-child(2),:nth-child(4)){break-after:column}}   /* trzy kolumny: kościół i szlachta | miasto i wozy | fachy i wygoda */
 .now-dzial h4{font-family:var(--f-tytul);font-size:17px;letter-spacing:.04em;color:var(--krew);margin:0 0 8px;padding-bottom:5px;border-bottom:1px solid rgba(122,23,23,.35)}
 .now-dzial ul{margin:0;padding:0;list-style:none}
 .now-dzial li{position:relative;padding-left:18px;margin-bottom:7px;font-size:17.5px;line-height:1.42;color:#3d2817}
@@ -648,12 +641,12 @@ footer p{margin:0;max-width:560px}
   <section class="hero" id="start">
     <div class="hero-obraz">
       <h1>Crown &amp; Soil – Twoje życie. Twoja historia. Twoje przeznaczenie.</h1>
-      <img src="img/hero.jpg" alt="Rycerz w czerwonym płaszczu z białym krzyżem patrzy na zamek i miasteczko z targiem. Na środku herb z koroną i napis Crown & Soil." fetchpriority="high">
-      <a class="hotspot hs-graj" href="#jak-dolaczyc" aria-label="Dołącz do gry"></a>
+      <img src="img/hero2.jpg" alt="Rycerz w czerwonym płaszczu z białym krzyżem patrzy na zamek i miasteczko z targiem. Na środku herb z koroną i napis Crown & Soil." fetchpriority="high">
+      <a class="hotspot hs-graj" href="#co-nowego" aria-label="Co nowego"></a>
       <a class="hotspot hs-discord js-discord" href="#jak-dolaczyc" aria-label="Discord" rel="noopener"></a>
     </div>
     <div class="hero-mobile">
-      <a class="btn btn-krew" href="#jak-dolaczyc"><svg viewBox="0 0 32 24" aria-hidden="true"><path fill="#f0c564" d="M2 6l7 6 7-10 7 10 7-6-3 15H5z"/><rect x="5" y="20" width="22" height="3" fill="#c99b3c"/></svg>Dołącz do gry</a>
+      <a class="btn btn-krew" href="#co-nowego"><svg viewBox="0 0 32 24" aria-hidden="true"><path fill="#f0c564" d="M2 6l7 6 7-10 7 10 7-6-3 15H5z"/><rect x="5" y="20" width="22" height="3" fill="#c99b3c"/></svg>Co nowego</a>
       <a class="btn btn-pergamin js-discord" href="#jak-dolaczyc" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#2e1d12" d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18.2 18.2 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.7.1 18.2a19.8 19.8 0 0 0 6 3l1.3-2.1-2-1 .5-.4a14 14 0 0 0 12.1 0l.5.4-2 1 1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.2-.9-9.8-3.5-13.8zM8 15.4c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg>Discord</a>
     </div>
     <div class="zlota-linia"></div>
@@ -668,17 +661,17 @@ footer p{margin:0;max-width:560px}
         <div class="tor"><i id="tlum-pas" style="width:0"></i></div>
         <div class="skala"><span>0</span><span id="tlum-maks">32 miejsca</span></div>
       </div>
-      <div class="tlum-rekord"><b>Rekord: <span id="tlum-rekord" style="display:inline">–</span></b><span id="tlum-kiedy"></span><a class="js-discord" href="#jak-dolaczyc" rel="noopener">Przyprowadź drużynę</a></div>
+      <div class="tlum-rekord"><b>Rekord: <span id="tlum-rekord" style="display:inline">–</span></b><span id="tlum-kiedy"></span><a class="js-discord" href="#jak-dolaczyc" rel="noopener">Nasz Discord</a></div>
     </div>
   </section>
 
-  <!-- Adres serwera (15.12, właściciel: „może być publiczne”): Kopiuj + Połącz (kcdmp://connect – link nakładki KCD:MP). -->
+  <!-- Adres serwera (28.12): do otwarcia sam napis „podamy na Discordzie”. Dawny pasek z adresem, „Kopiuj” i „Połącz w KCD:MP” (kcdmp://connect/…)
+       jest w historii gita sprzed 28.12.2026. Przy otwarciu wraca też licznik graczy: PRZED_OTWARCIEM na dole strony. -->
   <section class="adres" id="adres" aria-label="Adres serwera">
     <div class="wew">
-      <p class="adres-tyt">Adres serwera</p>
-      <code class="adres-kod js-adres">dismissed-biography.tun.ply.gg:26823</code>
-      <div class="adres-przyciski"><button type="button" class="adres-kopiuj js-kopiuj-adres">Kopiuj</button><a class="adres-polacz js-polacz" href="kcdmp://connect/dismissed-biography.tun.ply.gg:26823">Połącz w KCD:MP</a></div>
-      <p class="adres-uwaga">Na liście serwerów KCD:MP szukaj „Crown &amp; Soil”. Serwer ma hasło – podajemy je na Discordzie.</p>
+      <p class="adres-tyt">Adres i data otwarcia</p>
+      <p class="adres-wkrotce">Podamy je na Discordzie.</p>
+      <div class="adres-przyciski"><a class="adres-polacz js-discord" href="#jak-dolaczyc" rel="noopener">Wejdź na Discord</a></div>
     </div>
   </section>
 
@@ -720,8 +713,54 @@ footer p{margin:0;max-width:560px}
       <div class="naglowek"><h2>Co nowego</h2></div>
       <p class="podtytul">Najważniejsze zmiany na serwerze, prosto z devlogu.</p>
       <div class="now-karta pergamin">
-        <h3>27 grudnia</h3>
+        <h3>28 grudnia</h3>
+        <p class="now-uwaga">Część tych nowości jeszcze sprawdzamy w grze, więc szczegóły mogą się zmienić.</p>
         <div class="now-siatka">
+          <div class="now-dzial"><h4>Kościół i duchowni</h4><ul>
+            <li>Mszę może odprawić gracz. Duchowny wybiera patrona, a wierni przyjmują opłatek i przez jakiś czas szybciej uczą się fachu.</li>
+            <li>Ślub w kościele: dwoje świadków, pierścienie od złotnika i kapela przed kościołem.</li>
+            <li>Pogrzeb zwykły albo uroczysty, z trumną. Zostaje grób z krzyżem i imieniem.</li>
+            <li>Duchowny święci kropidłem dom, pole i stado.</li>
+            <li>O mszę, ślub, pogrzeb albo poświęcenie prosisz u woźnego lub przy ołtarzu.</li>
+            <li>Nowicjusz, brat albo siostra, diakon, ksiądz: duchowny awansuje za służbę.</li>
+          </ul></div>
+          <div class="now-dzial"><h4>Szlachta i rycerze</h4><ul>
+            <li>Szlachcic i rycerz noszą broń w mieście i mają własny herb.</li>
+            <li>Rycerz bierze giermka i zwołuje ludzi do obrony.</li>
+            <li>Pasowanie na rycerza to obrzęd w kościele: przysięga, miecz i dwóch świadków. Pasuje baron, nowa godność.</li>
+          </ul></div>
+          <div class="now-dzial"><h4>Miasto</h4><ul>
+            <li>Tablica ogłoszeń na placu: karteczki z wydarzeniami, zleceniami, domami na sprzedaż i sprawami miasta.</li>
+            <li>Pan albo wójt zwołuje zebranie mieszkańców, a herold wszystkich zaprasza.</li>
+            <li>Mieszkańcy wspólnie budują drewniany kościół, w czterech etapach.</li>
+            <li>Pana miasta, rządcę, wójta, sędziego i proboszcza będą wybierać mieszkańcy.</li>
+            <li>Miasto zamawia wyroby u rzemieślników i płaci ze skarbca.</li>
+            <li>Skarbiec i podatki są teraz w księdze lichwiarza. Skarbiec widzi tylko pan miasta.</li>
+            <li>Pan, rządca i wójt nadają zasługi dla miasta. Strażnik dostaje za wartę 200 groszy.</li>
+            <li>Dzwon alarmowy na placu.</li>
+          </ul></div>
+          <div class="now-dzial"><h4>Wozy i konie</h4><ul>
+            <li>Im więcej wieziesz, tym wolniej jedzie wóz i tym szybciej męczą się konie.</li>
+            <li>Mały wóz cofa prosto i zawraca w miejscu.</li>
+            <li>Juki swojego konia otwierasz przytrzymanym&nbsp;F.</li>
+            <li>Latarnię powiesisz przy pasie albo przy siodle.</li>
+          </ul></div>
+          <div class="now-dzial"><h4>Fachy i rzemiosła</h4><ul>
+            <li>Krawiec szyje w minigrze: igła, nitka i haft na krosienku.</li>
+            <li>Płaszcze z kapturem u krawca: 6 rodzajów w 28 barwach. Kaptur naciągasz klawiszem&nbsp;H.</li>
+            <li>Hodowca robi ser z mleka, a myśliwy zastawia klatki na ptaki.</li>
+            <li>W karczmie jadło i kufle trafiają do stołu, a cały stół może zacząć biesiadę. Karczmarz sam przyjmuje zamówienia gości.</li>
+            <li>Siła, zręczność i witalność rosną dalej dopiero z poziomem fachu.</li>
+          </ul></div>
+          <div class="now-dzial"><h4>Wygoda i zabawa</h4><ul>
+            <li>W szachy grasz oczami postaci: figury przesuwasz myszą po planszy na stole.</li>
+            <li>Wielkość i miejsce okien ustawiasz sam: F2, potem „Inne”.</li>
+            <li>Kto wypije za dużo, chodzi chwiejnie, przewraca się, a potem ma kaca.</li>
+          </ul></div>
+        </div>
+      </div>
+      <div class="now-starsze faq">
+        <details><summary>27 grudnia: kreator postaci, nowe minigry fachów, pojedynki, Kuttenberg</summary><div class="now-siatka">
           <div class="now-dzial"><h4>Nowi gracze</h4><ul>
             <li>Kreator postaci w stylu księgi, a postać wybierasz nad jeziorem. Kto ma dwie, zawsze wybiera, którą gra.</li>
             <li>Na początek trzy miasta: Miskovice, Suchodol i Przytoki. Meldujesz się u pisarza.</li>
@@ -762,9 +801,7 @@ footer p{margin:0;max-width:560px}
             <li>Osada górnicza pod miastem, a w mennicy skup sztabek.</li>
             <li>Karczmy do kupienia, z prawdziwymi izbami, oraz praca w karczmie i w piekarni.</li>
           </ul></div>
-        </div>
-      </div>
-      <div class="now-starsze faq">
+        </div></details>
         <details><summary>21 grudnia: kucie jak w oryginale, bandaże, szybki pasek</summary><div class="now-siatka">
           <div class="now-dzial"><h4>Rzemiosło i fachy</h4><ul>
             <li>Kowal i płatnerz kują w oryginalnej minigrze kucia z gry.</li>
@@ -877,6 +914,7 @@ footer p{margin:0;max-width:560px}
               <div><dt><kbd>B</kbd></dt><dd>na działce domu: Księga posesji</dd></div>
               <div><dt><kbd>1</kbd> – <kbd>4</kbd></dt><dd>broń z paska na dole ekranu</dd></div>
               <div><dt><kbd>5</kbd> – <kbd>8</kbd></dt><dd>przytrzymaj: mikstura albo jedzenie z paska</dd></div>
+              <div><dt><kbd>H</kbd></dt><dd>naciągnij albo zsuń kaptur</dd></div>
               <div><dt><kbd>I</kbd></dt><dd>ekwipunek</dd></div>
               <div><dt><kbd>P</kbd></dt><dd>rozwój postaci, atuty i reputacja</dd></div>
               <div><dt><kbd>M</kbd></dt><dd>mapa</dd></div>
@@ -907,7 +945,7 @@ footer p{margin:0;max-width:560px}
             </div>
             <h4>Łowy i zbieractwo</h4>
             <div class="wpisy">
-              <div class="wpis"><h5>Myśliwy</h5><p>Polujesz z łuku na jelenie, sarny, dziki i zające, a nocą także na wilki. Zwierzę oprawiasz kordelasem, a skóry wyprawiasz na ramie garbarskiej. Czasem w lesie pojawia się biały jeleń.</p></div>
+              <div class="wpis"><h5>Myśliwy</h5><p>Polujesz z łuku na jelenie, sarny, dziki i zające, a nocą także na wilki. Zwierzę oprawiasz kordelasem, a skóry wyprawiasz na ramie garbarskiej. Na kuropatwy, kaczki i gęsi zastawiasz klatkę. Czasem w lesie pojawia się biały jeleń.</p></div>
               <div class="wpis"><h5>Zielarz</h5><p>Zbierasz zioła i grzyby do kosza na plecach. Co kilkanaście roślin trafia się minigra z sierpem: celne cięcia dają dodatkowe sztuki, a czasem rzadkie znalezisko. Zioła suszysz w suszarni i sprzedajesz innym graczom. Z dala od miast rosną zakazane ziela, na które straż patrzy krzywo. Bandażem opatrzysz rannego.</p></div>
               <div class="wpis"><h5>Rybak</h5><p>Łowisz na wędkę i holujesz rybę w minigrze, w której pilnujesz napięcia żyłki. Ryby psują się po pół godzinie, więc je wędzisz albo szybko sprzedajesz. Od 20. poziomu stawiasz więcierz na raki, od 40. sieć. Czasem wyłowisz butelkę z listem, perłę, a raz na cały serwer Złotą rybę.</p></div>
             </div>
@@ -915,7 +953,7 @@ footer p{margin:0;max-width:560px}
             <div class="wpisy">
               <div class="wpis"><h5>Rolnik</h5><p>Na zagonach orzesz motyką, siejesz, podlewasz i zbierasz sierpem: zboża, len, chmiel, warzywa i koniczynę, którą suszysz na siano.</p></div>
               <div class="wpis"><h5>Młynarz</h5><p>Snopy wsypujesz do młyna, a mąka trafia do worków i kadzi. Na żarnach mielesz paszę dla zwierząt: z owsa dla koni, z jęczmienia dla drobiu, z żyta dla świń. Prasa olejarska tłoczy olej, kiedy ty zajmujesz się czymś innym.</p></div>
-              <div class="wpis"><h5>Hodowca</h5><p>Prowadzisz kurniki, zagrody krów i świń oraz ule. Karmisz zwierzęta paszą i sianem, kupujesz kury, zbierasz jajka i pióra, doisz krowy i strzyżesz owce na wełnę. Zwierzęta z zagrody ubijasz na mięso i ćwiartujesz je na stole rzeźnika. Jako pszczelarz podkurzasz ule i zbierasz miód oraz wosk pszczeli.</p></div>
+              <div class="wpis"><h5>Hodowca</h5><p>Prowadzisz kurniki, zagrody krów i świń oraz ule. Karmisz zwierzęta paszą i sianem, kupujesz kury, zbierasz jajka i pióra, doisz krowy, robisz ser i strzyżesz owce na wełnę. Zwierzęta z zagrody ubijasz na mięso i ćwiartujesz je na stole rzeźnika. Jako pszczelarz podkurzasz ule i zbierasz miód oraz wosk pszczeli.</p></div>
             </div>
             <h4>Droga i handel</h4>
             <div class="wpisy">
@@ -946,7 +984,7 @@ footer p{margin:0;max-width:560px}
               <div class="wpis" data-stan="test"><h5>Złotnictwo</h5><p>Przy stole złotniczym robisz ze złota i srebra pierścienie, naszyjniki i ozdoby, oprawiasz w nie kamienie, także rubiny od górnika, i przetapiasz stare wyroby. Założona biżuteria pomaga w targach u kramarzy, a z kamieniem bardziej. Biżuteria się nie zużywa.</p></div>
               <div class="wpis" data-stan="test"><h5>Łuczarstwo</h5><p>Przy stole łuczarskim pracujesz myszką: strugasz drewno, gniesz je i zakładasz cięciwę. Powstają łuki, kusze, strzały i broń palna. Tak samo, tylko krócej, wygląda naprawa.</p></div>
               <div class="wpis"><h5>Stolarstwo</h5><p>Z polan robisz deski, z desek meble i ustawiasz je na działkach domów, także cudzych, za pozwoleniem. Stawiasz innym warsztaty: kołowrotek, krosienko, brus i kowadło. Od 10. poziomu możesz zostać architektem miasta.</p></div>
-              <div class="wpis"><h5>Krawiectwo</h5><p>Przy kołowrotku przędziesz len, wełnę i pokrzywę, przy krosienku tkasz płótno, sukno i filc, barwisz je i szyjesz odzież, buty oraz przeszywanice. Dla każdego fachu są stroje do pracy, męskie i kobiece. Wyższe przepisy wymagają skór od myśliwego i guzików od płatnerza.</p></div>
+              <div class="wpis"><h5>Krawiectwo</h5><p>Przy kołowrotku przędziesz len, wełnę i pokrzywę, przy krosienku tkasz płótno, sukno i filc, barwisz je i w minigrze szyjesz odzież, buty, przeszywanice i płaszcze z kapturem. Dla każdego fachu są stroje do pracy, męskie i kobiece. Wyższe przepisy wymagają skór od myśliwego i guzików od płatnerza.</p></div>
               <div class="wpis" data-stan="test"><h5>Piwowarstwo</h5><p>W kadzi robisz słód, w kotle warzysz piwo z chmielem i odstawiasz je do beczki, gdzie dojrzewa od 2 do 20 godzin. Z winogron powstaje wino, z miodu miód pitny, z jabłek i gruszek cydr, a w alembiku śliwowica i inne mocne trunki. Gotowa beczka ma 30 litrów i jedzie wozem do karczmy.</p></div>
               <div class="wpis"><h5>Alchemia</h5><p>Ponad sto receptur z gry w czterech stopniach mocy, od słabego wywaru po wywar Henryka, i osiem wywarów ekstra od 60. poziomu. Majstersztykiem jest Woda życia Henryka.</p></div>
             </div>
@@ -976,7 +1014,7 @@ footer p{margin:0;max-width:560px}
               <div class="wpis"><h5>Handel z graczem</h5><p>Patrzysz na drugą osobę i wybierasz „Handluj” w rozmowie. Wymiana rusza dopiero wtedy, gdy obie strony się zgodzą.</p></div>
               <div class="wpis"><h5>Magazyny i składy</h5><p>Magazyn miejski skupuje drewno, ryby, rudę, węgiel i skóry. Składy przy lesie, stawie i kopalni płacą od ręki. Zarządca składu przechowa twoje rzeczy w każdym mieście.</p></div>
               <div class="wpis"><h5>Konwoje i pakunki</h5><p>U mistrza konwojów składasz pakunek z towarów i sprzedajesz go w innym mieście. Cena rośnie z potrzebą miasta i długością drogi, a świeży towar jest wart więcej. Mistrzowie dają też zlecenia przewozu.</p></div>
-              <div class="wpis"><h5>Tablica zleceń</h5><p>Każde miasto ma własną tablicę u pisarza: ogłoszenia, zlecenia z nagrodą i zamówienia rzemieślnicze. Pisarz trzyma pieniądze, dopóki towar nie trafi do zamawiającego.</p></div>
+              <div class="wpis" data-stan="test"><h5>Tablica ogłoszeń</h5><p>Stoi na placu, a na deskach wiszą karteczki: wydarzenia, zlecenia z nagrodą, domy na sprzedaż, sprawy miasta i ogłoszenia mieszkańców. W mieście bez tablicy zlecenia i domy ma pisarz. Zamówienia rzemieślnicze składają gracze i samo miasto, a pieniądze czekają u pisarza, dopóki towar nie trafi do zamawiającego.</p></div>
               <div class="wpis"><h5>Praca u pisarza</h5><p>Codzienne zamówienia ratusza i zapieczętowane listy do innych miast to stały zarobek dla każdego.</p></div>
               <div class="wpis"><h5>Uznanie miasta</h5><p>Za każdą godzinę spędzoną w swoim mieście rada miejska wypłaca drobne uznanie, a twój stopień w mieście rośnie.</p></div>
             </div>
@@ -986,7 +1024,7 @@ footer p{margin:0;max-width:560px}
             <header><p class="nr">Rozdział VI</p><h3>Dom, konie i wozy</h3><p class="lead">Własny dach nad głową, koń w stajni i wóz na podwórzu. To się w królestwie liczy.</p></header>
             <h4>Dom</h4>
             <div class="wpisy">
-              <div class="wpis"><h5>Dom na własność</h5><p>Domy są w trzech wielkościach, za 10 000, 15 000 albo 20 000 groszy, z dopłatą za to, co stoi na działce. Przed zakupem widzisz wszystko: ogródek, kurnik, studnię, warsztaty, skrzynie, meble i łóżka. Do kupna potrzebny jest odpowiedni stopień w mieście.</p></div>
+              <div class="wpis"><h5>Dom na własność</h5><p>Domy są w trzech wielkościach, za 10 000, 15 000 albo 20 000 groszy, z dopłatą za to, co stoi na działce. Kupujesz z tablicy ogłoszeń albo u pisarza i przed zakupem widzisz wszystko: ogródek, kurnik, studnię, warsztaty, skrzynie, meble i łóżka. Do kupna potrzebny jest odpowiedni stopień w mieście.</p></div>
               <div class="wpis"><h5>Księga posesji</h5><p>Na działce otwierasz ją klawiszem B albo z menu postaci. Są w niej drzwi i klucze, domownicy, odrodzenie w domu, sypialnia, meble, kuchnia, skrzynie, komora, drewno i opłaty. Księgę nosisz też w sakwie.</p></div>
               <div class="wpis"><h5>Klucze i domownicy</h5><p>Dorabiasz klucze i dajesz je zaufanym ludziom. Możesz dopisać domownika, wynająć komuś komnatę albo oddać dom swojemu rodowi. Drzwi same się zamykają, gdy nikogo nie ma w pobliżu.</p></div>
               <div class="wpis"><h5>Ogródek i warsztaty</h5><p>W ogródku przy domu siejesz warzywa i zioła. Stolarz ustawi ci meble i warsztaty, z których korzystają tylko domownicy i osoby, którym na to pozwolisz.</p></div>
@@ -995,8 +1033,8 @@ footer p{margin:0;max-width:560px}
             </div>
             <h4>Konie i wozy</h4>
             <div class="wpisy">
-              <div class="wpis"><h5>Konie</h5><p>Konia wynajmiesz u woźnicy na godziny albo kupisz na własność, od skromnego po książęcego. Sam wybierasz maść i grzywę, porównujesz konie przy stajni i przywołujesz swojego z menu postaci. Słabszy koń jest wolniejszy, a w mieście każdy idzie stępem.</p></div>
-              <div class="wpis"><h5>Wozy i taczka</h5><p>U mistrza konwojów kupisz wózek dwukołowy, wóz chłopski albo duży wóz, a każdy uniesie inny ciężar. Porzucony wóz wraca do mistrza, a ładunek zostaje. Do pracy wypożyczysz wóz u magazyniera, a taczka zabierze dwa kosze.</p></div>
+              <div class="wpis"><h5>Konie</h5><p>Konia wynajmiesz u woźnicy na godziny albo kupisz na własność, od skromnego po książęcego. Sam wybierasz maść i grzywę, porównujesz konie przy stajni i przywołujesz swojego z menu postaci. Juki otwierasz, gdy przytrzymasz przy nim F. Słabszy koń jest wolniejszy, a w mieście każdy idzie stępem.</p></div>
+              <div class="wpis"><h5>Wozy i taczka</h5><p>U mistrza konwojów kupisz wózek dwukołowy, wóz chłopski albo duży wóz, a każdy uniesie inny ciężar. Im więcej wieziesz, tym wolniej jedziesz. Porzucony wóz wraca do mistrza, a ładunek zostaje. Do pracy wypożyczysz wóz u magazyniera, a taczka zabierze dwa kosze.</p></div>
             </div>
           </article>
 
@@ -1021,26 +1059,28 @@ footer p{margin:0;max-width:560px}
             <div class="urz">
               <div class="urz-karta urz-pan"><span class="urz-ikona"><svg viewBox="0 0 32 32" fill="none" stroke="#f4dfa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 23h22l2-13-7 5-6-9-6 9-7-5z"/><path d="M5 27h22"/></svg></span><div><b>Pan miasta</b><p>Głowa miasta. Ma wszystkie prawa urzędu i wyznacza urzędników.</p></div></div>
               <div class="urz-wyznacza">wyznacza</div>
-              <ul class="urz-lista"><li class="urz-karta"><span class="urz-ikona"><svg viewBox="0 0 32 32" fill="none" stroke="#f4dfa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="16" r="5"/><path d="M15 16h13M24 16v5M28 16v4"/></svg></span><div><b>Rządca</b><p>Wypłaty ze skarbca, prośby do urzędu i listy zbrojne (pozwolenie na broń).</p></div></li><li class="urz-karta"><span class="urz-ikona"><svg viewBox="0 0 32 32" fill="none" stroke="#f4dfa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h13a3 3 0 0 1 3 3v15"/><path d="M9 5a3 3 0 0 0-3 3v2h4"/><path d="M10 7v18a3 3 0 0 0 3 3h11"/><path d="M14 12h7M14 16h7M14 20h4"/><circle cx="23" cy="24" r="3"/></svg></span><div><b>Wójt</b><p>Wypłaty ze skarbca, prośby, cennik wykroczeń, listy gończe i zbrojne. Mianuje strażników.<span class="urz-wojt-uwaga">Od stycznia 2027 z wyborów, do tego czasu z wyboru pana.</span></p></div></li><li class="urz-karta"><span class="urz-ikona"><svg viewBox="0 0 32 32" fill="none" stroke="#f4dfa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 5v21M10 27h12M6 9h20"/><path d="M6 9l-4 8h8zM26 9l-4 8h8z"/><path d="M2 17a4 2 0 0 0 8 0M22 17a4 2 0 0 0 8 0"/></svg></span><div><b>Sędzia</b><p>Prośby, cennik wykroczeń, listy gończe i zawieszenie obywatelstwa.</p></div></li><li class="urz-karta"><span class="urz-ikona"><svg viewBox="0 0 32 32" fill="none" stroke="#f4dfa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21c0-8 4.5-14 10-14s10 6 10 14v4H6z"/><path d="M16 7v18M6 19h20"/><path d="M16 3v4"/></svg></span><div><b>Kapitan straży</b><p>Listy gończe i zbrojne. Mianuje strażników.</p></div></li><li class="urz-karta"><span class="urz-ikona"><svg viewBox="0 0 32 32" fill="none" stroke="#f4dfa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3v4"/><circle cx="16" cy="9.5" r="2.5"/><path d="M14.8 12L8 28M17.2 12L24 28"/><path d="M10.5 22h11"/></svg></span><div><b>Architekt</b><p>Budowy w mieście i prośby o nie.</p></div></li><li class="urz-karta"><span class="urz-ikona"><svg viewBox="0 0 32 32" fill="none" stroke="#f4dfa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 2l3 7h-6z"/><path d="M16 9v21"/><path d="M11 13c2 1 8 1 10 0"/><path d="M19 11c3 1 5 3 5 6-2-1-4-1-5-1"/></svg></span><div><b>Strażnicy</b><p>Pilnują porządku i nakładają grzywny. Mianuje ich kapitan, wójt albo pan.</p></div></li></ul>
+              <ul class="urz-lista"><li class="urz-karta"><span class="urz-ikona"><svg viewBox="0 0 32 32" fill="none" stroke="#f4dfa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="16" r="5"/><path d="M15 16h13M24 16v5M28 16v4"/></svg></span><div><b>Rządca</b><p>Prośby do urzędu, najem straży, zasługi dla mieszkańców i listy zbrojne (pozwolenie na broń).</p></div></li><li class="urz-karta"><span class="urz-ikona"><svg viewBox="0 0 32 32" fill="none" stroke="#f4dfa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h13a3 3 0 0 1 3 3v15"/><path d="M9 5a3 3 0 0 0-3 3v2h4"/><path d="M10 7v18a3 3 0 0 0 3 3h11"/><path d="M14 12h7M14 16h7M14 20h4"/><circle cx="23" cy="24" r="3"/></svg></span><div><b>Wójt</b><p>Podatki, zebrania, prośby, cennik wykroczeń, listy gończe i zbrojne. Mianuje strażników.<span class="urz-wojt-uwaga">Od stycznia 2027 z wyborów, do tego czasu z wyboru pana.</span></p></div></li><li class="urz-karta"><span class="urz-ikona"><svg viewBox="0 0 32 32" fill="none" stroke="#f4dfa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 5v21M10 27h12M6 9h20"/><path d="M6 9l-4 8h8zM26 9l-4 8h8z"/><path d="M2 17a4 2 0 0 0 8 0M22 17a4 2 0 0 0 8 0"/></svg></span><div><b>Sędzia</b><p>Prośby, cennik wykroczeń, listy gończe i zawieszenie obywatelstwa.</p></div></li><li class="urz-karta"><span class="urz-ikona"><svg viewBox="0 0 32 32" fill="none" stroke="#f4dfa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21c0-8 4.5-14 10-14s10 6 10 14v4H6z"/><path d="M16 7v18M6 19h20"/><path d="M16 3v4"/></svg></span><div><b>Kapitan straży</b><p>Listy gończe i zbrojne. Mianuje strażników.</p></div></li><li class="urz-karta"><span class="urz-ikona"><svg viewBox="0 0 32 32" fill="none" stroke="#f4dfa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3v4"/><circle cx="16" cy="9.5" r="2.5"/><path d="M14.8 12L8 28M17.2 12L24 28"/><path d="M10.5 22h11"/></svg></span><div><b>Architekt</b><p>Budowy w mieście i prośby o nie.</p></div></li><li class="urz-karta"><span class="urz-ikona"><svg viewBox="0 0 32 32" fill="none" stroke="#f4dfa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 2l3 7h-6z"/><path d="M16 9v21"/><path d="M11 13c2 1 8 1 10 0"/><path d="M19 11c3 1 5 3 5 6-2-1-4-1-5-1"/></svg></span><div><b>Strażnicy</b><p>Pilnują porządku i nakładają grzywny. Mianuje ich kapitan, wójt albo pan.</p></div></li></ul>
               <p class="urz-dol">Grzywnę nakłada każdy urzędnik i strażnik. Prośby do urzędu składasz u pisarza.</p>
             </div>
             <h4>Miasto, rody i królestwo</h4>
             <div class="wpisy">
               <div class="wpis"><h5>Miasta</h5><p>Miskovice, Suchodol, Przytoki, Grunt, Ratboř, Buchlovice, Stará Kutná, Bylany i Vysoká mają osobnych pisarzy, tablice zleceń, skarbce i mapy łanów. Kolejne miasta i wsie dojdą wraz z rozwojem serwera.</p></div>
               <div class="wpis" data-stan="test"><h5>Prośby sędziego i zasługi</h5><p>Codziennie rano sędzia prosi cię o coś, co umie twój fach. Oddajesz to po kawałku u pisarza albo magazyniera, za zapłatę, a po całości dostajesz doświadczenie i zasługi dla miasta. Zasługi dają list pochwalny, miejsce w Księdze zasłużonych i zwolnienie z pogłównego.</p></div>
-              <div class="wpis" data-stan="wkrotce"><h5>Wybory wójta</h5><p>Co miesiąc u pisarza: do 3. dnia zgłaszają się kandydaci, od 4. do 6. głosują mieszczanie. Głos ma konto zameldowane w mieście od tygodnia, ze stopniem Obywatela i co najmniej 10 godzinami gry, a kto gra dłużej, ma mocniejszy głos. Pan nie odwoła wybranego wójta. Pierwsze wybory: 1–6 stycznia 2027.</p></div>
-              <div class="wpis" data-stan="test"><h5>Podatki miasta</h5><p>Każde miasto ma własne podatki: szos od domu, targowe od straganów, czopowe od karczmy, opłatę za meldunek i pogłówne. Wójt zmienia je u pisarza, ale tylko w widełkach ustalonych przez ekipę, raz na tydzień i o jeden krok. Ze skarbca w każdą niedzielę idzie żołd dla urzędników i strażników.</p></div>
-              <div class="wpis"><h5>Skarbiec miasta</h5><p>Wpływają do niego opłaty za meldunek i u pisarza, część prowizji z aukcji i grzywny. Pan, rządca i wójt widzą księgę wpływów.</p></div>
+              <div class="wpis" data-stan="wkrotce"><h5>Wybory</h5><p>Mieszkańcy wybierają u pisarza wójta, rządcę i sędziego co miesiąc, a pana miasta i proboszcza raz na kwartał. Do 3. dnia zgłaszają się kandydaci, od 4. do 6. trwa głosowanie. Głos ma konto zameldowane w mieście od tygodnia, ze stopniem Obywatela i co najmniej 10 godzinami gry, a kto gra dłużej, ma mocniejszy głos. Pan nie odwoła wybranego urzędnika. Pierwsze wybory: 1–6 stycznia 2027.</p></div>
+              <div class="wpis" data-stan="test"><h5>Podatki miasta</h5><p>Każde miasto ma własne podatki: szos od domu, targowe od straganów, czopowe od karczmy, opłatę za meldunek i pogłówne. Księga podatków leży u lichwiarza. Czyta ją każdy, a zmienia wójt, ale tylko w widełkach ustalonych przez ekipę, raz na tydzień i o jeden krok. Ze skarbca w każdą niedzielę idzie żołd dla urzędników i strażników.</p></div>
+              <div class="wpis"><h5>Skarbiec miasta</h5><p>Wpływają do niego opłaty za meldunek i u pisarza, część prowizji z aukcji i grzywny. Księgę prowadzi lichwiarz, a w mieście bez lichwiarza pisarz. Zagląda do niej tylko pan miasta.</p></div>
               <div class="wpis" data-stan="test"><h5>Rody</h5><p>Ród zakładasz za 1000 groszy. Ma do 12 rang z własnymi nazwami, żołdem i prawami, w tym z dziennym limitem pobrań ze skarbca. Do tego herb, księga skarbca, wiadomość dnia, dzwon zbiórki i czat. Do rodu prosisz o przyjęcie albo dostajesz zaproszenie. Nowe rody ogłaszamy na Discordzie.</p></div>
               <div class="wpis"><h5>Królestwo i włości</h5><p>Rody zajmują niczyje miasta i dostają dolę z ich skarbca. Wypowiadają wojny, zawierają pokój i sojusze, zgłaszają oblężenia, a wszystko trafia do kroniki królestwa.</p></div>
               <div class="wpis"><h5>Goniec i umowy</h5><p>List idzie tym dłużej, im dalej mieszka adresat. Pieczętujesz go zwykłą, kupiecką albo rodową pieczęcią. U gońca spiszesz umowę najmu, dzierżawy, pożyczki pod zastaw albo kupna, z podpisami obu stron.</p></div>
-              <div class="wpis" data-stan="test"><h5>Stany i godności</h5><p>Chłop, mieszczanin, szlachcic, rycerz, duchowny. Na szlachectwo i pas rycerski pracujesz sam: zasługami dla miasta, sławą i czystym imieniem. Potem potrzebujesz poręczenia, przechodzisz próbę i składasz przysięgę przy dwóch świadkach. Zaczynasz od komendy <b>/godnosc</b>.</p></div>
+              <div class="wpis" data-stan="test"><h5>Stany i godności</h5><p>Chłop, mieszczanin, szlachcic, rycerz, duchowny. Na szlachectwo i pas rycerski pracujesz sam: zasługami dla miasta, sławą i czystym imieniem. Potem potrzebujesz poręczenia, przechodzisz próbę i składasz przysięgę przy dwóch świadkach. Pasowanie to obrzęd w kościele. Szlachcic i rycerz noszą broń w mieście i mają własny herb, a rycerz bierze giermka i zwołuje ludzi do obrony. Zaczynasz od komendy <b>/godnosc</b>.</p></div>
+              <div class="wpis" data-stan="test"><h5>Zebrania i budowa kościoła</h5><p>Pan albo wójt zwołuje mieszkańców na zebranie, a herold przypomina o nim pół godziny wcześniej. Razem możecie zbudować drewniany kościół: od wyboru miejsca, przez zwożenie drewna i kamienia, po dach.</p></div>
               <div class="wpis"><h5>Reputacja</h5><p>Każde miasto pamięta, co robisz, w skali od −100 do 100. Dobra opinia obniża ceny u kramarzy, a kradzieże i bójki ją psują, tak jak w oryginale.</p></div>
             </div>
             <h4>Kuttenberg</h4>
             <div class="wpisy">
               <div class="wpis" data-stan="test"><h5>Mury i bramy</h5><p>Kraty, wrota i mosty zwodzone otwiera się i zamyka jak w prawdziwym mieście. Kratę podnosi kołowrót na wieży, a na rozkaz pana, rządcy, wójta albo kapitana straż zamyka wszystkie bramy.</p></div>
-              <div class="wpis" data-stan="test"><h5>Kościół i zakon</h5><p>W kościele św. Jakuba są msze o 7:00 i 18:00 czasu gry. Do zakonu przyjmuje opat albo ksieni: najpierw 3 dni nowicjatu i obowiązków w domu zakonników, potem śluby. Duchowni po ślubach stawiają rannych na nogi w kościele i w domu zakonników, a gdzie indziej modlitwą dają im więcej czasu.</p></div>
+              <div class="wpis" data-stan="test"><h5>Kościół i zakon</h5><p>W kościele św. Jakuba są msze o 7:00 i 18:00 czasu gry. Do zakonu przyjmuje opat albo ksieni: najpierw 3 dni nowicjatu i obowiązków w domu zakonników, potem śluby. Duchowny awansuje za służbę, od nowicjusza po księdza. Duchowni po ślubach stawiają rannych na nogi w kościele i w domu zakonników, a gdzie indziej modlitwą dają im więcej czasu.</p></div>
+              <div class="wpis" data-stan="test"><h5>Msze, śluby i pogrzeby</h5><p>Odprawiają je gracze. Prosisz u woźnego albo przy ołtarzu i składasz ofiarę. Po mszy z opłatkiem szybciej uczysz się fachu, na ślub potrzebujesz pierścieni i dwóch świadków, a po pogrzebie zostaje grób z krzyżem i imieniem. Duchowny święci też dom, pole i stado.</p></div>
               <div class="wpis" data-stan="test"><h5>Osada górnicza</h5><p>Pod miastem stoi osada z kuźnią, korytarzami i kołowrotami, które wyciągają kosze z szybu. Mennica skupuje sztabki.</p></div>
               <div class="wpis" data-stan="test"><h5>Karczmy, piekarnie i łaźnia</h5><p>Karczmę kupisz na własność, a w cudzej zarobisz, podając piwo i polewkę. W piekarni upieczesz chleb na sprzedaż. W łaźni czekają balie, łaziebne i bard.</p></div>
             </div>
@@ -1059,7 +1099,7 @@ footer p{margin:0;max-width:560px}
               <div class="wpis"><h5>Najazdy i dzikie zwierzęta</h5><p>Zbrojne oddziały napadają na miasta, a ostrzeżenie przychodzi 10, 5 i 1 minutę wcześniej. Po odparciu wszyscy wiedzą, kto walczył. Wilki wychodzą tylko nocą, a dzik zaatakuje, gdy podejdziesz za blisko.</p></div>
               <div class="wpis" data-stan="test"><h5>Błogosławieństwo</h5><p>Duchowny albo zakonnica raz na dobę błogosławi ludzi obok. Przez godzinę masz +2 do wymowy i +1 do witalności.</p></div>
               <div class="wpis" data-stan="test"><h5>Strzelnica i zawody</h5><p>Plac ćwiczeń z tarczami i kukłą. Strzelasz serie, a w zawodach staje do czterech łuczników i liczy się ranking.</p></div>
-              <div class="wpis"><h5>Karczma i zabawa</h5><p>W karczmie siadasz do kości z gry, rzucasz monetą i grasz w szachy na prawdziwej szachownicy, a wędrowni igrcy zagrają ci pieśń. Zatańczysz w parze, a z własną lutnią albo fletem zagrasz sam. Do nagrań jest tryb filmowy, który chowa cały interfejs.</p></div>
+              <div class="wpis"><h5>Karczma i zabawa</h5><p>W karczmie siadasz do kości z gry, rzucasz monetą i grasz w szachy na prawdziwej szachownicy, przesuwając figury myszą, a wędrowni igrcy zagrają ci pieśń. Zatańczysz w parze, a z własną lutnią albo fletem zagrasz sam. Do nagrań jest tryb filmowy, który chowa cały interfejs.</p></div>
             </div>
           </article>
 
@@ -1125,9 +1165,9 @@ footer p{margin:0;max-width:560px}
         </div>
         <ol>
           <li data-krok="gra"><div><h4>Kup grę</h4><p>Potrzebujesz Kingdom Come: Deliverance II na Steam.</p></div></li>
-          <li data-krok="discord"><div><h4>Dołącz do Discorda</h4><p>Tam są ogłoszenia, regulamin, adres serwera i pomoc dla nowych. <a class="js-discord" href="#jak-dolaczyc" rel="noopener">Wejdź na Discord</a></p></div></li>
+          <li data-krok="discord"><div><h4>Dołącz do Discorda</h4><p>Tam są ogłoszenia, regulamin i pomoc dla nowych. Tam też podamy adres serwera i datę otwarcia. <a class="js-discord" href="#jak-dolaczyc" rel="noopener">Wejdź na Discord</a></p></div></li>
           <li data-krok="kcdmp"><div><h4>Zainstaluj KCD:MP</h4><p>To nakładka do gry wieloosobowej. Instrukcję krok po kroku znajdziesz na Discordzie.</p></div></li>
-          <li data-krok="polacz"><div><h4>Połącz się z serwerem</h4><p>Kliknij „Połącz” albo wpisz adres w KCD:MP:</p><p class="krok-adres"><code class="js-adres">dismissed-biography.tun.ply.gg:26823</code><button type="button" class="js-kopiuj-adres">Kopiuj</button><a class="js-polacz" href="kcdmp://connect/dismissed-biography.tun.ply.gg:26823">Połącz</a></p><p>Hasło serwera podajemy na Discordzie. Mod serwera „Crown and Soil” pobierze się przy łączeniu.</p></div></li>
+          <li data-krok="polacz"><div><h4>Połącz się z serwerem</h4><p>Adres i datę otwarcia podamy na Discordzie. Mod serwera „Crown and Soil” pobierze się przy łączeniu.</p></div></li>
           <li data-krok="postac"><div><h4>Stwórz postać</h4><p>Poznasz zasady serwera, wybierzesz wygląd oraz imię i nazwisko z epoki. Wygląd zapisuje się na stałe.</p></div></li>
           <li data-krok="fach"><div><h4>Zamelduj się i wybierz fach</h4><p>Przewodnik w rogu ekranu zaprowadzi cię do pisarza miejskiego. Pierwszy wpis fachu jest za darmo. <a href="#poradnik">Poradnik na pierwszą godzinę</a></p></div></li>
         </ol>
@@ -1167,7 +1207,7 @@ footer p{margin:0;max-width:560px}
           <div class="tresc-rady"><ul>
             <li>Urobek sprzedasz od ręki w <b>składzie przy lesie, stawie albo kopalni</b>. W mieście magazyn płaci według potrzeb miasta.</li>
             <li>U pisarza czekają <b>codzienne zamówienia ratusza</b>, prośba sędziego dla twojego fachu i zapieczętowane listy do innych miast.</li>
-            <li>Na <b>tablicy zleceń</b> gracze wystawiają prace z nagrodą. Pisarz trzyma pieniądze, dopóki zlecenie nie zostanie wykonane.</li>
+            <li>Na <b>tablicy ogłoszeń</b> gracze wystawiają prace z nagrodą. Pisarz trzyma pieniądze, dopóki zlecenie nie zostanie wykonane.</li>
             <li>W <b>domu aukcyjnym</b> wystawiasz towar na 48 godzin, a ofertę widać we wszystkich miastach.</li>
             <li>Pieniądze trzymaj u <b>lichwiarza</b>. Tam też płacisz za dom, skład, wozy i konie.</li>
           </ul></div>
@@ -1220,7 +1260,7 @@ footer p{margin:0;max-width:560px}
       <div class="faq">
         <details><summary>Co muszę mieć, żeby zagrać?</summary><div class="odp"><p>Własną kopię Kingdom Come: Deliverance II na Steam i nakładkę KCD:MP do gry wieloosobowej. Mod serwera „Crown and Soil” pobierze się przy łączeniu.</p></div></details>
         <details><summary>Ile kosztuje gra na serwerze?</summary><div class="odp"><p>Serwer nie pobiera opłat. Płacisz tylko za samą grę na Steam.</p></div></details>
-        <details><summary>Gdzie znajdę adres serwera?</summary><div class="odp"><p>Na tej stronie, <a href="#adres">pod głównym obrazkiem</a>. Hasło, instrukcję instalacji KCD:MP i regulamin znajdziesz na naszym <a class="js-discord" href="#jak-dolaczyc" rel="noopener">Discordzie</a>.</p></div></details>
+        <details><summary>Gdzie znajdę adres serwera?</summary><div class="odp"><p>Adres i datę otwarcia podamy na naszym <a class="js-discord" href="#jak-dolaczyc" rel="noopener">Discordzie</a>. Instrukcja instalacji KCD:MP i regulamin już tam są.</p></div></details>
         <details><summary>Czy muszę znać zasady roleplayu?</summary><div class="odp"><p>Wystarczy zdrowy rozsądek: grasz swoją postacią z 1403 roku przez cały czas i nie używasz wiedzy, której postać nie może mieć. Skrót regulaminu jest w Księdze królestwa, a pełny – z zasadami odgrywania postaci – na stronie <a href="regulamin.html">Regulamin</a> i na <a class="js-discord" href="#jak-dolaczyc" rel="noopener">Discordzie</a>.</p></div></details>
         <details><summary>Czy potrzebuję mikrofonu?</summary><div class="odp"><p>Bardzo się przydaje. Rozmowy w grze toczą się głosem, w zasięgu 3, 10 albo 30 metrów, jak w prawdziwym tłumie.</p></div></details>
         <details><summary>Co się dzieje, gdy zginę?</summary><div class="odp"><p>Cios, który by zabił, powala cię ciężko rannego. Masz 10 minut, żeby ktoś zaniósł cię do cyrulika – na plecach, przez konia albo wozem. Powalenie i śmierć zużywają to, co masz na sobie.</p></div></details>
@@ -1233,12 +1273,12 @@ footer p{margin:0;max-width:560px}
     </div>
   </section>
 
-  <section class="cta" aria-label="Dołącz do gry">
+  <section class="cta" aria-label="Nasz Discord">
     <div class="cta-obraz">
-      <img src="img/cta.jpg" alt="Gotów na nową historię? Panorama średniowiecznego miasta o zmierzchu." loading="lazy">
-      <a class="hotspot hs-cta js-discord" href="#jak-dolaczyc" aria-label="Dołącz do gry" rel="noopener"></a>
+      <img src="img/cta2.jpg" alt="Gotów na nową historię? Panorama średniowiecznego miasta o zmierzchu." loading="lazy">
+      <a class="hotspot hs-cta js-discord" href="#jak-dolaczyc" aria-label="Nasz Discord" rel="noopener"></a>
     </div>
-    <div class="cta-mobile"><a class="btn btn-krew js-discord" href="#jak-dolaczyc">Dołącz do gry</a></div>
+    <div class="cta-mobile"><a class="btn btn-krew js-discord" href="#jak-dolaczyc">Nasz Discord</a></div>
   </section>
 </main>
 
@@ -1420,11 +1460,13 @@ okno.addEventListener("click", e => { const a = e.target.closest('a[href^="#"]')
 // ---------- Ilu nas w królestwie: liczby z serwera (Supabase, funkcja stan_serwera – bez logowania, bez imion) ----------
 (() => {
   const SB_URL = "https://jceqqiqjpoawuwbwuchm.supabase.co", SB_KEY = "sb_publishable_HgHDzdKU965ZlXn-w-v3tg_wwWScHLM";
+  const PRZED_OTWARCIEM = true;   // 28.12: licznik graczy schowany do otwarcia (przy otwarciu: false)
   const pasek = document.getElementById("tlum");
   const miejsca = (n) => n + (n === 1 ? " miejsce" : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? " miejsca" : " miejsc");
   function pokaz(d) {
     // 15.12: kalendarz z gry (Panel → Kalendarz) – dla skryptu kalendarza niżej, także gdy pasek graczy zostaje schowany
     if (d && d.kalendarz) { window.KAL_Z_SERWERA = d.kalendarz; document.dispatchEvent(new CustomEvent("kalendarz-z-serwera")); }
+    if (PRZED_OTWARCIEM) return;
     const rekord = Number(d && d.rekord) || 0;
     if (rekord < 1) return;                       // serwer jeszcze nie liczy – pasek zostaje schowany
     const maks = Math.max(Number(d.maks) || 32, rekord);
@@ -1447,14 +1489,6 @@ okno.addEventListener("click", e => { const a = e.target.closest('a[href^="#"]')
   fetch(SB_URL + "/rest/v1/rpc/stan_serwera", { method: "POST", headers: { apikey: SB_KEY, "Content-Type": "application/json" }, body: "{}" })
     .then(r => r.ok ? r.json() : null).then(pokaz).catch(() => {});
 })();
-
-// ---------- Adres serwera: Kopiuj (adres z tekstu obok) ----------
-document.querySelectorAll(".js-kopiuj-adres").forEach(b => b.addEventListener("click", async () => {
-  const kod = b.closest(".krok-adres, .adres").querySelector(".js-adres"), adres = kod.textContent.trim(), napis = b.textContent;
-  try { await navigator.clipboard.writeText(adres); b.textContent = "Skopiowano"; }
-  catch { const r = document.createRange(); r.selectNodeContents(kod); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Zaznaczono"; }
-  setTimeout(() => b.textContent = napis, 2000);
-}));
 
 // ---------- Kalendarz królestwa: tydzień (d: 0 = niedziela … 6 = sobota albo data: "RRRR-MM-DD" – jednorazowe, g: godzina w czasie polskim,
 // k: ile minut trwa). Dane z gry: Panel → Kalendarz → serwer → Supabase stan_serwera() → kalendarz.w (te same co u pisarza i pod /kalendarz).

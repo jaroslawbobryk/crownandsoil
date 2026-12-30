@@ -5,7 +5,7 @@ Wszystko, co bot **Kronikarz** robi na Discordzie serwera.
 | Plik | Co to |
 |---|---|
 | `uloz.py` | Układa Discorda: role (fachy, rzemiosła, 🛎️ Dyżur), kategorie, kanały, teksty, poradnik, pytania powitalne. `stan` → `plan` → `wykonaj`. Nie rusza cudzych wiadomości. |
-| `tresci/` | Teksty kanałów (Markdown). `<#kanal:klucz>` zamienia się na odnośnik do kanału. |
+| `tresci/` | Teksty kanałów (Markdown). `<#kanal:klucz>` zamienia się na odnośnik do kanału, a `<<ADRES>>` na adres serwera z nazwy kanału głosowego „📌 Adres: …”. Adresu nie wpisuj w repo (jest publiczne), zmień nazwę kanału. |
 | `tresci/poradnik/` | 8 wątków forum „poradnik” (rozdziały jak na stronie). |
 | `bot/index.ts` | Funkcja Supabase (Edge Function) – zgłoszenia (przycisk → okienko → prywatny kanał → ping Dyżuru → zamknięcie z zapisem do archiwum), wybór fachu, licznik graczy (`/liczniki` co 10 min z pg_cron). |
 | `proby/` | `node --experimental-strip-types discord/proby/bot_proba.mjs` (bot), `python3 -I discord/proby/uloz_proba.py` (układanie na udawanym Discordzie). |

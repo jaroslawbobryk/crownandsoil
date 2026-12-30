@@ -3,7 +3,8 @@
 //   • zgłoszenia: przycisk na kanale „pomoc” → okienko → prywatny kanał gracza i ekipy → „Przejmuję” / „Zamknij” → zapis do archiwum
 //   • wybór fachu (zapas, gdy powitanie Discorda nie działa): lista na kanale → role fachów
 //   • liczniki: POST /liczniki (z harmonogramu w bazie co 10 min) → nazwy kanałów „Gracze” i „Adres”
-// Sekrety funkcji (Supabase → Edge Functions → Secrets): DISCORD_TOKEN (token bota); CRON_KLUCZ nieobowiązkowy (hasło harmonogramu).
+// Sekrety funkcji (Supabase → Edge Functions → Secrets): DISCORD_TOKEN (token bota); CRON_KLUCZ nieobowiązkowy (hasło harmonogramu);
+// STATUS_URL (strona /status serwera gry) – tylko tam, bo to repo jest publiczne, a adresu serwera jeszcze nie podajemy.
 // KONFIG (numery kanałów i ról) wpisuje discord/uloz.py po ułożeniu serwera – nie poprawiaj ręcznie.
 
 const KONFIG: Konfig = /*KONFIG*/ {
@@ -324,9 +325,12 @@ async function ustawFachy(it: any): Promise<Response> {
 let ostatnieLiczniki = 0;
 
 async function liczniki(): Promise<Record<string, unknown>> {
+  const statusUrl = (Deno.env.get("STATUS_URL") ?? "").trim() || KONFIG.status_url;
+  // bez adresu nie wiemy, czy serwer działa – nazwa kanału zostaje, zamiast pisać „wyłączony”
+  if (!statusUrl) return { pominiete: true, powod: "brak STATUS_URL" };
   let nazwa = "🔴 Serwer: wyłączony";
   try {
-    const r = await fetch(KONFIG.status_url, { signal: AbortSignal.timeout(6000) });
+    const r = await fetch(statusUrl, { signal: AbortSignal.timeout(6000) });
     const s: any = await r.json();
     const gracze = s.players ?? s.playerCount ?? s.online ?? s.clients ?? (Array.isArray(s.playerList) ? s.playerList.length : undefined);
     const max = s.maxPlayers ?? s.max_players ?? s.maxplayers ?? s.slots;

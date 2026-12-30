@@ -24,6 +24,7 @@ globalThis.EdgeRuntime = { waitUntil: (p) => tlo.push(p) };
 const wywolania = []; let kanaly = []; const statusGry = { players: 3, maxPlayers: 32 };
 globalThis.fetch = async (url, init = {}) => {
   url = String(url);
+  if (url === "http://nowa-gra/status") return new Response(JSON.stringify({ players: 0, maxPlayers: 32 }));
   if (url === "http://gra/status") return new Response(JSON.stringify(statusGry));
   const sciezka = url.replace("https://discord.com/api/v10", ""); const m = init.method || "GET";
   wywolania.push({ m, sciezka, body: init.body });
@@ -94,9 +95,20 @@ let lr = await handler(new Request("https://x/functions/v1/kronikarz/liczniki", 
 wywolania.length = 0;
 lr = await handler(new Request("https://x/functions/v1/kronikarz/liczniki", { method: "POST", headers: { "x-klucz": "k1" } }));
 const lj = await lr.json(); assert.equal(lj.nazwa, "🟢 Gracze: 3/32"); assert.ok(wywolania.some((w) => w.m === "PATCH" && w.sciezka === "/channels/90")); t("liczniki");
+// adres serwera gry z sekretu funkcji ma pierwszeństwo przed KONFIG
+env.STATUS_URL = "http://nowa-gra/status";
+lr = await handler(new Request("https://x/functions/v1/kronikarz/liczniki", { method: "POST", headers: { "x-klucz": "k1" } }));
+assert.equal((await lr.json()).nazwa, "🟢 Gracze: 0/32"); t("liczniki z STATUS_URL");
+delete env.STATUS_URL;
 delete env.CRON_KLUCZ;
 lr = await handler(new Request("https://x/functions/v1/kronikarz/liczniki", { method: "POST" }));
 const lj2 = await lr.json(); assert.ok(lj2.nazwa || lj2.pominiete);
 lr = await handler(new Request("https://x/functions/v1/kronikarz/liczniki", { method: "POST" }));
 assert.equal((await lr.json()).pominiete, true); t("liczniki bez klucza – najwyżej raz na 4 min");
+// bez żadnego adresu nazwa kanału zostaje (nie piszemy „wyłączony”, gdy tego nie wiemy)
+const plik2 = join(dirname(plik), "bez-adresu.ts");
+writeFileSync(plik2, src.replace('"status_url":"http://gra/status"', '"status_url":""'));
+await import(plik2); wywolania.length = 0;
+lr = await handler(new Request("https://x/functions/v1/kronikarz/liczniki", { method: "POST" }));
+assert.equal((await lr.json()).powod, "brak STATUS_URL"); assert.equal(wywolania.length, 0); t("bez STATUS_URL nazwa kanału bez zmian");
 console.log(`\n${ok} prób przeszło`);

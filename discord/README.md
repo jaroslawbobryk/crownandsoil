@@ -20,7 +20,7 @@ Token Kronikarza **nigdy** w plikach ani w czacie:
 ## Wdrożenie bota (Supabase)
 
 1. Funkcja `kronikarz` z `bot/index.ts`, **bez** sprawdzania JWT (Discord go nie wysyła).
-2. Sekrety: `DISCORD_TOKEN`, `CRON_KLUCZ`.
+2. Sekrety: `DISCORD_TOKEN`, `CRON_KLUCZ` (nieobowiązkowy), `STATUS_URL` – strona `/status` serwera gry dla licznika graczy. Adres serwera wpisuj tylko tam, nie w repo (jest publiczne). Bez `STATUS_URL` licznik nie zmienia nazwy kanału.
 3. Discord Developer Portal → Kronikarz → *Interactions Endpoint URL* = adres funkcji (albo `PATCH /applications/@me`).
 4. `python3 -I discord/uloz.py konfig` – numery kanałów i ról do `KONFIG`, ponowne wdrożenie.
 5. pg_cron co 10 min: `POST …/kronikarz/liczniki` z nagłówkiem `x-klucz`.

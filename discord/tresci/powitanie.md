@@ -8,7 +8,7 @@ Roku Pańskiego **1403**. Królestwo Czeskie żyje niepokojem, a korona ledwie t
 
 **Od czego zacząć**
 1. Przeczytaj <#kanal:regulamin> i <#kanal:zasady>.
-2. Zajrzyj do <#kanal:jak>: tam instalacja krok po kroku.
+2. Zajrzyj do <#kanal:jak>: tam adres serwera i instalacja.
 3. Przewodnik po grze czeka na <#kanal:poradnik>, a klawisze na <#kanal:klawisze>.
 4. Przywitaj się w <#kanal:ogolny>.
 

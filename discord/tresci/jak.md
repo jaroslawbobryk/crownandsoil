@@ -4,7 +4,7 @@
 
 **2. KCD:MP.** To nakładka do gry wieloosobowej. Pobierz program ze strony https://kcd-mp.com/ i uruchom go – sam włącza Twoją grę.
 
-**3. Serwer.** Adres i datę otwarcia podamy tutaj, na Discordzie.
+**3. Serwer.** <<ADRES>>
 
 **4. Mod serwera.** Mod „Crown and Soil” (nowe przedmioty, ikony, kosze, stroje) pobiera się sam przy łączeniu. Nie musisz niczego wrzucać do folderów gry. Po każdej aktualizacji moda pobierze się nowa wersja.
 

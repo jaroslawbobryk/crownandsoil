@@ -77,7 +77,7 @@ PLAN = [
     {"k": "brama", "nazwa": "🏰 BRAMA GRODU", "stare": ["brama grodu"], "kanaly": [
         {"k": "powitanie", "typ": 0, "nazwa": "👋・powitanie", "tekst": "powitanie.md", "temat": "Witaj w krainie Crown & Soil – od czego zacząć"},
         {"k": "regulamin", "typ": 0, "nazwa": "📜・regulamin", "tekst": "regulamin.md", "temat": "Prawa grodu. Przeczytaj, zanim przejdziesz dalej."},
-        {"k": "jak", "typ": 0, "nazwa": "🗝️・jak-dołączyć", "tekst": "jak.md", "temat": "Gra, KCD:MP i pierwsza postać"},
+        {"k": "jak", "typ": 0, "nazwa": "🗝️・jak-dołączyć", "tekst": "jak.md", "temat": "Gra, KCD:MP, adres serwera i pierwsza postać"},
     ]},
     {"k": "obw", "nazwa": "📯 OBWIESZCZENIA", "stare": ["obwieszczenia"], "kanaly": [
         {"k": "ogloszenia", "typ": 5, "nazwa": "📣・ogłoszenia"},
@@ -140,6 +140,27 @@ PORADNIK = [  # (plik, tytuł wątku)
 
 
 # ---------------- odczyt ----------------
+ADRES_KANAL = "📌 Adres"
+
+
+def adres_z_kanalu(kanaly):
+    """Adres serwera gry żyje tylko na Discordzie, w nazwie kanału głosowego „📌 Adres: …” (repo jest publiczne).
+    Obecna nazwa kanału trafia do planu, więc skrypt jej nie cofa ani nie zakłada drugiego kanału."""
+    k = next((k for k in kanaly if k["type"] == 2 and k["name"].startswith(ADRES_KANAL)), None)
+    if not k:
+        return ""
+    wpis = next(kn for kw in PLAN for kn in kw["kanaly"] if kn["k"] == "licznik_adres")
+    wpis["nazwa"] = k["name"]
+    m = re.fullmatch(re.escape(ADRES_KANAL) + r":\s*(\S+)", k["name"])
+    return m.group(1) if m else ""
+
+
+def tekst_adresu(adres):
+    if adres:
+        return f"Połącz się adresem:\n`{adres}`\nDatę otwarcia dla graczy ogłosimy tutaj, na Discordzie."
+    return "Adres i datę otwarcia podamy tutaj, na Discordzie."
+
+
 class Stan:
     def __init__(s):
         s.ja = api("GET", "/users/@me")
@@ -151,6 +172,7 @@ class Stan:
         s.gildia = api("GET", f"/guilds/{s.gid}?with_counts=true")
         s.role = api("GET", f"/guilds/{s.gid}/roles")
         s.kanaly = api("GET", f"/guilds/{s.gid}/channels")
+        s.adres = adres_z_kanalu(s.kanaly)
         try:
             s.app = api("GET", "/oauth2/applications/@me")
         except SystemExit:
@@ -221,9 +243,9 @@ def wypisz(st, dane):
 
 
 # ---------------- teksty ----------------
-def czesci(plik):
+def czesci(plik, adres=""):
     """Plik .md → lista osadzeń: '# Tytuł' na początku części, części rozdziela linia '---'."""
-    tekst = (TRESCI / plik).read_text(encoding="utf-8").strip()
+    tekst = (TRESCI / plik).read_text(encoding="utf-8").strip().replace("<<ADRES>>", tekst_adresu(adres))
     wynik = []
     for kawalek in re.split(r"\n---\n", tekst):
         linie = kawalek.strip().split("\n")
@@ -434,7 +456,7 @@ def teksty(st, ids):
             if kn.get("tekst") and kn["k"] in ids:
                 print(f"  {kn['nazwa']}")
                 if WYKONAJ:
-                    wklej_teksty(ids[kn["k"]], podstaw(czesci(kn["tekst"]), ids), st.ja["id"])
+                    wklej_teksty(ids[kn["k"]], podstaw(czesci(kn["tekst"], st.adres), ids), st.ja["id"])
     # poradnik – forum, od ostatniego rozdziału, żeby „I.” był na górze
     forum = ids.get("poradnik")
     print("  📚・poradnik (forum)")
@@ -486,7 +508,7 @@ def powitanie_discorda(st, ids, ids_rol):
     ekran = {"enabled": True, "description": "Polski serwer roleplay KCD2 – rok 1403, fachy, rody, handel i prawo.",
              "welcome_channels": [
                  {"channel_id": ids["powitanie"], "description": "Od czego zacząć", "emoji_name": "👋"},
-                 {"channel_id": ids["jak"], "description": "Instalacja krok po kroku", "emoji_name": "🗝️"},
+                 {"channel_id": ids["jak"], "description": "Instalacja i adres serwera", "emoji_name": "🗝️"},
                  {"channel_id": ids["poradnik"], "description": "Przewodnik po grze", "emoji_name": "📚"},
                  {"channel_id": ids["pomoc"], "description": "Zgłoszenie do ekipy", "emoji_name": "🆘"},
                  {"channel_id": ids["ogolny"], "description": "Przywitaj się", "emoji_name": "💬"}]}

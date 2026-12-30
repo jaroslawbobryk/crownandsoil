@@ -108,3 +108,11 @@ przed = len(kanaly), len(role), len(watki)
 st = uloz.Stan(); uloz.uloz(st); st = uloz.Stan(); uloz.teksty(st, uloz.zbierz_ids(st))
 assert (len(kanaly), len(role), len(watki)) == przed, ((len(kanaly), len(role), len(watki)), przed)
 print("ok ponowne uruchomienie bez dubli")
+# 4. adres serwera z nazwy kanału: nie cofany, bez drugiego kanału, trafia do „jak-dołączyć”
+jak_teksty = lambda: [z[2]["embeds"][0]["description"] for z in zapisy if z[2] and f"/channels/{jk}/messages" in z[1]]
+assert "Adres i datę otwarcia podamy tutaj" in jak_teksty()[-1]
+ka_adres = next(k for k in kanaly if k["name"].startswith("📌 Adres")); ka_adres["name"] = "📌 Adres: przyklad.pl:7777"
+st = uloz.Stan(); uloz.uloz(st); st = uloz.Stan(); uloz.teksty(st, uloz.zbierz_ids(st))
+assert [k["name"] for k in kanaly if k["name"].startswith("📌 Adres")] == ["📌 Adres: przyklad.pl:7777"]
+assert "`przyklad.pl:7777`" in jak_teksty()[-1] and "<<ADRES>>" not in jak_teksty()[-1]
+print("ok adres z nazwy kanału")

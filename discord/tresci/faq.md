@@ -13,7 +13,16 @@ U pisarza w mieście, po zameldowaniu. Pierwszy wpis jest za darmo. Masz dwa fac
 Wpisz `/praca` – na kompasie pojawi się znacznik miejsca pracy Twojego fachu.
 
 **Ktoś mnie powalił. Czy straciłem postać?**
-Nie. Jesteś ciężko ranny i masz 10 minut, żeby ktoś zaniósł Cię do cyrulika albo opatrzył bandażem. Rzeczy, które masz na sobie, trochę się zużywają.
+Nie. Jesteś ciężko ranny i masz 10 minut, żeby ktoś zaniósł Cię do cyrulika. Każdy może założyć Ci bandaż i dać 2 minuty więcej, a zielarz, alchemik albo duchowny postawią Cię na nogi. Rzeczy, które masz na sobie, trochę się zużywają.
+
+**Skąd wziąć konia i wóz?**
+Na godziny wynajmiesz konia u woźnicy, a wóz u mistrza konwojów. Własnego konia kupisz od hodowcy, a wóz zbuduje Ci stolarz (zob. <#kanal:poradnik>, rozdział VI).
+
+**Gdzie sprzedam to, co zrobiłem?**
+Gotowe wyroby na straganie albo przez tablicę ogłoszeń. Surowce w domu aukcyjnym, w magazynie miejskim i w składach.
+
+**Okna są za duże albo za małe.**
+Naciśnij **Shift + F7** i ustaw je myszką. To samo jest w **F2** → „Inne”.
 
 **Czy mogę grać na dwóch kontach?**
 Nie, chyba że ekipa wyrazi zgodę (zob. <#kanal:regulamin>).

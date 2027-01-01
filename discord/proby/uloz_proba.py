@@ -89,8 +89,8 @@ assert [m["content"] for m in wiad[og]] == ["siema"], "cudza wiadomość ruszona
 assert all(m["author"]["id"] == BOT for c in (pw, rg, jk, zs) for m in wiad[c])
 assert len([z for z in zapisy if z[0] == "POST" and z[1] == f"/channels/{rg}/messages"]) == 1
 print("ok teksty: stare bota zastąpione, cudze nietknięte")
-assert len([w for w in watki]) == 8 and watki[-1]["name"] == "I. Pierwsze kroki"
-print("ok poradnik: 8 wątków, I. na górze")
+assert len(watki) == 9 and [w["name"] for w in watki[-2:]] == ["I. Pierwsze kroki", "Najczęstsze pytania"]
+print("ok poradnik: pytania na górze, potem 8 rozdziałów")
 pom = next(k for k in kanaly if k["name"] == "🆘・pomoc")
 ow = {o["id"]: o for o in pom["permission_overwrites"]}
 assert int(ow[GID]["deny"]) & uloz.SEND and int(ow[GID]["allow"]) & uloz.VIEW
@@ -100,6 +100,19 @@ print("ok pomoc: tylko odczyt, panel z 6 przyciskami")
 tekst = json.dumps([z[2] for z in zapisy if z[2]], ensure_ascii=False)
 assert "<#kanal:" not in tekst and "<#0>" not in tekst, re.findall(r"<#(?:kanal:\w+|0)>", tekst)[:5]
 print("ok odnośniki do kanałów podstawione")
+ukryte = {ids[kn["k"]]: kn["nazwa"] for kw in uloz.PLAN for kn in kw["kanaly"] if kn.get("ow") == "ukryte"}
+assert len(ukryte) == 15
+for k in kanaly:
+    if k["id"] in ukryte:
+        assert k["permission_overwrites"] == [{"id": GID, "type": 0, "allow": "0", "deny": str(uloz.VIEW)}] and k["parent_id"] == ids["kancelaria"], k["name"]
+ekran = next(z for z in zapisy if z[1].endswith("/welcome-screen") and z[0] == "PATCH")[2]
+wszystko = json.dumps(ekran)
+for i, n in ukryte.items():
+    assert f"<#{i}>" not in tekst and f'"channel_id": "{i}"' not in wszystko, n
+    assert i not in next(z for z in zapisy if z[1].endswith("/onboarding") and z[0] == "PUT")[2]["default_channel_ids"], n
+pokoj = {o["id"]: o for o in next(k for k in kanaly if k["name"] == "Pokój administracyjny")["permission_overwrites"]}
+assert int(pokoj[GID]["allow"]) == uloz.VIEW and int(pokoj[GID]["deny"]) == uloz.CONNECT | uloz.HIST | uloz.SEND
+print("ok schowane kanały: nikt ich nie widzi i nic do nich nie prowadzi; pokój administracyjny tylko do podglądu")
 onb = next(z for z in zapisy if z[1].endswith("/onboarding") and z[0] == "PUT")[2]
 assert len(onb["prompts"][0]["options"]) == 12 and len(onb["prompts"][1]["options"]) == 7 and len(onb["default_channel_ids"]) >= 7
 print("ok pytania powitalne 12 + 7")

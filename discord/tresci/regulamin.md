@@ -10,7 +10,7 @@
 1. Piszemy po polsku (wyjątki tylko tam, gdzie ekipa pozwoli).
 2. Bez spamu, floodów, CAPS LOCKA i oznaczania ekipy bez powodu.
 3. Treści +18, drastyczne i nielegalne są zakazane na każdym kanale.
-4. Każdy kanał do swojej sprawy: memy w memach, handel na targu, pomoc w zgłoszeniach.
+4. Każdy kanał do swojej sprawy: rozmowy w ogólnym, zrzuty, filmy i memy w obrazach, pomoc w zgłoszeniach.
 
 **III. Reklama**
 Zakaz reklamowania innych serwerów i sprzedawania czegokolwiek bez zgody Właściciela, także w prywatnych wiadomościach.

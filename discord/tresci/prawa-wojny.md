@@ -10,7 +10,7 @@
 
 **4. Porwanie i niewola.** Związany jeniec idzie za porywaczem i nie walczy. Scena niewoli ma sens fabularny i trwa rozsądnie – najwyżej 30 minut, chyba że obie strony chcą dłużej.
 
-**5. Ranni i odwet.** Powalony jest ciężko ranny (zob. <#kanal:zasady>). Po wyleczeniu nie wracasz na miejsce walki, by się mścić z wiedzą, której postać nie ma.
+**5. Ranni i odwet.** Powalony jest ciężko ranny (zob. prawo 7 powyżej). Po wyleczeniu nie wracasz na miejsce walki, by się mścić z wiedzą, której postać nie ma.
 
 **6. Wojny rodów.** Ród walczy z rodem po wypowiedzeniu wojny w grze (`/krolestwo`). Walka dotyczy stron wojny; postronnych nie wciąga się bez powodu. Oblężenie zgłasza się w grze, zanim padnie pierwszy cios.
 
@@ -18,6 +18,6 @@
 
 **8. Prawo miasta.** Straż ściga przestępców w granicach miasta: wiąże, przeszukuje, karze grzywną i dybami. Opór wobec straży to kolejne przestępstwo, ale strażnik też nie bije związanego.
 
-**9. Rozłączenie w walce.** Kto wyjdzie z gry w trakcie walki, napadu albo niewoli, żeby uniknąć skutków, odpowiada przed ekipą. Gdy wyrzuciło Cię przypadkiem, napisz na <#kanal:wypadlem>.
+**9. Rozłączenie w walce.** Kto wyjdzie z gry w trakcie walki, napadu albo niewoli, żeby uniknąć skutków, odpowiada przed ekipą. Gdy wyrzuciło Cię przypadkiem, napisz na <#kanal:ogolny>.
 
 **10. Dowody.** Spór o przebieg walki rozstrzyga ekipa na podstawie nagrań i zrzutów. Zgłoszenie: <#kanal:pomoc> → „Skarga na gracza”.

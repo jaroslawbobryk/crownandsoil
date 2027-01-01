@@ -26,6 +26,12 @@ Token Kronikarza **nigdy** w plikach ani w czacie:
 5. pg_cron co 10 min: `POST …/kronikarz/liczniki` z nagłówkiem `x-klucz`.
 6. `python3 -I discord/uloz.py pomoc` – panel z przyciskami na kanale 🆘・pomoc.
 
+## Schowane kanały (1.01.2027)
+
+Kategoria „🗃️ SCHOWANE” trzyma puste kanały, które widzą tylko osoby z rolą 👑 Właściciel. Żeby kanał wrócił: przeciągnij go do dawnej kategorii
+(podana przy kanale w `PLAN` w `uloz.py`) i w ustawieniach kanału kliknij „Synchronizuj uprawnienia”, a potem przenieś jego wiersz w `PLAN`.
+Prawa wojny są drugą wiadomością na zasadach RP, a najczęstsze pytania pierwszym wątkiem na forum poradnik.
+
 ## Gra → Discord
 
 Serwer gry wysyła przez webhooki (blok DSC w `gamemodes/rp/rp.lua` repo BobileX/KCD2):

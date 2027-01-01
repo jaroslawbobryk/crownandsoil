@@ -68,7 +68,7 @@ def baza(nazwa):
 
 # ---------------- plan serwera ----------------
 # typy: 0 tekst, 2 głos, 4 kategoria, 5 ogłoszenia, 15 forum
-# ow: 'kategoria' (jak kategoria), 'czytaj' (tylko odczyt), 'licznik', 'ekipa', 'ekipa+dyzur', 'zgloszenia'
+# ow: 'kategoria' (jak kategoria), 'czytaj' (tylko odczyt), 'licznik', 'zgloszenia', 'podglad' (pokój widoczny, wejście tylko dla ekipy), 'ukryte'
 PLAN = [
     {"k": "liczniki_kat", "nazwa": "👑 CROWN & SOIL", "stare": ["crown & soil"], "ow": "licznik", "kanaly": [
         {"k": "licznik_gracze", "typ": 2, "nazwa": "🟢 Gracze: –", "ow": "licznik", "stale": False},
@@ -82,30 +82,21 @@ PLAN = [
     {"k": "obw", "nazwa": "📯 OBWIESZCZENIA", "stare": ["obwieszczenia"], "kanaly": [
         {"k": "ogloszenia", "typ": 5, "nazwa": "📣・ogłoszenia"},
         {"k": "zmiany", "typ": 0, "nazwa": "🛠️・zmiany-na-serwerze", "temat": "Kronika zmian – co nowego w grze"},
-        {"k": "ankiety", "typ": 0, "nazwa": "📊・ankiety"},
     ]},
     {"k": "poradnik_kat", "nazwa": "📚 PORADNIK", "stare": ["kronika", "poradnik"], "kanaly": [
-        {"k": "zasady", "typ": 0, "nazwa": "⚖️・zasady-rp", "tekst": "zasady.md", "temat": "Prawa krainy – zasady odgrywania postaci"},
-        {"k": "prawa_wojny", "typ": 0, "nazwa": "⚔️・prawa-wojny", "tekst": "prawa-wojny.md", "temat": "Napady, porwania, wojny rodów, oblężenia i najazdy", "ow": "czytaj"},
-        {"k": "poradnik", "typ": 15, "nazwa": "📚・poradnik", "temat": "Przewodnik po grze w ośmiu rozdziałach. Pytania zadawaj w karczmie albo na kanale pomoc.", "ow": "czytaj", "forum": "poradnik"},
+        {"k": "zasady", "typ": 0, "nazwa": "⚖️・zasady-rp", "tekst": ["zasady.md", "prawa-wojny.md"], "temat": "Prawa krainy oraz prawa wojny: napady, porwania, wojny rodów, oblężenia i najazdy"},
+        {"k": "poradnik", "typ": 15, "nazwa": "📚・poradnik", "temat": "Najczęstsze pytania i przewodnik po grze w ośmiu rozdziałach. Pytania zadawaj w karczmie albo na kanale pomoc.", "ow": "czytaj", "forum": "poradnik"},
         {"k": "klawisze", "typ": 0, "nazwa": "⌨️・klawisze-i-komendy", "tekst": "klawisze.md", "temat": "Klawisze i komendy gracza", "ow": "czytaj"},
         {"k": "lore", "typ": 0, "nazwa": "🏞️・lore-krainy", "tekst": "lore.md", "temat": "Rok 1403, Miskovice, Suchodol i władza w krainie"},
-        {"k": "faq", "typ": 0, "nazwa": "❓・faq", "tekst": "faq.md", "temat": "Najczęstsze pytania"},
     ]},
     {"k": "karczma", "nazwa": "🍺 KARCZMA", "stare": ["karczma"], "kanaly": [
         {"k": "ogolny", "typ": 0, "nazwa": "💬・ogólny"},
         {"k": "obrazy", "typ": 0, "nazwa": "🖼️・obrazy-i-filmy"},
-        {"k": "memy", "typ": 0, "nazwa": "🤡・memy"},
         {"k": "propozycje", "typ": 15, "nazwa": "💡・propozycje"},
-        {"k": "wypadlem", "typ": 0, "nazwa": "💥・wypadłem-z-gry", "temat": "Rozłączyło Cię w trakcie sceny? Napisz krótko: gdzie, z kim i czy wracasz. Jedna wiadomość na 5 minut.", "wolno": 300},
-        {"k": "podziekowania", "typ": 0, "nazwa": "🤝・podziękowania", "temat": "Pochwal dobrą grę innych postaci – scena, przeciwnik, kompan. Jedna wiadomość na 10 minut.", "wolno": 600},
         {"k": "karczma1", "typ": 2, "nazwa": "🔊 Karczma I"},
-        {"k": "karczma2", "typ": 2, "nazwa": "🔊 Karczma II"},
     ]},
     {"k": "rody_kat", "nazwa": "🛡️ RODY I CECHY", "stare": ["frakcje i cechy", "rody i cechy"], "kanaly": [
         {"k": "rody", "typ": 15, "nazwa": "🏰・rody", "stare": ["znajdź-frakcję", "rody"], "temat": "Rody serwera. Nowe rody ogłasza tu gra. Jeden wątek = jeden ród: kim jesteście, kogo szukacie."},
-        {"k": "szukam", "typ": 0, "nazwa": "🧭・szukam-drużyny", "temat": "Szukasz kompanów, rodu albo ludzi do pracy? Napisz, kogo szukasz i kiedy grasz. Miasta i rody piszą, kogo potrzebują.", "wolno": 120},
-        {"k": "targ", "typ": 0, "nazwa": "🛒・targ"},
     ]},
     {"k": "pomoc_kat", "nazwa": "🆘 POMOC", "stare": ["centrum pomocy", "pomoc"], "kanaly": [
         {"k": "pomoc", "typ": 0, "nazwa": "🆘・pomoc", "temat": "Przycisk = prywatne zgłoszenie do ekipy", "ow": "czytaj"},
@@ -113,16 +104,30 @@ PLAN = [
         {"k": "poczekalnia", "typ": 2, "nazwa": "🔊 Poczekalnia"},
     ]},
     {"k": "kat_zgloszenia", "nazwa": "🎫 ZGŁOSZENIA", "stare": ["zgłoszenia"], "ow": "zgloszenia", "kanaly": []},
-    {"k": "kancelaria", "nazwa": "🔒 KANCELARIA", "stare": ["kancelaria"], "kanaly": [
-        {"k": "ekipa_czat", "typ": 0, "nazwa": "🗨️・ekipa-czat"},
+    {"k": "strefa", "nazwa": "STREFA ADMINISTRACJI", "stare": ["strefa administracji"], "kanaly": [  # pozostałe kanały strefy są spoza planu
+        {"k": "zgl_gra", "typ": 0, "nazwa": "📥・zgłoszenia-z-gry", "temat": "Zgłoszenia graczy z gry (/zgloszenie) – obsługa w panelu gry"},
+        {"k": "archiwum", "typ": 0, "nazwa": "🗄️・archiwum-zgłoszeń", "temat": "Zapis zamkniętych zgłoszeń z Discorda"},
         {"k": "ekipa_logi", "typ": 0, "nazwa": "📝・ekipa-logi"},
-        {"k": "budowa", "typ": 0, "nazwa": "🔧・budowa-serwera"},
-        {"k": "zgl_gra", "typ": 0, "nazwa": "📥・zgłoszenia-z-gry", "temat": "Zgłoszenia graczy z gry (/zgloszenie) – obsługa w panelu gry", "ow": "ekipa+dyzur"},
-        {"k": "archiwum", "typ": 0, "nazwa": "🗄️・archiwum-zgłoszeń", "temat": "Zapis zamkniętych zgłoszeń z Discorda", "ow": "ekipa+dyzur"},
-        {"k": "narada", "typ": 2, "nazwa": "🔊 Narada ekipy"},
-        {"k": "pomoc1", "typ": 2, "nazwa": "🔊 Pomoc #1"},
-        {"k": "pomoc2", "typ": 2, "nazwa": "🔊 Pomoc #2"},
-        {"k": "pomoc3", "typ": 2, "nazwa": "🔊 Pomoc #3"},
+        {"k": "pokoj", "typ": 2, "nazwa": "Pokój administracyjny", "ow": "podglad"},
+    ]},
+    # Schowane 1.01.2027 (za dużo pustych kanałów). Nikt poza rolą 👑 Właściciel ich nie widzi. Żeby kanał wrócił: przenieś wiersz do dawnej
+    # kategorii, a na Discordzie przeciągnij kanał do niej i kliknij „Synchronizuj uprawnienia”.
+    {"k": "kancelaria", "nazwa": "🗃️ SCHOWANE", "stare": ["kancelaria"], "ow": "ukryte", "kanaly": [
+        {"k": "ankiety", "typ": 0, "nazwa": "📊・ankiety", "ow": "ukryte"},  # z OBWIESZCZEŃ
+        {"k": "prawa_wojny", "typ": 0, "nazwa": "⚔️・prawa-wojny", "ow": "ukryte"},  # z PORADNIKA, treść jest w zasadach RP
+        {"k": "faq", "typ": 0, "nazwa": "❓・faq", "ow": "ukryte"},  # z PORADNIKA, treść jest na forum poradnik
+        {"k": "memy", "typ": 0, "nazwa": "🤡・memy", "ow": "ukryte"},  # z KARCZMY
+        {"k": "wypadlem", "typ": 0, "nazwa": "💥・wypadłem-z-gry", "wolno": 300, "ow": "ukryte"},  # z KARCZMY
+        {"k": "podziekowania", "typ": 0, "nazwa": "🤝・podziękowania", "wolno": 600, "ow": "ukryte"},  # z KARCZMY
+        {"k": "szukam", "typ": 0, "nazwa": "🧭・szukam-drużyny", "wolno": 120, "ow": "ukryte"},  # z RODÓW I CECHÓW
+        {"k": "targ", "typ": 0, "nazwa": "🛒・targ", "ow": "ukryte"},  # z RODÓW I CECHÓW
+        {"k": "ekipa_czat", "typ": 0, "nazwa": "🗨️・ekipa-czat", "ow": "ukryte"},
+        {"k": "budowa", "typ": 0, "nazwa": "🔧・budowa-serwera", "ow": "ukryte"},
+        {"k": "karczma2", "typ": 2, "nazwa": "🔊 Karczma II", "ow": "ukryte"},  # z KARCZMY
+        {"k": "narada", "typ": 2, "nazwa": "🔊 Narada ekipy", "ow": "ukryte"},
+        {"k": "pomoc1", "typ": 2, "nazwa": "🔊 Pomoc #1", "ow": "ukryte"},
+        {"k": "pomoc2", "typ": 2, "nazwa": "🔊 Pomoc #2", "ow": "ukryte"},
+        {"k": "pomoc3", "typ": 2, "nazwa": "🔊 Pomoc #3", "ow": "ukryte"},
     ]},
 ]
 
@@ -131,8 +136,9 @@ FACHY = [("Rolnik", "🌾"), ("Drwal", "🌲"), ("Górnik", "⛏️"), ("Rybak",
 RZEMIOSLA = [("Kowal", "⚒️"), ("Płatnerz", "🛡️"), ("Łuczarz", "🏹"), ("Stolarz", "🪚"), ("Krawiec", "🧵"), ("Piwowar", "🍻"), ("Alchemik", "⚗️")]
 ROLA_DYZUR = "🛎️ Dyżur"
 EKIPA = ["⚔️ Administrator", "🛡️ Strażnik", "📜 Pisarz", "Członek Administracji"]  # Członek Administracji – rola ekipy dodana ręcznie po 30.11
-KATEGORIE_OBCE_ZA = "kancelaria"  # kategorie spoza planu (np. STREFA ADMINISTRACJI) – zaraz za tą, w swojej kolejności
+KATEGORIE_OBCE_ZA = "strefa"  # kategorie spoza planu – zaraz za tą, w swojej kolejności
 PORADNIK = [  # (plik, tytuł wątku)
+    ("0-pytania.md", "Najczęstsze pytania"),
     ("1-pierwsze-kroki.md", "I. Pierwsze kroki"), ("2-fachy.md", "II. Fachy"), ("3-rzemiosla.md", "III. Rzemiosła"),
     ("4-od-surowca.md", "IV. Od surowca do wyrobu"), ("5-handel.md", "V. Handel i pieniądze"), ("6-dom.md", "VI. Dom, konie i wozy"),
     ("7-miasto.md", "VII. Miasto, urzędy i rody"), ("8-prawo.md", "VIII. Prawo, walka i życie"),
@@ -244,7 +250,9 @@ def wypisz(st, dane):
 
 # ---------------- teksty ----------------
 def czesci(plik, adres=""):
-    """Plik .md → lista osadzeń: '# Tytuł' na początku części, części rozdziela linia '---'."""
+    """Plik .md (albo kilka) → lista osadzeń: '# Tytuł' na początku części, części rozdziela linia '---'."""
+    if isinstance(plik, list):
+        return [e for p in plik for e in czesci(p, adres)]
     tekst = (TRESCI / plik).read_text(encoding="utf-8").strip().replace("<<ADRES>>", tekst_adresu(adres))
     wynik = []
     for kawalek in re.split(r"\n---\n", tekst):
@@ -284,6 +292,12 @@ def nadpisania(rodzaj, st, kat, ids_rol):
     ekipa = [ids_rol[n] for n in EKIPA if n in ids_rol]
     if rodzaj == "licznik":
         return [{"id": ev, "type": 0, "allow": str(VIEW), "deny": str(CONNECT)}]
+    if rodzaj == "ukryte":
+        return [{"id": ev, "type": 0, "allow": "0", "deny": str(VIEW)}]
+    if rodzaj == "podglad":  # gracze widzą pokój głosowy i kto w nim siedzi, ale nie wchodzą i nie czytają jego czatu
+        zamkniete = CONNECT | HIST | SEND
+        return [{"id": ev, "type": 0, "allow": str(VIEW), "deny": str(zamkniete)}] + \
+               [{"id": ids_rol[n], "type": 0, "allow": str(VIEW | zamkniete), "deny": "0"} for n in ("⚔️ Administrator", "Członek Administracji") if n in ids_rol]
     if rodzaj == "zgloszenia":
         return [{"id": ev, "type": 0, "allow": "0", "deny": str(VIEW)}] + \
                [{"id": r, "type": 0, "allow": str(ROZMOWA), "deny": "0"} for r in ekipa + [ids_rol[ROLA_DYZUR]]]
@@ -294,8 +308,6 @@ def nadpisania(rodzaj, st, kat, ids_rol):
         if ids_rol.get("🌾 Gracz"):
             nowe.append({"id": ids_rol["🌾 Gracz"], "type": 0, "allow": str(VIEW | HIST | REACT), "deny": str(SEND | PUBTHR | PRIVTHR | SEND_THR)})
         return nowe
-    if rodzaj == "ekipa+dyzur":
-        return baza_ow + [{"id": ids_rol[ROLA_DYZUR], "type": 0, "allow": str(ROZMOWA), "deny": "0"}]
     return baza_ow
 
 
@@ -358,7 +370,7 @@ def uloz(st):
                     zmiany["topic"] = temat
                 if kn.get("wolno") and k.get("rate_limit_per_user") != kn["wolno"]:
                     zmiany["rate_limit_per_user"] = kn["wolno"]
-                if kn.get("ow") in ("czytaj", "licznik", "ekipa+dyzur"):
+                if kn.get("ow") in ("czytaj", "licznik", "ukryte", "podglad"):
                     zmiany["permission_overwrites"] = nadpisania(kn["ow"], st, kat, ids_rol)
                 if kn["typ"] == 15 and kn.get("forum") and k.get("default_sort_order") != 1:
                     zmiany["default_sort_order"] = 1
@@ -375,9 +387,9 @@ def uloz(st):
             w = wiadomosci(k["id"], 50)
             obce = [m for m in w if m["author"]["id"] != st.ja["id"]]
             if obce:
-                print(f"  stary kanał {k['name']}: {len(obce)} wiadomości graczy – przenoszę do KANCELARII jako „stare-zgłoszenia”")
-                api("PATCH", f"/channels/{k['id']}", {"name": "📦・stare-zgłoszenia", "parent_id": ids["kancelaria"],
-                                                     "permission_overwrites": nadpisania("kategoria", st, st.kategoria(PLAN[-1]), ids_rol)})
+                print(f"  stary kanał {k['name']}: {len(obce)} wiadomości graczy – przenoszę do strefy ekipy jako „stare-zgłoszenia”")
+                api("PATCH", f"/channels/{k['id']}", {"name": "📦・stare-zgłoszenia", "parent_id": ids["strefa"],
+                                                     "permission_overwrites": nadpisania("kategoria", st, st.kategoria(next(kw for kw in PLAN if kw["k"] == "strefa")), ids_rol)})
             else:
                 print(f"  stary kanał {k['name']}: tylko wzór bota – usuwam")
                 api("DELETE", f"/channels/{k['id']}")
@@ -385,12 +397,12 @@ def uloz(st):
     for k in st.kanaly:
         if k["type"] != 4 and k["id"] not in uzyte and baza(k["name"]) != "zgłoszenia":
             print(f"  zostaje bez zmian (spoza planu): {k['name']}")
-    # kategorie spoza planu (STREFA ADMINISTRACJI itp.) zostają nietknięte, tylko w kolejności za KANCELARIĄ
+    # kategorie spoza planu zostają nietknięte, tylko w kolejności za strefą ekipy
     obce_kat = sorted([k for k in st.kanaly if k["type"] == 4 and k["id"] not in ids.values()], key=lambda k: k.get("position", 0))
     if obce_kat:
         for k in obce_kat:
             print(f"  zostaje bez zmian (kategoria spoza planu): {k['name']}")
-        # kategorie mają osobną numerację względem siebie – przesuwamy plan za KANCELARIĄ o liczbę obcych
+        # kategorie mają osobną numerację względem siebie – przesuwamy plan za strefą ekipy o liczbę obcych
         kat_ids = [kw_id for kw_id in (ids.get(kw["k"]) for kw in PLAN) if kw_id]
         kol = []
         for kid in kat_ids:
@@ -408,13 +420,11 @@ def uloz(st):
 
 
 def ekipa_w_kancelarii(st, ids, ids_rol):
-    """Role ekipy (EKIPA), których brak w nadpisaniach KANCELARII i jej kanałów – dopisuje (PUT jednej roli, reszta bez zmian)."""
-    kat = ids.get("kancelaria")
-    if not kat:
-        return
-    for k in [x for x in st.kanaly if x["id"] == kat or x.get("parent_id") == kat]:
+    """Role ekipy (EKIPA), których brak w nadpisaniach zgłoszeń, archiwum i logów – dopisuje (PUT jednej roli, reszta bez zmian).
+    Dyżur też widzi zgłoszenia i archiwum."""
+    for k in [x for x in st.kanaly if x["id"] in [ids.get(n) for n in ("zgl_gra", "archiwum", "ekipa_logi")]]:
         jest = {o["id"] for o in k.get("permission_overwrites", [])}
-        for n in EKIPA:
+        for n in EKIPA + ([ROLA_DYZUR] if k["id"] != ids.get("ekipa_logi") else []):
             rid = ids_rol.get(n)
             if rid and rid not in jest:
                 print(f"  {k['name']}: dostęp dla roli {n}")
@@ -482,7 +492,7 @@ def teksty(st, ids):
 def powitanie_discorda(st, ids, ids_rol):
     print("POWITANIE DISCORDA (pytania o fach) i EKRAN POWITALNY")
     domyslne = [ids[k] for k in ("powitanie", "regulamin", "jak", "ogloszenia", "zmiany", "zasady", "poradnik", "klawisze",
-                                 "ogolny", "obrazy", "memy", "propozycje", "wypadlem", "podziekowania", "rody", "szukam", "targ", "pomoc", "blad") if k in ids]
+                                 "ogolny", "obrazy", "propozycje", "rody", "pomoc", "blad") if k in ids]
     nr = (int(time.time() * 1000) - 1420070400000) << 22  # numer w stylu Discorda
 
     def opcje(lista):

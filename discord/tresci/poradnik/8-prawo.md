@@ -19,6 +19,6 @@
 
 **Karczma i zabawa.** Kości z żetonami, szachy na prawdziwej szachownicy, rzut monetą, taniec, igrcy, jadło i piwo. Do nagrań jest tryb filmowy (**F5**).
 
-**„Sześć Dworów”.** Nasza gra w karty przy stole: Czechy, Węgry, Kumani, Cesarstwo Niemieckie, Polska albo Krzyżacy. Pierwszą talię sprzeda Ci karciarz w karczmie za 50 groszy, a planszę karczmarz za 60. Grasz z karciarzem albo z graczem o stawkę do 250 groszy, a inni mogą oglądać.
+**„Sztych”.** Nasza gra w karty przy stole: Czechy, Węgry, Kumani, Cesarstwo Niemieckie, Polska albo Krzyżacy. Pierwszą talię sprzeda Ci karciarz w karczmie za 50 groszy, a planszę karczmarz za 60. Grasz z karciarzem albo z graczem o stawkę do 250 groszy, a inni mogą oglądać.
 
 **Ognisko w lesie.** Przy ogniskach z kociołkiem każdy upiecze mięso, rybę i warzywa albo ugotuje prostą zupę, bez fachu i bez premii.

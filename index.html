@@ -16,6 +16,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Crown & Soil – serwer roleplay Kingdom Come: Deliverance II. Czechy, Anno Domini 1403.">
 <link rel="stylesheet" href="css/fonty.css">
+<link rel="stylesheet" href="css/sciezki.css?v=1">
 <style>
 /* Układ: pasy na całą szerokość na zmianę – szkarłat ze złotem i pergamin – jak karta z kroniki. */
 :root{
@@ -922,6 +923,24 @@ footer p{margin:0;max-width:560px}
       </div>
       <p class="fachy-link"><a href="#r-fachy">Wszystkie fachy w Księdze</a></p>
     </div>
+  </section>
+
+  <section class="pergamin sciezki" id="sciezki">
+    <div class="wew">
+      <div class="naglowek"><h2>Fachy, które grają razem</h2></div>
+      <p class="drogi-wstep">Dwa fachy dają surowiec, rzemiosło robi z niego towar. Oto dziesięć zestawów, w których jedno pracuje na drugie. To podpowiedź, nie przymus: u pisarza wybierasz po swojemu.</p>
+      <div class="sc-lista" id="sc-lista" role="tablist" aria-label="Zestawy fachów"></div>
+      <div class="sc-karta" id="sc-karta" role="tabpanel"></div>
+      <div class="drogi-grupa sm-czesc">
+        <h3>Kto komu co sprzedaje</h3>
+        <p class="drogi-wstep">Nikt nie zrobi wszystkiego sam. Kliknij postać i zobacz, od kogo kupuje i komu sprzedaje.</p>
+        <div class="sm-opis" id="sm-opis" aria-live="polite"></div>
+        <ul class="sm-klucz"><li><i></i>od nich kupuje</li><li><i class="sprzedaje"></i>im sprzedaje</li><li>grubsza linia: potrzebne częściej</li></ul>
+        <div class="sm" id="sm"><svg id="sm-linie" aria-hidden="true" preserveAspectRatio="none"></svg><ul id="sm-lewo"></ul><ul id="sm-prawo"></ul></div>
+      </div>
+      <p class="fachy-link"><a href="#r-lancuchy">Od surowca do wyrobu w Księdze</a></p>
+    </div>
+    <noscript><p class="drogi-wstep">Zestawy i mapę widać po włączeniu JavaScriptu.</p></noscript>
     <img class="panorama" src="img/panorama.jpg" alt="" loading="lazy">
   </section>
 
@@ -1669,5 +1688,6 @@ document.getElementById("kopiuj").addEventListener("click", async e => {
   setTimeout(() => b.textContent = "Kopiuj", 2000);
 });
 </script>
+<script src="js/sciezki.js?v=1"></script>
 </body>
 </html>
